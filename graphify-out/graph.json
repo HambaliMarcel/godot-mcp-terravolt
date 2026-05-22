@@ -1620,7 +1620,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/index.ts",
       "source_location": "L570",
       "id": "src_index_main",
-      "community": 35,
+      "community": 1113,
       "norm_label": "main()"
     },
     {
@@ -1647,7 +1647,7 @@
       "source_file": "packages/mcp-server/src/logger.ts",
       "source_location": "L10",
       "id": "src_logger_logger",
-      "community": 1113,
+      "community": 1152,
       "norm_label": "logger"
     },
     {
@@ -1818,7 +1818,7 @@
       "source_file": "packages/mcp-server/src/diagnostics/autoheal_hints.ts",
       "source_location": "L16",
       "id": "diagnostics_autoheal_hints_loadautohealhintsbundle",
-      "community": 1114,
+      "community": 519,
       "norm_label": "loadautohealhintsbundle()"
     },
     {
@@ -1827,7 +1827,7 @@
       "source_file": "packages/mcp-server/src/diagnostics/autoheal_hints.ts",
       "source_location": "L31",
       "id": "diagnostics_autoheal_hints_resolveautoheal",
-      "community": 1114,
+      "community": 519,
       "norm_label": "resolveautoheal()"
     },
     {
@@ -1953,7 +1953,7 @@
       "source_file": "packages/mcp-server/src/headless/godotCli.ts",
       "source_location": "L1",
       "id": "packages_mcp_server_src_headless_godotcli_ts",
-      "community": 1113,
+      "community": 1152,
       "norm_label": "godotcli.ts"
     },
     {
@@ -1962,7 +1962,7 @@
       "source_file": "packages/mcp-server/src/headless/godotCli.ts",
       "source_location": "L7",
       "id": "headless_godotcli_rungodotargv",
-      "community": 1113,
+      "community": 1152,
       "norm_label": "rungodotargv()"
     },
     {
@@ -1971,7 +1971,7 @@
       "source_file": "packages/mcp-server/src/headless/headlessCoordinator.ts",
       "source_location": "L1",
       "id": "packages_mcp_server_src_headless_headlesscoordinator_ts",
-      "community": 1113,
+      "community": 1114,
       "norm_label": "headlesscoordinator.ts"
     },
     {
@@ -2070,7 +2070,7 @@
       "source_file": "packages/mcp-server/src/headless/headlessSession.ts",
       "source_location": "L1",
       "id": "packages_mcp_server_src_headless_headlesssession_ts",
-      "community": 1113,
+      "community": 1114,
       "norm_label": "headlesssession.ts"
     },
     {
@@ -2079,7 +2079,7 @@
       "source_file": "packages/mcp-server/src/headless/headlessSession.ts",
       "source_location": "L7",
       "id": "headless_headlesssession_launchheadlessdriver",
-      "community": 1113,
+      "community": 1114,
       "norm_label": "launchheadlessdriver()"
     },
     {
@@ -2088,7 +2088,7 @@
       "source_file": "packages/mcp-server/src/headless/headlessTcpClient.ts",
       "source_location": "L1",
       "id": "packages_mcp_server_src_headless_headlesstcpclient_ts",
-      "community": 1113,
+      "community": 1165,
       "norm_label": "headlesstcpclient.ts"
     },
     {
@@ -2097,7 +2097,7 @@
       "source_file": "packages/mcp-server/src/headless/headlessTcpClient.ts",
       "source_location": "L5",
       "id": "headless_headlesstcpclient_parsejson",
-      "community": 1113,
+      "community": 1165,
       "norm_label": "parsejson()"
     },
     {
@@ -2178,7 +2178,7 @@
       "source_file": "packages/mcp-server/src/jsonrpc/pending.ts",
       "source_location": "L10",
       "id": "jsonrpc_pending_pendingrequests",
-      "community": 1152,
+      "community": 1125,
       "norm_label": "pendingrequests"
     },
     {
@@ -2187,7 +2187,7 @@
       "source_file": "packages/mcp-server/src/jsonrpc/pending.ts",
       "source_location": "L13",
       "id": "jsonrpc_pending_pendingrequests_constructor",
-      "community": 1152,
+      "community": 1125,
       "norm_label": ".constructor()"
     },
     {
@@ -2196,7 +2196,7 @@
       "source_file": "packages/mcp-server/src/jsonrpc/pending.ts",
       "source_location": "L15",
       "id": "jsonrpc_pending_pendingrequests_dispose",
-      "community": 1152,
+      "community": 1125,
       "norm_label": ".dispose()"
     },
     {
@@ -2205,7 +2205,7 @@
       "source_file": "packages/mcp-server/src/jsonrpc/pending.ts",
       "source_location": "L23",
       "id": "jsonrpc_pending_pendingrequests_create",
-      "community": 1152,
+      "community": 1125,
       "norm_label": ".create()"
     },
     {
@@ -2214,7 +2214,7 @@
       "source_file": "packages/mcp-server/src/jsonrpc/pending.ts",
       "source_location": "L67",
       "id": "jsonrpc_pending_pendingrequests_resolve",
-      "community": 1152,
+      "community": 1125,
       "norm_label": ".resolve()"
     },
     {
@@ -2223,7 +2223,7 @@
       "source_file": "packages/mcp-server/src/jsonrpc/pending.ts",
       "source_location": "L78",
       "id": "jsonrpc_pending_pendingrequests_rejectrpc",
-      "community": 1152,
+      "community": 1125,
       "norm_label": ".rejectrpc()"
     },
     {
@@ -2232,7 +2232,7 @@
       "source_file": "packages/mcp-server/src/jsonrpc/pending.ts",
       "source_location": "L89",
       "id": "jsonrpc_pending_pendingrequests_rejectall",
-      "community": 1152,
+      "community": 1125,
       "norm_label": ".rejectall()"
     },
     {
@@ -2295,7 +2295,7 @@
       "source_file": "packages/mcp-server/src/mcp/local_router_tool_defs.ts",
       "source_location": "L34",
       "id": "mcp_local_router_tool_defs_router_only_tools",
-      "community": 1135,
+      "community": 519,
       "norm_label": "router_only_tools"
     },
     {
@@ -2331,7 +2331,7 @@
       "source_file": "packages/mcp-server/src/mcp/register_daemon_bridge.ts",
       "source_location": "L20",
       "id": "mcp_register_daemon_bridge_validatedaemonfn",
-      "community": 519,
+      "community": 1135,
       "norm_label": "validatedaemonfn"
     },
     {
@@ -2340,7 +2340,7 @@
       "source_file": "packages/mcp-server/src/mcp/register_daemon_bridge.ts",
       "source_location": "L26",
       "id": "mcp_register_daemon_bridge_registerdaemonbridgedtools",
-      "community": 519,
+      "community": 1135,
       "norm_label": "registerdaemonbridgedtools()"
     },
     {
@@ -2493,7 +2493,7 @@
       "source_file": "packages/mcp-server/src/telemetry/metrics.ts",
       "source_location": "L1",
       "id": "telemetry_metrics_metricssnapshot",
-      "community": 1234,
+      "community": 519,
       "norm_label": "metricssnapshot"
     },
     {
@@ -2529,7 +2529,7 @@
       "source_file": "packages/mcp-server/src/telemetry/metrics.ts",
       "source_location": "L40",
       "id": "telemetry_metrics_metricsbottleneckreport",
-      "community": 1234,
+      "community": 519,
       "norm_label": "metricsbottleneckreport()"
     },
     {
@@ -3294,7 +3294,7 @@
       "source_file": "packages/mcp-server/tests/integration/analysis/analysis_editor_headless.test.mjs",
       "source_location": "L1",
       "id": "packages_mcp_server_tests_integration_analysis_analysis_editor_headless_test_mjs",
-      "community": 1166,
+      "community": 1278,
       "norm_label": "analysis_editor_headless.test.mjs"
     },
     {
@@ -3303,7 +3303,7 @@
       "source_file": "packages/mcp-server/tests/integration/analysis/analysis_editor_headless.test.mjs",
       "source_location": "L12",
       "id": "analysis_analysis_editor_headless_test_godotbinary",
-      "community": 1166,
+      "community": 1278,
       "norm_label": "godotbinary"
     },
     {
@@ -3312,7 +3312,7 @@
       "source_file": "packages/mcp-server/tests/integration/analysis/analysis_editor_headless.test.mjs",
       "source_location": "L13",
       "id": "analysis_analysis_editor_headless_test_fixture",
-      "community": 1166,
+      "community": 1278,
       "norm_label": "fixture"
     },
     {
@@ -3321,8 +3321,44 @@
       "source_file": "packages/mcp-server/tests/integration/analysis/analysis_editor_headless.test.mjs",
       "source_location": "L18",
       "id": "analysis_analysis_editor_headless_test_coordinator",
-      "community": 1166,
+      "community": 1278,
       "norm_label": "coordinator"
+    },
+    {
+      "label": "android_and_scenario_headless.test.mjs",
+      "file_type": "code",
+      "source_file": "packages/mcp-server/tests/integration/android/android_and_scenario_headless.test.mjs",
+      "source_location": "L1",
+      "id": "packages_mcp_server_tests_integration_android_android_and_scenario_headless_test_mjs",
+      "community": 1191,
+      "norm_label": "android_and_scenario_headless.test.mjs"
+    },
+    {
+      "label": "godotBinary",
+      "file_type": "code",
+      "source_file": "packages/mcp-server/tests/integration/android/android_and_scenario_headless.test.mjs",
+      "source_location": "L13",
+      "id": "android_android_and_scenario_headless_test_godotbinary",
+      "community": 1191,
+      "norm_label": "godotbinary"
+    },
+    {
+      "label": "emptyFixture",
+      "file_type": "code",
+      "source_file": "packages/mcp-server/tests/integration/android/android_and_scenario_headless.test.mjs",
+      "source_location": "L14",
+      "id": "android_android_and_scenario_headless_test_emptyfixture",
+      "community": 1191,
+      "norm_label": "emptyfixture"
+    },
+    {
+      "label": "withCoordinator()",
+      "file_type": "code",
+      "source_file": "packages/mcp-server/tests/integration/android/android_and_scenario_headless.test.mjs",
+      "source_location": "L20",
+      "id": "android_android_and_scenario_headless_test_withcoordinator",
+      "community": 1191,
+      "norm_label": "withcoordinator()"
     },
     {
       "label": "animation_headless.test.mjs",
@@ -3330,7 +3366,7 @@
       "source_file": "packages/mcp-server/tests/integration/animation/animation_headless.test.mjs",
       "source_location": "L1",
       "id": "packages_mcp_server_tests_integration_animation_animation_headless_test_mjs",
-      "community": 1166,
+      "community": 1276,
       "norm_label": "animation_headless.test.mjs"
     },
     {
@@ -3339,7 +3375,7 @@
       "source_file": "packages/mcp-server/tests/integration/animation/animation_headless.test.mjs",
       "source_location": "L12",
       "id": "animation_animation_headless_test_godotbinary",
-      "community": 1166,
+      "community": 1276,
       "norm_label": "godotbinary"
     },
     {
@@ -3348,7 +3384,7 @@
       "source_file": "packages/mcp-server/tests/integration/animation/animation_headless.test.mjs",
       "source_location": "L13",
       "id": "animation_animation_headless_test_animfixture",
-      "community": 1166,
+      "community": 1276,
       "norm_label": "animfixture"
     },
     {
@@ -3357,7 +3393,7 @@
       "source_file": "packages/mcp-server/tests/integration/animation/animation_headless.test.mjs",
       "source_location": "L14",
       "id": "animation_animation_headless_test_treefixture",
-      "community": 1166,
+      "community": 1276,
       "norm_label": "treefixture"
     },
     {
@@ -3366,7 +3402,7 @@
       "source_file": "packages/mcp-server/tests/integration/animation/animation_headless.test.mjs",
       "source_location": "L21",
       "id": "animation_animation_headless_test_coordinator",
-      "community": 1166,
+      "community": 1276,
       "norm_label": "coordinator"
     },
     {
@@ -3375,7 +3411,7 @@
       "source_file": "packages/mcp-server/tests/integration/animation/animation_headless.test.mjs",
       "source_location": "L32",
       "id": "animation_animation_headless_test_names",
-      "community": 1166,
+      "community": 1276,
       "norm_label": "names"
     },
     {
@@ -3519,7 +3555,7 @@
       "source_file": "packages/mcp-server/tests/integration/lib/godot_test_env.mjs",
       "source_location": "L7",
       "id": "lib_godot_test_env_reporoot",
-      "community": 1166,
+      "community": 1278,
       "norm_label": "reporoot"
     },
     {
@@ -3915,7 +3951,7 @@
       "source_file": "packages/mcp-server/tests/integration/scene/scene_headless.test.mjs",
       "source_location": "L1",
       "id": "packages_mcp_server_tests_integration_scene_scene_headless_test_mjs",
-      "community": 1191,
+      "community": 1277,
       "norm_label": "scene_headless.test.mjs"
     },
     {
@@ -3924,7 +3960,7 @@
       "source_file": "packages/mcp-server/tests/integration/scene/scene_headless.test.mjs",
       "source_location": "L12",
       "id": "scene_scene_headless_test_godotbinary",
-      "community": 1191,
+      "community": 1277,
       "norm_label": "godotbinary"
     },
     {
@@ -3933,7 +3969,7 @@
       "source_file": "packages/mcp-server/tests/integration/scene/scene_headless.test.mjs",
       "source_location": "L13",
       "id": "scene_scene_headless_test_emptyfixture",
-      "community": 1191,
+      "community": 1277,
       "norm_label": "emptyfixture"
     },
     {
@@ -3942,7 +3978,7 @@
       "source_file": "packages/mcp-server/tests/integration/scene/scene_headless.test.mjs",
       "source_location": "L14",
       "id": "scene_scene_headless_test_minimal3dfixture",
-      "community": 1191,
+      "community": 1277,
       "norm_label": "minimal3dfixture"
     },
     {
@@ -3951,7 +3987,7 @@
       "source_file": "packages/mcp-server/tests/integration/scene/scene_headless.test.mjs",
       "source_location": "L20",
       "id": "scene_scene_headless_test_withcoordinator",
-      "community": 1191,
+      "community": 1277,
       "norm_label": "withcoordinator()"
     },
     {
@@ -3960,7 +3996,7 @@
       "source_file": "packages/mcp-server/tests/integration/scene/scene_headless.test.mjs",
       "source_location": "L65",
       "id": "scene_scene_headless_test_createdpath",
-      "community": 1191,
+      "community": 1277,
       "norm_label": "createdpath"
     },
     {
@@ -8334,7 +8370,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/godot-bridge.ts",
       "source_location": "L29",
       "id": "src_godot_bridge_runtime_only_tools",
-      "community": 1252,
+      "community": 51,
       "norm_label": "runtime_only_tools"
     },
     {
@@ -8613,7 +8649,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/godot-bridge.ts",
       "source_location": "L420",
       "id": "src_godot_bridge_createbridge",
-      "community": 51,
+      "community": 1274,
       "norm_label": "createbridge()"
     },
     {
@@ -8694,7 +8730,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/index.ts",
       "source_location": "L78",
       "id": "src_index_executetoolcall",
-      "community": 1184,
+      "community": 35,
       "norm_label": "executetoolcall()"
     },
     {
@@ -8865,7 +8901,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/proxy-client.ts",
       "source_location": "L1",
       "id": "references_godot_mcp_tomyud1_mcp_server_src_proxy_client_ts",
-      "community": 35,
+      "community": 1184,
       "norm_label": "proxy-client.ts"
     },
     {
@@ -8874,7 +8910,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/proxy-client.ts",
       "source_location": "L8",
       "id": "src_proxy_client_proberesult",
-      "community": 35,
+      "community": 1184,
       "norm_label": "proberesult"
     },
     {
@@ -8883,7 +8919,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/proxy-client.ts",
       "source_location": "L14",
       "id": "src_proxy_client_proxytoolresult",
-      "community": 35,
+      "community": 1184,
       "norm_label": "proxytoolresult"
     },
     {
@@ -8892,7 +8928,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/proxy-client.ts",
       "source_location": "L25",
       "id": "src_proxy_client_probeexistingserver",
-      "community": 35,
+      "community": 1184,
       "norm_label": "probeexistingserver()"
     },
     {
@@ -8901,7 +8937,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/proxy-client.ts",
       "source_location": "L41",
       "id": "src_proxy_client_registerproxyclient",
-      "community": 35,
+      "community": 1184,
       "norm_label": "registerproxyclient()"
     },
     {
@@ -8910,7 +8946,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/proxy-client.ts",
       "source_location": "L52",
       "id": "src_proxy_client_unregisterproxyclient",
-      "community": 35,
+      "community": 1184,
       "norm_label": "unregisterproxyclient()"
     },
     {
@@ -8919,7 +8955,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/proxy-client.ts",
       "source_location": "L64",
       "id": "src_proxy_client_proxytoolcall",
-      "community": 35,
+      "community": 1184,
       "norm_label": "proxytoolcall()"
     },
     {
@@ -8928,7 +8964,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/proxy-client.ts",
       "source_location": "L81",
       "id": "src_proxy_client_httpget",
-      "community": 35,
+      "community": 1184,
       "norm_label": "httpget()"
     },
     {
@@ -8937,7 +8973,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/proxy-client.ts",
       "source_location": "L103",
       "id": "src_proxy_client_httppost",
-      "community": 35,
+      "community": 1184,
       "norm_label": "httppost()"
     },
     {
@@ -9117,7 +9153,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/visualizer-server.ts",
       "source_location": "L1",
       "id": "references_godot_mcp_tomyud1_mcp_server_src_visualizer_server_ts",
-      "community": 1184,
+      "community": 35,
       "norm_label": "visualizer-server.ts"
     },
     {
@@ -9126,7 +9162,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/visualizer-server.ts",
       "source_location": "L15",
       "id": "src_visualizer_server_dirname",
-      "community": 1184,
+      "community": 35,
       "norm_label": "__dirname"
     },
     {
@@ -9135,7 +9171,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/visualizer-server.ts",
       "source_location": "L25",
       "id": "src_visualizer_server_setgodotbridge",
-      "community": 1184,
+      "community": 35,
       "norm_label": "setgodotbridge()"
     },
     {
@@ -9144,7 +9180,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/visualizer-server.ts",
       "source_location": "L33",
       "id": "src_visualizer_server_servevisualization",
-      "community": 1184,
+      "community": 35,
       "norm_label": "servevisualization()"
     },
     {
@@ -9153,7 +9189,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/visualizer-server.ts",
       "source_location": "L91",
       "id": "src_visualizer_server_handlevisualizerconnection",
-      "community": 1184,
+      "community": 35,
       "norm_label": "handlevisualizerconnection()"
     },
     {
@@ -9162,7 +9198,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/visualizer-server.ts",
       "source_location": "L114",
       "id": "src_visualizer_server_handleinternalcommand",
-      "community": 1184,
+      "community": 35,
       "norm_label": "handleinternalcommand()"
     },
     {
@@ -9171,7 +9207,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/visualizer-server.ts",
       "source_location": "L146",
       "id": "src_visualizer_server_stopvisualizationserver",
-      "community": 1184,
+      "community": 35,
       "norm_label": "stopvisualizationserver()"
     },
     {
@@ -9180,7 +9216,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/visualizer-server.ts",
       "source_location": "L158",
       "id": "src_visualizer_server_findport",
-      "community": 1184,
+      "community": 35,
       "norm_label": "findport()"
     },
     {
@@ -9189,7 +9225,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/visualizer-server.ts",
       "source_location": "L170",
       "id": "src_visualizer_server_openbrowser",
-      "community": 1184,
+      "community": 35,
       "norm_label": "openbrowser()"
     },
     {
@@ -9198,7 +9234,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/godot-bridge.test.ts",
       "source_location": "L1",
       "id": "references_godot_mcp_tomyud1_mcp_server_src_tests_godot_bridge_test_ts",
-      "community": 51,
+      "community": 1274,
       "norm_label": "godot-bridge.test.ts"
     },
     {
@@ -9207,7 +9243,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/godot-bridge.test.ts",
       "source_location": "L9",
       "id": "tests_godot_bridge_test_connectclient",
-      "community": 51,
+      "community": 1274,
       "norm_label": "connectclient()"
     },
     {
@@ -9216,7 +9252,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/godot-bridge.test.ts",
       "source_location": "L18",
       "id": "tests_godot_bridge_test_nextmessage",
-      "community": 51,
+      "community": 1274,
       "norm_label": "nextmessage()"
     },
     {
@@ -9225,7 +9261,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/godot-bridge.test.ts",
       "source_location": "L57",
       "id": "tests_godot_bridge_test_blocker",
-      "community": 51,
+      "community": 1274,
       "norm_label": "blocker"
     },
     {
@@ -9234,7 +9270,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/godot-bridge.test.ts",
       "source_location": "L83",
       "id": "tests_godot_bridge_test_status",
-      "community": 51,
+      "community": 1274,
       "norm_label": "status"
     },
     {
@@ -9243,7 +9279,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/godot-bridge.test.ts",
       "source_location": "L123",
       "id": "tests_godot_bridge_test_events",
-      "community": 51,
+      "community": 1274,
       "norm_label": "events"
     },
     {
@@ -9261,7 +9297,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/godot-bridge.test.ts",
       "source_location": "L174",
       "id": "tests_godot_bridge_test_closepromise",
-      "community": 51,
+      "community": 1274,
       "norm_label": "closepromise"
     },
     {
@@ -9270,7 +9306,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/godot-bridge.test.ts",
       "source_location": "L253",
       "id": "tests_godot_bridge_test_msgpromise",
-      "community": 51,
+      "community": 1274,
       "norm_label": "msgpromise"
     },
     {
@@ -9279,7 +9315,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/godot-bridge.test.ts",
       "source_location": "L256",
       "id": "tests_godot_bridge_test_resultpromise",
-      "community": 51,
+      "community": 1274,
       "norm_label": "resultpromise"
     },
     {
@@ -9369,7 +9405,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/proxy-client.test.ts",
       "source_location": "L1",
       "id": "references_godot_mcp_tomyud1_mcp_server_src_tests_proxy_client_test_ts",
-      "community": 35,
+      "community": 1184,
       "norm_label": "proxy-client.test.ts"
     },
     {
@@ -9378,7 +9414,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/proxy-client.test.ts",
       "source_location": "L18",
       "id": "tests_proxy_client_test_noop",
-      "community": 35,
+      "community": 1184,
       "norm_label": "noop()"
     },
     {
@@ -9387,7 +9423,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/proxy-client.test.ts",
       "source_location": "L51",
       "id": "tests_proxy_client_test_executor",
-      "community": 35,
+      "community": 1184,
       "norm_label": "executor"
     },
     {
@@ -9396,7 +9432,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/tool-registry.test.ts",
       "source_location": "L1",
       "id": "references_godot_mcp_tomyud1_mcp_server_src_tests_tool_registry_test_ts",
-      "community": 1252,
+      "community": 51,
       "norm_label": "tool-registry.test.ts"
     },
     {
@@ -9405,7 +9441,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/tool-registry.test.ts",
       "source_location": "L8",
       "id": "tests_tool_registry_test_getexecutortoolnames",
-      "community": 1252,
+      "community": 51,
       "norm_label": "getexecutortoolnames()"
     },
     {
@@ -9414,7 +9450,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/tool-registry.test.ts",
       "source_location": "L19",
       "id": "tests_tool_registry_test_getruntimetoolnames",
-      "community": 1252,
+      "community": 51,
       "norm_label": "getruntimetoolnames()"
     },
     {
@@ -9423,7 +9459,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/tool-registry.test.ts",
       "source_location": "L45",
       "id": "tests_tool_registry_test_names",
-      "community": 1252,
+      "community": 51,
       "norm_label": "names"
     },
     {
@@ -9432,7 +9468,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/tool-registry.test.ts",
       "source_location": "L59",
       "id": "tests_tool_registry_test_executortools",
-      "community": 1252,
+      "community": 51,
       "norm_label": "executortools"
     },
     {
@@ -9441,7 +9477,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/tool-registry.test.ts",
       "source_location": "L60",
       "id": "tests_tool_registry_test_runtimetools",
-      "community": 1252,
+      "community": 51,
       "norm_label": "runtimetools"
     },
     {
@@ -9450,7 +9486,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tests/tool-registry.test.ts",
       "source_location": "L61",
       "id": "tests_tool_registry_test_missing",
-      "community": 1252,
+      "community": 51,
       "norm_label": "missing"
     },
     {
@@ -9504,7 +9540,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tools/index.ts",
       "source_location": "L13",
       "id": "tools_index_alltools",
-      "community": 1252,
+      "community": 51,
       "norm_label": "alltools"
     },
     {
@@ -9513,7 +9549,7 @@
       "source_file": "references/godot-mcp-tomyud1/mcp-server/src/tools/index.ts",
       "source_location": "L22",
       "id": "tools_index_toolexists",
-      "community": 1184,
+      "community": 35,
       "norm_label": "toolexists()"
     },
     {
@@ -12532,6 +12568,87 @@
       "norm_label": "out"
     },
     {
+      "label": "build-registry-26.mjs",
+      "file_type": "code",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L1",
+      "id": "scripts_build_registry_26_mjs",
+      "community": 1275,
+      "norm_label": "build-registry-26.mjs"
+    },
+    {
+      "label": "root",
+      "file_type": "code",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L12",
+      "id": "scripts_build_registry_26_root",
+      "community": 1275,
+      "norm_label": "root"
+    },
+    {
+      "label": "regPath",
+      "file_type": "code",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L13",
+      "id": "scripts_build_registry_26_regpath",
+      "community": 1275,
+      "norm_label": "regpath"
+    },
+    {
+      "label": "existing",
+      "file_type": "code",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L14",
+      "id": "scripts_build_registry_26_existing",
+      "community": 1275,
+      "norm_label": "existing"
+    },
+    {
+      "label": "tool()",
+      "file_type": "code",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L16",
+      "id": "scripts_build_registry_26_tool",
+      "community": 1275,
+      "norm_label": "tool()"
+    },
+    {
+      "label": "methods",
+      "file_type": "code",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L35",
+      "id": "scripts_build_registry_26_methods",
+      "community": 1275,
+      "norm_label": "methods"
+    },
+    {
+      "label": "newMethodNames",
+      "file_type": "code",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L105",
+      "id": "scripts_build_registry_26_newmethodnames",
+      "community": 1275,
+      "norm_label": "newmethodnames"
+    },
+    {
+      "label": "kept",
+      "file_type": "code",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L106",
+      "id": "scripts_build_registry_26_kept",
+      "community": 1275,
+      "norm_label": "kept"
+    },
+    {
+      "label": "out",
+      "file_type": "code",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L107",
+      "id": "scripts_build_registry_26_out",
+      "community": 1275,
+      "norm_label": "out"
+    },
+    {
       "label": "catalog-sync.mjs",
       "file_type": "code",
       "source_file": "scripts/catalog-sync.mjs",
@@ -13345,7 +13462,7 @@
       "label": "categories",
       "file_type": "code",
       "source_file": "scripts/validate-catalog-gate.mjs",
-      "source_location": "L48",
+      "source_location": "L52",
       "id": "scripts_validate_catalog_gate_categories",
       "community": 1180,
       "norm_label": "categories"
@@ -13354,7 +13471,7 @@
       "label": "handlerFile",
       "file_type": "code",
       "source_file": "scripts/validate-catalog-gate.mjs",
-      "source_location": "L51",
+      "source_location": "L55",
       "id": "scripts_validate_catalog_gate_handlerfile",
       "community": 1180,
       "norm_label": "handlerfile"
@@ -13363,7 +13480,7 @@
       "label": "appCodes",
       "file_type": "code",
       "source_file": "scripts/validate-catalog-gate.mjs",
-      "source_location": "L61",
+      "source_location": "L65",
       "id": "scripts_validate_catalog_gate_appcodes",
       "community": 1180,
       "norm_label": "appcodes"
@@ -13372,7 +13489,7 @@
       "label": "gdMatches",
       "file_type": "code",
       "source_file": "scripts/validate-catalog-gate.mjs",
-      "source_location": "L62",
+      "source_location": "L66",
       "id": "scripts_validate_catalog_gate_gdmatches",
       "community": 1180,
       "norm_label": "gdmatches"
@@ -13381,7 +13498,7 @@
       "label": "gdCodes",
       "file_type": "code",
       "source_file": "scripts/validate-catalog-gate.mjs",
-      "source_location": "L63",
+      "source_location": "L67",
       "id": "scripts_validate_catalog_gate_gdcodes",
       "community": 1180,
       "norm_label": "gdcodes"
@@ -13390,7 +13507,7 @@
       "label": "missingSchema",
       "file_type": "code",
       "source_file": "scripts/validate-catalog-gate.mjs",
-      "source_location": "L70",
+      "source_location": "L74",
       "id": "scripts_validate_catalog_gate_missingschema",
       "community": 1180,
       "norm_label": "missingschema"
@@ -38653,7 +38770,7 @@
       "label": "GitNexus \u2014 Code Intelligence",
       "file_type": "document",
       "source_file": "AGENTS.md",
-      "source_location": "L36",
+      "source_location": "L37",
       "id": "godot_mcp_marcel_agents_gitnexus_code_intelligence",
       "community": 86,
       "norm_label": "gitnexus \u2014 code intelligence"
@@ -38662,7 +38779,7 @@
       "label": "Always Do",
       "file_type": "document",
       "source_file": "AGENTS.md",
-      "source_location": "L42",
+      "source_location": "L45",
       "id": "godot_mcp_marcel_agents_always_do",
       "community": 86,
       "norm_label": "always do"
@@ -38671,7 +38788,7 @@
       "label": "Never Do",
       "file_type": "document",
       "source_file": "AGENTS.md",
-      "source_location": "L50",
+      "source_location": "L59",
       "id": "godot_mcp_marcel_agents_never_do",
       "community": 86,
       "norm_label": "never do"
@@ -38680,7 +38797,7 @@
       "label": "Resources",
       "file_type": "document",
       "source_file": "AGENTS.md",
-      "source_location": "L57",
+      "source_location": "L67",
       "id": "godot_mcp_marcel_agents_resources",
       "community": 86,
       "norm_label": "resources"
@@ -38689,7 +38806,7 @@
       "label": "CLI",
       "file_type": "document",
       "source_file": "AGENTS.md",
-      "source_location": "L66",
+      "source_location": "L76",
       "id": "godot_mcp_marcel_agents_cli",
       "community": 86,
       "norm_label": "cli"
@@ -38869,7 +38986,7 @@
       "label": "GitNexus \u2014 Code Intelligence",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L14",
+      "source_location": "L15",
       "id": "godot_mcp_marcel_claude_gitnexus_code_intelligence",
       "community": 172,
       "norm_label": "gitnexus \u2014 code intelligence"
@@ -38878,7 +38995,7 @@
       "label": "Always Do",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L20",
+      "source_location": "L23",
       "id": "godot_mcp_marcel_claude_always_do",
       "community": 172,
       "norm_label": "always do"
@@ -38887,7 +39004,7 @@
       "label": "Never Do",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L28",
+      "source_location": "L37",
       "id": "godot_mcp_marcel_claude_never_do",
       "community": 172,
       "norm_label": "never do"
@@ -38896,7 +39013,7 @@
       "label": "Resources",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L35",
+      "source_location": "L45",
       "id": "godot_mcp_marcel_claude_resources",
       "community": 172,
       "norm_label": "resources"
@@ -38905,7 +39022,7 @@
       "label": "CLI",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L44",
+      "source_location": "L54",
       "id": "godot_mcp_marcel_claude_cli",
       "community": 172,
       "norm_label": "cli"
@@ -39139,7 +39256,7 @@
       "label": "Why this exists",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L12",
+      "source_location": "L18",
       "id": "godot_mcp_marcel_readme_why_this_exists",
       "community": 87,
       "norm_label": "why this exists"
@@ -39148,7 +39265,7 @@
       "label": "Quick start (under 10 minutes)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L23",
+      "source_location": "L29",
       "id": "godot_mcp_marcel_readme_quick_start_under_10_minutes",
       "community": 87,
       "norm_label": "quick start (under 10 minutes)"
@@ -39157,7 +39274,7 @@
       "label": "code:powershell (# 1. clone + install + build)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L25",
+      "source_location": "L31",
       "id": "godot_mcp_marcel_readme_codeblock_1",
       "community": 87,
       "norm_label": "code:powershell (# 1. clone + install + build)"
@@ -39166,7 +39283,7 @@
       "label": "code:jsonc ({)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L45",
+      "source_location": "L51",
       "id": "godot_mcp_marcel_readme_codeblock_2",
       "community": 87,
       "norm_label": "code:jsonc ({)"
@@ -39175,7 +39292,7 @@
       "label": "Detailed guides",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L66",
+      "source_location": "L72",
       "id": "godot_mcp_marcel_readme_detailed_guides",
       "community": 87,
       "norm_label": "detailed guides"
@@ -39184,7 +39301,7 @@
       "label": "What ships in this repo",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L82",
+      "source_location": "L88",
       "id": "godot_mcp_marcel_readme_what_ships_in_this_repo",
       "community": 87,
       "norm_label": "what ships in this repo"
@@ -39193,7 +39310,7 @@
       "label": "Verifying your install",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L94",
+      "source_location": "L100",
       "id": "godot_mcp_marcel_readme_verifying_your_install",
       "community": 87,
       "norm_label": "verifying your install"
@@ -39202,7 +39319,7 @@
       "label": "code:powershell (npm run lint                # ESLint @terravolt/godot-mcp)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L96",
+      "source_location": "L102",
       "id": "godot_mcp_marcel_readme_codeblock_3",
       "community": 87,
       "norm_label": "code:powershell (npm run lint                # eslint @terravolt/godot-mcp)"
@@ -39211,7 +39328,7 @@
       "label": "code:powershell ($env:TERRAVOLT_GODOT_BINARY = (Get-Content .terravolt/godot-)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L107",
+      "source_location": "L115",
       "id": "godot_mcp_marcel_readme_codeblock_4",
       "community": 87,
       "norm_label": "code:powershell ($env:terravolt_godot_binary = (get-content .terravolt/godot-)"
@@ -39220,7 +39337,7 @@
       "label": "Status",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L112",
+      "source_location": "L120",
       "id": "godot_mcp_marcel_readme_status",
       "community": 87,
       "norm_label": "status"
@@ -39229,7 +39346,7 @@
       "label": "Contributing",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L128",
+      "source_location": "L138",
       "id": "godot_mcp_marcel_readme_contributing",
       "community": 87,
       "norm_label": "contributing"
@@ -39238,7 +39355,7 @@
       "label": "Governance",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L138",
+      "source_location": "L148",
       "id": "godot_mcp_marcel_readme_governance",
       "community": 87,
       "norm_label": "governance"
@@ -39247,7 +39364,7 @@
       "label": "Reference clones (local, not vendored)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L144",
+      "source_location": "L154",
       "id": "godot_mcp_marcel_readme_reference_clones_local_not_vendored",
       "community": 87,
       "norm_label": "reference clones (local, not vendored)"
@@ -39256,7 +39373,7 @@
       "label": "code:bash (git clone --depth 1 https://github.com/godotengine/godot-doc)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L146",
+      "source_location": "L156",
       "id": "godot_mcp_marcel_readme_codeblock_5",
       "community": 87,
       "norm_label": "code:bash (git clone --depth 1 https://github.com/godotengine/godot-doc)"
@@ -39265,7 +39382,7 @@
       "label": "Code intelligence",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L156",
+      "source_location": "L166",
       "id": "godot_mcp_marcel_readme_code_intelligence",
       "community": 87,
       "norm_label": "code intelligence"
@@ -39274,7 +39391,7 @@
       "label": "code:powershell (npm run omni:intel          # runs intel:gitnexus, intel:gra)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L160",
+      "source_location": "L170",
       "id": "godot_mcp_marcel_readme_codeblock_6",
       "community": 87,
       "norm_label": "code:powershell (npm run omni:intel          # runs intel:gitnexus, intel:gra)"
@@ -40097,6 +40214,24 @@
       "id": "catalog_analysis_catalog_analysis",
       "community": 1209,
       "norm_label": "catalog: `analysis.*`"
+    },
+    {
+      "label": "android.md",
+      "file_type": "document",
+      "source_file": "docs/catalog/android.md",
+      "source_location": "L1",
+      "id": "docs_catalog_android_md",
+      "community": 1279,
+      "norm_label": "android.md"
+    },
+    {
+      "label": "Catalog: `android.*`",
+      "file_type": "document",
+      "source_file": "docs/catalog/android.md",
+      "source_location": "L1",
+      "id": "catalog_android_catalog_android",
+      "community": 1279,
+      "norm_label": "catalog: `android.*`"
     },
     {
       "label": "animation.md",
@@ -41209,7 +41344,7 @@
       "label": "Act 5 \u2014 Play in editor",
       "file_type": "document",
       "source_file": "docs/demos/vibe-coding-walkthrough.md",
-      "source_location": "L52",
+      "source_location": "L54",
       "id": "demos_vibe_coding_walkthrough_act_5_play_in_editor",
       "community": 1235,
       "norm_label": "act 5 \u2014 play in editor"
@@ -41218,7 +41353,7 @@
       "label": "Reference alignment",
       "file_type": "document",
       "source_file": "docs/demos/vibe-coding-walkthrough.md",
-      "source_location": "L60",
+      "source_location": "L62",
       "id": "demos_vibe_coding_walkthrough_reference_alignment",
       "community": 1235,
       "norm_label": "reference alignment"
@@ -41227,7 +41362,7 @@
       "label": "Known limitations in this demo",
       "file_type": "document",
       "source_file": "docs/demos/vibe-coding-walkthrough.md",
-      "source_location": "L73",
+      "source_location": "L75",
       "id": "demos_vibe_coding_walkthrough_known_limitations_in_this_demo",
       "community": 1235,
       "norm_label": "known limitations in this demo"
@@ -41821,7 +41956,7 @@
       "label": "5. Plug into Cursor",
       "file_type": "document",
       "source_file": "docs/guides/quick-start.md",
-      "source_location": "L89",
+      "source_location": "L91",
       "id": "guides_quick_start_5_plug_into_cursor",
       "community": 1139,
       "norm_label": "5. plug into cursor"
@@ -41830,7 +41965,7 @@
       "label": "code:jsonc ({)",
       "file_type": "document",
       "source_file": "docs/guides/quick-start.md",
-      "source_location": "L93",
+      "source_location": "L95",
       "id": "guides_quick_start_codeblock_9",
       "community": 1139,
       "norm_label": "code:jsonc ({)"
@@ -41839,7 +41974,7 @@
       "label": "code:jsonc ({ \"method\": \"scene.list\", \"params\": {} })",
       "file_type": "document",
       "source_file": "docs/guides/quick-start.md",
-      "source_location": "L118",
+      "source_location": "L120",
       "id": "guides_quick_start_codeblock_10",
       "community": 1139,
       "norm_label": "code:jsonc ({ \"method\": \"scene.list\", \"params\": {} })"
@@ -41848,7 +41983,7 @@
       "label": "6. Verify the connection",
       "file_type": "document",
       "source_file": "docs/guides/quick-start.md",
-      "source_location": "L128",
+      "source_location": "L132",
       "id": "guides_quick_start_6_verify_the_connection",
       "community": 1139,
       "norm_label": "6. verify the connection"
@@ -41857,7 +41992,7 @@
       "label": "code:jsonc ({)",
       "file_type": "document",
       "source_file": "docs/guides/quick-start.md",
-      "source_location": "L132",
+      "source_location": "L136",
       "id": "guides_quick_start_codeblock_11",
       "community": 1139,
       "norm_label": "code:jsonc ({)"
@@ -41866,7 +42001,7 @@
       "label": "7. Next steps",
       "file_type": "document",
       "source_file": "docs/guides/quick-start.md",
-      "source_location": "L151",
+      "source_location": "L155",
       "id": "guides_quick_start_7_next_steps",
       "community": 1139,
       "norm_label": "7. next steps"
@@ -42226,7 +42361,7 @@
       "label": "Bucket 1: \"Is everything wired up correctly?\" \u2014 health & discovery",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L20",
+      "source_location": "L21",
       "id": "guides_use_cases_bucket_1_is_everything_wired_up_correctly_health_discovery",
       "community": 1163,
       "norm_label": "bucket 1: \"is everything wired up correctly?\" \u2014 health & discovery"
@@ -42235,7 +42370,7 @@
       "label": "1. `tools.health` \u2014 the master sanity check",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L25",
+      "source_location": "L26",
       "id": "guides_use_cases_1_tools_health_the_master_sanity_check",
       "community": 1163,
       "norm_label": "1. `tools.health` \u2014 the master sanity check"
@@ -42244,7 +42379,7 @@
       "label": "2. `ping` \u2014 am I still connected?",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L36",
+      "source_location": "L37",
       "id": "guides_use_cases_2_ping_am_i_still_connected",
       "community": 1163,
       "norm_label": "2. `ping` \u2014 am i still connected?"
@@ -42253,7 +42388,7 @@
       "label": "3. `server.info` \u2014 what's actually running?",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L46",
+      "source_location": "L47",
       "id": "guides_use_cases_3_server_info_what_s_actually_running",
       "community": 1163,
       "norm_label": "3. `server.info` \u2014 what's actually running?"
@@ -42262,7 +42397,7 @@
       "label": "4. `tools.list` \u2014 what can the AI actually do?",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L56",
+      "source_location": "L57",
       "id": "guides_use_cases_4_tools_list_what_can_the_ai_actually_do",
       "community": 1163,
       "norm_label": "4. `tools.list` \u2014 what can the ai actually do?"
@@ -42271,7 +42406,7 @@
       "label": "5. `tools.describe` \u2014 show me the exact arguments",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L65",
+      "source_location": "L66",
       "id": "guides_use_cases_5_tools_describe_show_me_the_exact_arguments",
       "community": 1163,
       "norm_label": "5. `tools.describe` \u2014 show me the exact arguments"
@@ -42280,7 +42415,7 @@
       "label": "Bucket 2: \"I'm building gameplay\" \u2014 daily editor work",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L76",
+      "source_location": "L77",
       "id": "guides_use_cases_bucket_2_i_m_building_gameplay_daily_editor_work",
       "community": 1163,
       "norm_label": "bucket 2: \"i'm building gameplay\" \u2014 daily editor work"
@@ -42289,7 +42424,7 @@
       "label": "6. `log.tail` \u2014 read what Godot just printed",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L81",
+      "source_location": "L82",
       "id": "guides_use_cases_6_log_tail_read_what_godot_just_printed",
       "community": 1163,
       "norm_label": "6. `log.tail` \u2014 read what godot just printed"
@@ -42298,7 +42433,7 @@
       "label": "7. `context.fetch_raw` \u2014 try a daemon method that isn't a tool yet",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L93",
+      "source_location": "L94",
       "id": "guides_use_cases_7_context_fetch_raw_try_a_daemon_method_that_isn_t_a_tool_yet",
       "community": 1163,
       "norm_label": "7. `context.fetch_raw` \u2014 try a daemon method that isn't a tool yet"
@@ -42307,7 +42442,7 @@
       "label": "Bucket 3: \"I want a compile guard before I waste time\" \u2014 headless",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L107",
+      "source_location": "L108",
       "id": "guides_use_cases_bucket_3_i_want_a_compile_guard_before_i_waste_time_headless",
       "community": 1163,
       "norm_label": "bucket 3: \"i want a compile guard before i waste time\" \u2014 headless"
@@ -42316,7 +42451,7 @@
       "label": "8. `headless.start_project` \u2014 boot a background Godot",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L112",
+      "source_location": "L113",
       "id": "guides_use_cases_8_headless_start_project_boot_a_background_godot",
       "community": 1163,
       "norm_label": "8. `headless.start_project` \u2014 boot a background godot"
@@ -42325,7 +42460,7 @@
       "label": "9. `headless.status` \u2014 is the background Godot still alive?",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L124",
+      "source_location": "L125",
       "id": "guides_use_cases_9_headless_status_is_the_background_godot_still_alive",
       "community": 1163,
       "norm_label": "9. `headless.status` \u2014 is the background godot still alive?"
@@ -42334,7 +42469,7 @@
       "label": "10. `headless.stop` \u2014 close the background Godot",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L133",
+      "source_location": "L134",
       "id": "guides_use_cases_10_headless_stop_close_the_background_godot",
       "community": 1163,
       "norm_label": "10. `headless.stop` \u2014 close the background godot"
@@ -42343,7 +42478,7 @@
       "label": "11. `headless.validate_script` \u2014 compile-check a `.gd` file",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L142",
+      "source_location": "L143",
       "id": "guides_use_cases_11_headless_validate_script_compile_check_a_gd_file",
       "community": 1163,
       "norm_label": "11. `headless.validate_script` \u2014 compile-check a `.gd` file"
@@ -42352,7 +42487,7 @@
       "label": "code:jsonc ({ \"path\": \"C:\\\\path\\\\to\\\\my-game\\\\scripts\\\\player.gd\", \"proj)",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L159",
+      "source_location": "L160",
       "id": "guides_use_cases_codeblock_1",
       "community": 1163,
       "norm_label": "code:jsonc ({ \"path\": \"c:\\\\path\\\\to\\\\my-game\\\\scripts\\\\player.gd\", \"proj)"
@@ -42361,7 +42496,7 @@
       "label": "12. `tools.metrics` \u2014 what did I actually run today?",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L167",
+      "source_location": "L168",
       "id": "guides_use_cases_12_tools_metrics_what_did_i_actually_run_today",
       "community": 1163,
       "norm_label": "12. `tools.metrics` \u2014 what did i actually run today?"
@@ -42370,7 +42505,7 @@
       "label": "13. `tools.bottlenecks` \u2014 what's the slowest?",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L177",
+      "source_location": "L178",
       "id": "guides_use_cases_13_tools_bottlenecks_what_s_the_slowest",
       "community": 1163,
       "norm_label": "13. `tools.bottlenecks` \u2014 what's the slowest?"
@@ -42379,7 +42514,7 @@
       "label": "Bonus capabilities (not separate tools, behaviors)",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L188",
+      "source_location": "L189",
       "id": "guides_use_cases_bonus_capabilities_not_separate_tools_behaviors",
       "community": 1163,
       "norm_label": "bonus capabilities (not separate tools, behaviors)"
@@ -42388,7 +42523,7 @@
       "label": "Auto-heal hints in every error",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L190",
+      "source_location": "L191",
       "id": "guides_use_cases_auto_heal_hints_in_every_error",
       "community": 1163,
       "norm_label": "auto-heal hints in every error"
@@ -42397,7 +42532,7 @@
       "label": "Headless fallback for `ping` and `server.info`",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L199",
+      "source_location": "L200",
       "id": "guides_use_cases_headless_fallback_for_ping_and_server_info",
       "community": 1163,
       "norm_label": "headless fallback for `ping` and `server.info`"
@@ -42406,7 +42541,7 @@
       "label": "Cooperative cancellation",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L208",
+      "source_location": "L209",
       "id": "guides_use_cases_cooperative_cancellation",
       "community": 1163,
       "norm_label": "cooperative cancellation"
@@ -42415,7 +42550,7 @@
       "label": "Catalog version pinning",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L214",
+      "source_location": "L215",
       "id": "guides_use_cases_catalog_version_pinning",
       "community": 1163,
       "norm_label": "catalog version pinning"
@@ -42424,7 +42559,7 @@
       "label": "\"A day in the life\" \u2014 your first AI-assisted Godot session",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L222",
+      "source_location": "L223",
       "id": "guides_use_cases_a_day_in_the_life_your_first_ai_assisted_godot_session",
       "community": 1163,
       "norm_label": "\"a day in the life\" \u2014 your first ai-assisted godot session"
@@ -42433,7 +42568,7 @@
       "label": "What's NOT supported yet (so you don't waste time asking)",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L250",
+      "source_location": "L251",
       "id": "guides_use_cases_what_s_not_supported_yet_so_you_don_t_waste_time_asking",
       "community": 1163,
       "norm_label": "what's not supported yet (so you don't waste time asking)"
@@ -42442,7 +42577,7 @@
       "label": "See also",
       "file_type": "document",
       "source_file": "docs/guides/use-cases.md",
-      "source_location": "L273",
+      "source_location": "L276",
       "id": "guides_use_cases_see_also",
       "community": 1163,
       "norm_label": "see also"
@@ -51646,6 +51781,105 @@
       "norm_label": "25.14 what \"done\" looks like"
     },
     {
+      "label": "26-android-and-scenario.md",
+      "file_type": "document",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L1",
+      "id": "docs_tasklist_26_android_and_scenario_md",
+      "community": 1252,
+      "norm_label": "26-android-and-scenario.md"
+    },
+    {
+      "label": "26 \u2014 Android deploy chain + scenario orchestration",
+      "file_type": "document",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L1",
+      "id": "tasklist_26_android_and_scenario_26_android_deploy_chain_scenario_orchestration",
+      "community": 1252,
+      "norm_label": "26 \u2014 android deploy chain + scenario orchestration"
+    },
+    {
+      "label": "26.1 Header",
+      "file_type": "document",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L10",
+      "id": "tasklist_26_android_and_scenario_26_1_header",
+      "community": 1252,
+      "norm_label": "26.1 header"
+    },
+    {
+      "label": "26.2 Phase placement",
+      "file_type": "document",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L17",
+      "id": "tasklist_26_android_and_scenario_26_2_phase_placement",
+      "community": 1252,
+      "norm_label": "26.2 phase placement"
+    },
+    {
+      "label": "26.3 Inputs / prerequisites",
+      "file_type": "document",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L21",
+      "id": "tasklist_26_android_and_scenario_26_3_inputs_prerequisites",
+      "community": 1252,
+      "norm_label": "26.3 inputs / prerequisites"
+    },
+    {
+      "label": "26.4 Outputs",
+      "file_type": "document",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L29",
+      "id": "tasklist_26_android_and_scenario_26_4_outputs",
+      "community": 1252,
+      "norm_label": "26.4 outputs"
+    },
+    {
+      "label": "26.5 New tools",
+      "file_type": "document",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L45",
+      "id": "tasklist_26_android_and_scenario_26_5_new_tools",
+      "community": 1252,
+      "norm_label": "26.5 new tools"
+    },
+    {
+      "label": "26.6 Acceptance criteria",
+      "file_type": "document",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L54",
+      "id": "tasklist_26_android_and_scenario_26_6_acceptance_criteria",
+      "community": 1252,
+      "norm_label": "26.6 acceptance criteria"
+    },
+    {
+      "label": "26.7 Verification (smoke)",
+      "file_type": "document",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L63",
+      "id": "tasklist_26_android_and_scenario_26_7_verification_smoke",
+      "community": 1252,
+      "norm_label": "26.7 verification (smoke)"
+    },
+    {
+      "label": "code:bash (# from H:\\Godot MCP Marcel)",
+      "file_type": "document",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L65",
+      "id": "tasklist_26_android_and_scenario_codeblock_1",
+      "community": 1252,
+      "norm_label": "code:bash (# from h:\\godot mcp marcel)"
+    },
+    {
+      "label": "26.8 Why this lives outside the `08` umbrella",
+      "file_type": "document",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L74",
+      "id": "tasklist_26_android_and_scenario_26_8_why_this_lives_outside_the_08_umbrella",
+      "community": 1252,
+      "norm_label": "26.8 why this lives outside the `08` umbrella"
+    },
+    {
       "label": "tv-00-10-checkpoint.md",
       "file_type": "document",
       "source_file": "docs/validation/tv-00-10-checkpoint.md",
@@ -52123,19 +52357,19 @@
       "norm_label": "tv-00-25-checkpoint.md"
     },
     {
-      "label": "Tasklist TV-00\u201325 validation checkpoint",
+      "label": "Tasklist TV-00\u201326 validation checkpoint",
       "file_type": "document",
       "source_file": "docs/validation/tv-00-25-checkpoint.md",
       "source_location": "L1",
-      "id": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint",
+      "id": "validation_tv_00_25_checkpoint_tasklist_tv_00_26_validation_checkpoint",
       "community": 1205,
-      "norm_label": "tasklist tv-00\u201325 validation checkpoint"
+      "norm_label": "tasklist tv-00\u201326 validation checkpoint"
     },
     {
       "label": "Deliverables matrix (00\u201325)",
       "file_type": "document",
       "source_file": "docs/validation/tv-00-25-checkpoint.md",
-      "source_location": "L7",
+      "source_location": "L8",
       "id": "validation_tv_00_25_checkpoint_deliverables_matrix_00_25",
       "community": 1205,
       "norm_label": "deliverables matrix (00\u201325)"
@@ -52144,7 +52378,7 @@
       "label": "Automated checks",
       "file_type": "document",
       "source_file": "docs/validation/tv-00-25-checkpoint.md",
-      "source_location": "L33",
+      "source_location": "L35",
       "id": "validation_tv_00_25_checkpoint_automated_checks",
       "community": 1205,
       "norm_label": "automated checks"
@@ -52153,7 +52387,7 @@
       "label": "Catalog snapshot (registry)",
       "file_type": "document",
       "source_file": "docs/validation/tv-00-25-checkpoint.md",
-      "source_location": "L50",
+      "source_location": "L52",
       "id": "validation_tv_00_25_checkpoint_catalog_snapshot_registry",
       "community": 1205,
       "norm_label": "catalog snapshot (registry)"
@@ -52162,7 +52396,7 @@
       "label": "Methods by category (tasks 11\u201324)",
       "file_type": "document",
       "source_file": "docs/validation/tv-00-25-checkpoint.md",
-      "source_location": "L60",
+      "source_location": "L62",
       "id": "validation_tv_00_25_checkpoint_methods_by_category_tasks_11_24",
       "community": 1205,
       "norm_label": "methods by category (tasks 11\u201324)"
@@ -52171,7 +52405,7 @@
       "label": "Reference-repo alignment (4 main references)",
       "file_type": "document",
       "source_file": "docs/validation/tv-00-25-checkpoint.md",
-      "source_location": "L92",
+      "source_location": "L96",
       "id": "validation_tv_00_25_checkpoint_reference_repo_alignment_4_main_references",
       "community": 1205,
       "norm_label": "reference-repo alignment (4 main references)"
@@ -52180,7 +52414,7 @@
       "label": "Task 21\u201325 acceptance (honest status)",
       "file_type": "document",
       "source_file": "docs/validation/tv-00-25-checkpoint.md",
-      "source_location": "L101",
+      "source_location": "L105",
       "id": "validation_tv_00_25_checkpoint_task_21_25_acceptance_honest_status",
       "community": 1205,
       "norm_label": "task 21\u201325 acceptance (honest status)"
@@ -52189,7 +52423,7 @@
       "label": "Known gaps (not blockers for 00\u201325 closure)",
       "file_type": "document",
       "source_file": "docs/validation/tv-00-25-checkpoint.md",
-      "source_location": "L115",
+      "source_location": "L121",
       "id": "validation_tv_00_25_checkpoint_known_gaps_not_blockers_for_00_25_closure",
       "community": 1205,
       "norm_label": "known gaps (not blockers for 00\u201325 closure)"
@@ -52198,7 +52432,7 @@
       "label": "References",
       "file_type": "document",
       "source_file": "docs/validation/tv-00-25-checkpoint.md",
-      "source_location": "L122",
+      "source_location": "L129",
       "id": "validation_tv_00_25_checkpoint_references",
       "community": 1205,
       "norm_label": "references"
@@ -70645,6 +70879,15 @@
       "norm_label": "10.6.3 test selection per category"
     },
     {
+      "label": "Tasklist TV-00\u201325 validation checkpoint",
+      "file_type": "document",
+      "source_file": "docs/validation/tv-00-25-checkpoint.md",
+      "source_location": "L1",
+      "community": 1205,
+      "norm_label": "tasklist tv-00\u201325 validation checkpoint",
+      "id": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint"
+    },
+    {
       "label": "audio_input_headless.test.mjs",
       "file_type": "code",
       "source_file": "packages/mcp-server/tests/integration/audio/audio_input_headless.test.mjs",
@@ -72369,9 +72612,9 @@
       "source_file": ".prettierrc.json",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "prettierrc_json",
-      "target": "godot_mcp_marcel_prettierrc_endofline",
-      "confidence_score": 1.0
+      "target": "godot_mcp_marcel_prettierrc_endofline"
     },
     {
       "relation": "contains",
@@ -72609,9 +72852,9 @@
       "source_file": "package.json",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "godot_mcp_marcel_package_scripts",
-      "target": "godot_mcp_marcel_package_scripts_validate_catalog",
-      "confidence_score": 1.0
+      "target": "godot_mcp_marcel_package_scripts_validate_catalog"
     },
     {
       "relation": "contains",
@@ -76257,6 +76500,17 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "packages/mcp-server/tests/integration/android/android_and_scenario_headless.test.mjs",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "packages_mcp_server_tests_integration_android_android_and_scenario_headless_test_mjs",
+      "target": "headless_headlesscoordinator_headlesscoordinator",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "packages/mcp-server/tests/integration/animation/animation_headless.test.mjs",
       "source_location": "L9",
       "weight": 1.0,
@@ -79113,6 +79367,91 @@
       "confidence_score": 1.0,
       "source": "packages_mcp_server_tests_integration_analysis_analysis_editor_headless_test_mjs",
       "target": "analysis_analysis_editor_headless_test_coordinator"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/mcp-server/tests/integration/android/android_and_scenario_headless.test.mjs",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "packages_mcp_server_tests_integration_android_android_and_scenario_headless_test_mjs",
+      "target": "packages_mcp_server_tests_integration_lib_godot_test_env_mjs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/mcp-server/tests/integration/android/android_and_scenario_headless.test.mjs",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "packages_mcp_server_tests_integration_android_android_and_scenario_headless_test_mjs",
+      "target": "lib_godot_test_env_headlessconfig",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/mcp-server/tests/integration/android/android_and_scenario_headless.test.mjs",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "packages_mcp_server_tests_integration_android_android_and_scenario_headless_test_mjs",
+      "target": "lib_godot_test_env_loadgodotbinary",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/mcp-server/tests/integration/android/android_and_scenario_headless.test.mjs",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "packages_mcp_server_tests_integration_android_android_and_scenario_headless_test_mjs",
+      "target": "lib_godot_test_env_reporoot",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/mcp-server/tests/integration/android/android_and_scenario_headless.test.mjs",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "packages_mcp_server_tests_integration_android_android_and_scenario_headless_test_mjs",
+      "target": "android_android_and_scenario_headless_test_godotbinary",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/mcp-server/tests/integration/android/android_and_scenario_headless.test.mjs",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "packages_mcp_server_tests_integration_android_android_and_scenario_headless_test_mjs",
+      "target": "android_android_and_scenario_headless_test_emptyfixture",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/mcp-server/tests/integration/android/android_and_scenario_headless.test.mjs",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "packages_mcp_server_tests_integration_android_android_and_scenario_headless_test_mjs",
+      "target": "android_android_and_scenario_headless_test_withcoordinator",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "packages/mcp-server/tests/integration/android/android_and_scenario_headless.test.mjs",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "android_android_and_scenario_headless_test_withcoordinator",
+      "target": "lib_godot_test_env_headlessconfig"
     },
     {
       "relation": "imports_from",
@@ -94041,6 +94380,108 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "scripts_build_registry_26_mjs",
+      "target": "scripts_lib_repo_root_mjs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "scripts_build_registry_26_mjs",
+      "target": "lib_repo_root_findterravoltreporoot",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "scripts_build_registry_26_mjs",
+      "target": "scripts_build_registry_26_root",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "scripts_build_registry_26_mjs",
+      "target": "scripts_build_registry_26_regpath",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "scripts_build_registry_26_mjs",
+      "target": "scripts_build_registry_26_existing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "scripts_build_registry_26_mjs",
+      "target": "scripts_build_registry_26_tool",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "scripts_build_registry_26_mjs",
+      "target": "scripts_build_registry_26_methods",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "scripts_build_registry_26_mjs",
+      "target": "scripts_build_registry_26_newmethodnames",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L106",
+      "weight": 1.0,
+      "source": "scripts_build_registry_26_mjs",
+      "target": "scripts_build_registry_26_kept",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/build-registry-26.mjs",
+      "source_location": "L107",
+      "weight": 1.0,
+      "source": "scripts_build_registry_26_mjs",
+      "target": "scripts_build_registry_26_out",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "scripts/catalog-sync.mjs",
       "source_location": "L9",
       "weight": 1.0,
@@ -94959,9 +95400,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_lib_repo_root_mjs",
-      "confidence_score": 1.0
+      "target": "scripts_lib_repo_root_mjs"
     },
     {
       "relation": "imports",
@@ -94970,9 +95411,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "lib_repo_root_findterravoltreporoot",
-      "confidence_score": 1.0
+      "target": "lib_repo_root_findterravoltreporoot"
     },
     {
       "relation": "contains",
@@ -94980,9 +95421,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_root",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_root"
     },
     {
       "relation": "contains",
@@ -94990,9 +95431,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_regpath",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_regpath"
     },
     {
       "relation": "contains",
@@ -95000,9 +95441,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_errpath",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_errpath"
     },
     {
       "relation": "contains",
@@ -95010,9 +95451,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_opspath",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_opspath"
     },
     {
       "relation": "contains",
@@ -95020,9 +95461,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_driverpath",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_driverpath"
     },
     {
       "relation": "contains",
@@ -95030,9 +95471,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_mainpath",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_mainpath"
     },
     {
       "relation": "contains",
@@ -95040,9 +95481,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_errgdpath",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_errgdpath"
     },
     {
       "relation": "contains",
@@ -95050,9 +95491,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_handlersdir",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_handlersdir"
     },
     {
       "relation": "contains",
@@ -95060,9 +95501,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_min_tools",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_min_tools"
     },
     {
       "relation": "contains",
@@ -95070,9 +95511,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_reg",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_reg"
     },
     {
       "relation": "contains",
@@ -95080,9 +95521,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_errreg",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_errreg"
     },
     {
       "relation": "contains",
@@ -95090,9 +95531,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_main",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_main"
     },
     {
       "relation": "contains",
@@ -95100,9 +95541,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_errgd",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_errgd"
     },
     {
       "relation": "contains",
@@ -95110,9 +95551,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_failures",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_failures"
     },
     {
       "relation": "contains",
@@ -95120,9 +95561,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_missingheadless",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_missingheadless"
     },
     {
       "relation": "contains",
@@ -95130,9 +95571,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L45",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_handlerfiles",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_handlerfiles"
     },
     {
       "relation": "contains",
@@ -95140,9 +95581,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L48",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_categories",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_categories"
     },
     {
       "relation": "contains",
@@ -95150,9 +95591,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L51",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_handlerfile",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_handlerfile"
     },
     {
       "relation": "contains",
@@ -95160,9 +95601,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L61",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_appcodes",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_appcodes"
     },
     {
       "relation": "contains",
@@ -95170,9 +95611,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L62",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_gdmatches",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_gdmatches"
     },
     {
       "relation": "contains",
@@ -95180,9 +95621,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L63",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_gdcodes",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_gdcodes"
     },
     {
       "relation": "contains",
@@ -95190,9 +95631,9 @@
       "source_file": "scripts/validate-catalog-gate.mjs",
       "source_location": "L70",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_validate_catalog_gate_mjs",
-      "target": "scripts_validate_catalog_gate_missingschema",
-      "confidence_score": 1.0
+      "target": "scripts_validate_catalog_gate_missingschema"
     },
     {
       "relation": "contains",
@@ -118603,6 +119044,16 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "docs/catalog/android.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "docs_catalog_android_md",
+      "target": "catalog_android_catalog_android",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "docs/catalog/animation.md",
       "source_location": "L1",
       "weight": 1.0,
@@ -118916,9 +119367,9 @@
       "source_file": "docs/catalog/parity.md",
       "source_location": "L119",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "catalog_parity_shipped_parity_today",
-      "target": "catalog_parity_audio_input_catalog_0_13_0",
-      "confidence_score": 1.0
+      "target": "catalog_parity_audio_input_catalog_0_13_0"
     },
     {
       "relation": "contains",
@@ -118926,9 +119377,9 @@
       "source_file": "docs/catalog/parity.md",
       "source_location": "L128",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "catalog_parity_shipped_parity_today",
-      "target": "catalog_parity_scene_3d_catalog_0_14_0",
-      "confidence_score": 1.0
+      "target": "catalog_parity_scene_3d_catalog_0_14_0"
     },
     {
       "relation": "contains",
@@ -118936,9 +119387,9 @@
       "source_file": "docs/catalog/parity.md",
       "source_location": "L134",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "catalog_parity_shipped_parity_today",
-      "target": "catalog_parity_testing_profile_export_catalog_0_15_0",
-      "confidence_score": 1.0
+      "target": "catalog_parity_testing_profile_export_catalog_0_15_0"
     },
     {
       "relation": "contains",
@@ -118946,9 +119397,9 @@
       "source_file": "docs/catalog/parity.md",
       "source_location": "L142",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "catalog_parity_shipped_parity_today",
-      "target": "catalog_parity_macro_scaffolders_catalog_0_16_0",
-      "confidence_score": 1.0
+      "target": "catalog_parity_macro_scaffolders_catalog_0_16_0"
     },
     {
       "relation": "contains",
@@ -119506,9 +119957,9 @@
       "source_file": "docs/demos/vibe-coding-walkthrough.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "docs_demos_vibe_coding_walkthrough_md",
-      "target": "demos_vibe_coding_walkthrough_vibe_coding_walkthrough_2d_platformer_slice",
-      "confidence_score": 1.0
+      "target": "demos_vibe_coding_walkthrough_vibe_coding_walkthrough_2d_platformer_slice"
     },
     {
       "relation": "contains",
@@ -119516,9 +119967,9 @@
       "source_file": "docs/demos/vibe-coding-walkthrough.md",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "demos_vibe_coding_walkthrough_vibe_coding_walkthrough_2d_platformer_slice",
-      "target": "demos_vibe_coding_walkthrough_act_1_health_and_discovery_2_min",
-      "confidence_score": 1.0
+      "target": "demos_vibe_coding_walkthrough_act_1_health_and_discovery_2_min"
     },
     {
       "relation": "contains",
@@ -119526,9 +119977,9 @@
       "source_file": "docs/demos/vibe-coding-walkthrough.md",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "demos_vibe_coding_walkthrough_vibe_coding_walkthrough_2d_platformer_slice",
-      "target": "demos_vibe_coding_walkthrough_act_2_scaffold_the_world_3_min",
-      "confidence_score": 1.0
+      "target": "demos_vibe_coding_walkthrough_act_2_scaffold_the_world_3_min"
     },
     {
       "relation": "contains",
@@ -119536,9 +119987,9 @@
       "source_file": "docs/demos/vibe-coding-walkthrough.md",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "demos_vibe_coding_walkthrough_vibe_coding_walkthrough_2d_platformer_slice",
-      "target": "demos_vibe_coding_walkthrough_act_3_ui_and_project_wiring_2_min",
-      "confidence_score": 1.0
+      "target": "demos_vibe_coding_walkthrough_act_3_ui_and_project_wiring_2_min"
     },
     {
       "relation": "contains",
@@ -119546,9 +119997,9 @@
       "source_file": "docs/demos/vibe-coding-walkthrough.md",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "demos_vibe_coding_walkthrough_vibe_coding_walkthrough_2d_platformer_slice",
-      "target": "demos_vibe_coding_walkthrough_act_4_validate_headless_3_min",
-      "confidence_score": 1.0
+      "target": "demos_vibe_coding_walkthrough_act_4_validate_headless_3_min"
     },
     {
       "relation": "contains",
@@ -119556,9 +120007,9 @@
       "source_file": "docs/demos/vibe-coding-walkthrough.md",
       "source_location": "L52",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "demos_vibe_coding_walkthrough_vibe_coding_walkthrough_2d_platformer_slice",
-      "target": "demos_vibe_coding_walkthrough_act_5_play_in_editor",
-      "confidence_score": 1.0
+      "target": "demos_vibe_coding_walkthrough_act_5_play_in_editor"
     },
     {
       "relation": "contains",
@@ -119566,9 +120017,9 @@
       "source_file": "docs/demos/vibe-coding-walkthrough.md",
       "source_location": "L60",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "demos_vibe_coding_walkthrough_vibe_coding_walkthrough_2d_platformer_slice",
-      "target": "demos_vibe_coding_walkthrough_reference_alignment",
-      "confidence_score": 1.0
+      "target": "demos_vibe_coding_walkthrough_reference_alignment"
     },
     {
       "relation": "contains",
@@ -119576,9 +120027,9 @@
       "source_file": "docs/demos/vibe-coding-walkthrough.md",
       "source_location": "L73",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "demos_vibe_coding_walkthrough_vibe_coding_walkthrough_2d_platformer_slice",
-      "target": "demos_vibe_coding_walkthrough_known_limitations_in_this_demo",
-      "confidence_score": 1.0
+      "target": "demos_vibe_coding_walkthrough_known_limitations_in_this_demo"
     },
     {
       "relation": "contains",
@@ -120326,9 +120777,9 @@
       "source_file": "docs/guides/quick-start.md",
       "source_location": "L118",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "guides_quick_start_5_plug_into_cursor",
-      "target": "guides_quick_start_codeblock_10",
-      "confidence_score": 1.0
+      "target": "guides_quick_start_codeblock_10"
     },
     {
       "relation": "contains",
@@ -120346,9 +120797,9 @@
       "source_file": "docs/guides/quick-start.md",
       "source_location": "L132",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "guides_quick_start_6_verify_the_connection",
-      "target": "guides_quick_start_codeblock_11",
-      "confidence_score": 1.0
+      "target": "guides_quick_start_codeblock_11"
     },
     {
       "relation": "contains",
@@ -131023,6 +131474,106 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "docs_tasklist_26_android_and_scenario_md",
+      "target": "tasklist_26_android_and_scenario_26_android_deploy_chain_scenario_orchestration",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "tasklist_26_android_and_scenario_26_android_deploy_chain_scenario_orchestration",
+      "target": "tasklist_26_android_and_scenario_26_1_header",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "tasklist_26_android_and_scenario_26_android_deploy_chain_scenario_orchestration",
+      "target": "tasklist_26_android_and_scenario_26_2_phase_placement",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "tasklist_26_android_and_scenario_26_android_deploy_chain_scenario_orchestration",
+      "target": "tasklist_26_android_and_scenario_26_3_inputs_prerequisites",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "tasklist_26_android_and_scenario_26_android_deploy_chain_scenario_orchestration",
+      "target": "tasklist_26_android_and_scenario_26_4_outputs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "tasklist_26_android_and_scenario_26_android_deploy_chain_scenario_orchestration",
+      "target": "tasklist_26_android_and_scenario_26_5_new_tools",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L54",
+      "weight": 1.0,
+      "source": "tasklist_26_android_and_scenario_26_android_deploy_chain_scenario_orchestration",
+      "target": "tasklist_26_android_and_scenario_26_6_acceptance_criteria",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "tasklist_26_android_and_scenario_26_android_deploy_chain_scenario_orchestration",
+      "target": "tasklist_26_android_and_scenario_26_7_verification_smoke",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "tasklist_26_android_and_scenario_26_android_deploy_chain_scenario_orchestration",
+      "target": "tasklist_26_android_and_scenario_26_8_why_this_lives_outside_the_08_umbrella",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/tasklist/26-android-and-scenario.md",
+      "source_location": "L65",
+      "weight": 1.0,
+      "source": "tasklist_26_android_and_scenario_26_7_verification_smoke",
+      "target": "tasklist_26_android_and_scenario_codeblock_1",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "docs/validation/tv-00-10-checkpoint.md",
       "source_location": "L1",
       "weight": 1.0,
@@ -131517,7 +132068,87 @@
       "source_location": "L1",
       "weight": 1.0,
       "source": "docs_validation_tv_00_25_checkpoint_md",
-      "target": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint",
+      "target": "validation_tv_00_25_checkpoint_tasklist_tv_00_26_validation_checkpoint",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/validation/tv-00-25-checkpoint.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_validation_tv_00_25_checkpoint_md",
+      "target": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/validation/tv-00-25-checkpoint.md",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_26_validation_checkpoint",
+      "target": "validation_tv_00_25_checkpoint_deliverables_matrix_00_25",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/validation/tv-00-25-checkpoint.md",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_26_validation_checkpoint",
+      "target": "validation_tv_00_25_checkpoint_automated_checks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/validation/tv-00-25-checkpoint.md",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_26_validation_checkpoint",
+      "target": "validation_tv_00_25_checkpoint_catalog_snapshot_registry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/validation/tv-00-25-checkpoint.md",
+      "source_location": "L96",
+      "weight": 1.0,
+      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_26_validation_checkpoint",
+      "target": "validation_tv_00_25_checkpoint_reference_repo_alignment_4_main_references",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/validation/tv-00-25-checkpoint.md",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_26_validation_checkpoint",
+      "target": "validation_tv_00_25_checkpoint_task_21_25_acceptance_honest_status",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/validation/tv-00-25-checkpoint.md",
+      "source_location": "L121",
+      "weight": 1.0,
+      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_26_validation_checkpoint",
+      "target": "validation_tv_00_25_checkpoint_known_gaps_not_blockers_for_00_25_closure",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/validation/tv-00-25-checkpoint.md",
+      "source_location": "L129",
+      "weight": 1.0,
+      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_26_validation_checkpoint",
+      "target": "validation_tv_00_25_checkpoint_references",
       "confidence_score": 1.0
     },
     {
@@ -131526,9 +132157,9 @@
       "source_file": "docs/validation/tv-00-25-checkpoint.md",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint",
-      "target": "validation_tv_00_25_checkpoint_deliverables_matrix_00_25",
-      "confidence_score": 1.0
+      "target": "validation_tv_00_25_checkpoint_deliverables_matrix_00_25"
     },
     {
       "relation": "contains",
@@ -131536,59 +132167,9 @@
       "source_file": "docs/validation/tv-00-25-checkpoint.md",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint",
-      "target": "validation_tv_00_25_checkpoint_automated_checks",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docs/validation/tv-00-25-checkpoint.md",
-      "source_location": "L50",
-      "weight": 1.0,
-      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint",
-      "target": "validation_tv_00_25_checkpoint_catalog_snapshot_registry",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docs/validation/tv-00-25-checkpoint.md",
-      "source_location": "L92",
-      "weight": 1.0,
-      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint",
-      "target": "validation_tv_00_25_checkpoint_reference_repo_alignment_4_main_references",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docs/validation/tv-00-25-checkpoint.md",
-      "source_location": "L101",
-      "weight": 1.0,
-      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint",
-      "target": "validation_tv_00_25_checkpoint_task_21_25_acceptance_honest_status",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docs/validation/tv-00-25-checkpoint.md",
-      "source_location": "L115",
-      "weight": 1.0,
-      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint",
-      "target": "validation_tv_00_25_checkpoint_known_gaps_not_blockers_for_00_25_closure",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docs/validation/tv-00-25-checkpoint.md",
-      "source_location": "L122",
-      "weight": 1.0,
-      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint",
-      "target": "validation_tv_00_25_checkpoint_references",
-      "confidence_score": 1.0
+      "target": "validation_tv_00_25_checkpoint_automated_checks"
     },
     {
       "relation": "contains",
@@ -131596,9 +132177,59 @@
       "source_file": "docs/validation/tv-00-25-checkpoint.md",
       "source_location": "L60",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "validation_tv_00_25_checkpoint_catalog_snapshot_registry",
-      "target": "validation_tv_00_25_checkpoint_methods_by_category_tasks_11_24",
-      "confidence_score": 1.0
+      "target": "validation_tv_00_25_checkpoint_methods_by_category_tasks_11_24"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/validation/tv-00-25-checkpoint.md",
+      "source_location": "L50",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint",
+      "target": "validation_tv_00_25_checkpoint_catalog_snapshot_registry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/validation/tv-00-25-checkpoint.md",
+      "source_location": "L92",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint",
+      "target": "validation_tv_00_25_checkpoint_reference_repo_alignment_4_main_references"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/validation/tv-00-25-checkpoint.md",
+      "source_location": "L101",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint",
+      "target": "validation_tv_00_25_checkpoint_task_21_25_acceptance_honest_status"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/validation/tv-00-25-checkpoint.md",
+      "source_location": "L115",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint",
+      "target": "validation_tv_00_25_checkpoint_known_gaps_not_blockers_for_00_25_closure"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/validation/tv-00-25-checkpoint.md",
+      "source_location": "L122",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "validation_tv_00_25_checkpoint_tasklist_tv_00_25_validation_checkpoint",
+      "target": "validation_tv_00_25_checkpoint_references"
     },
     {
       "relation": "contains",
@@ -150042,5 +150673,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "f146d8cde1445c345fe5098a6fd260cec4a830c2"
+  "built_at_commit": "bdc83342289882decdc91ebe8f4f4e456bc5d6d2"
 }
