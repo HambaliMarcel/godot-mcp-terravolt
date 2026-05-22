@@ -38965,7 +38965,7 @@
       "norm_label": "claude.md"
     },
     {
-      "label": "TerraVolt roadmap",
+      "label": "Terravolt roadmap",
       "file_type": "document",
       "source_file": "CLAUDE.md",
       "source_location": "L1",
@@ -39244,7 +39244,7 @@
       "norm_label": "readme.md"
     },
     {
-      "label": "TerraVolt Godot MCP",
+      "label": "Terravolt Godot MCP",
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L1",
@@ -39721,7 +39721,7 @@
       "norm_label": "why isn\u2019t my project recognized?"
     },
     {
-      "label": "What\u2019s the difference between Godot MCP Pro / tomyud1 / Coding-Solo and TerraVolt?",
+      "label": "What\u2019s the difference between Godot MCP Pro / tomyud1 / Coding-Solo and Terravolt?",
       "file_type": "document",
       "source_file": "docs/faq.md",
       "source_location": "L35",
@@ -39757,7 +39757,7 @@
       "norm_label": "linear-roadmap-tracking.md"
     },
     {
-      "label": "Linear tracking \u2014 Godot MCP TerraVolt roadmap",
+      "label": "Linear tracking \u2014 Godot MCP Terravolt roadmap",
       "file_type": "document",
       "source_file": "docs/linear-roadmap-tracking.md",
       "source_location": "L1",
@@ -40081,7 +40081,7 @@
       "norm_label": "overview.md"
     },
     {
-      "label": "TerraVolt Godot MCP \u2014 system overview",
+      "label": "Terravolt Godot MCP \u2014 system overview",
       "file_type": "document",
       "source_file": "docs/architecture/overview.md",
       "source_location": "L1",
@@ -41044,7 +41044,7 @@
       "norm_label": "context-map.md"
     },
     {
-      "label": "Context map \u2014 TerraVolt Godot MCP",
+      "label": "Context map \u2014 Terravolt Godot MCP",
       "file_type": "document",
       "source_file": "docs/context/context-map.md",
       "source_location": "L1",
@@ -41611,7 +41611,7 @@
       "norm_label": "mcp-usage.md"
     },
     {
-      "label": "Using the TerraVolt MCP",
+      "label": "Using the Terravolt MCP",
       "file_type": "document",
       "source_file": "docs/guides/mcp-usage.md",
       "source_location": "L1",
@@ -42592,7 +42592,7 @@
       "norm_label": "reference-repos-map.md"
     },
     {
-      "label": "Reference repositories \u2014 TerraVolt map",
+      "label": "Reference repositories \u2014 Terravolt map",
       "file_type": "document",
       "source_file": "docs/references/reference-repos-map.md",
       "source_location": "L1",
@@ -42754,7 +42754,7 @@
       "norm_label": "00-fundamentals-contract.md"
     },
     {
-      "label": "TerraVolt Godot MCP \u2014 fundamentals contract (pre\u2013Phase 1)",
+      "label": "Terravolt Godot MCP \u2014 fundamentals contract (pre\u2013Phase 1)",
       "file_type": "document",
       "source_file": "docs/srs/00-fundamentals-contract.md",
       "source_location": "L1",
@@ -42907,7 +42907,7 @@
       "norm_label": "readme.md"
     },
     {
-      "label": "Software requirements \u2014 TerraVolt Godot MCP",
+      "label": "Software requirements \u2014 Terravolt Godot MCP",
       "file_type": "document",
       "source_file": "docs/srs/README.md",
       "source_location": "L1",
@@ -44338,7 +44338,7 @@
       "norm_label": "a.3 polling cadence"
     },
     {
-      "label": "A.4 Connection state \u2194 TerraVolt FSM mapping",
+      "label": "A.4 Connection state \u2194 Terravolt FSM mapping",
       "file_type": "document",
       "source_file": "docs/tasklist/03-godot-websocket-server.md",
       "source_location": "L379",
@@ -52483,7 +52483,7 @@
       "norm_label": "readme.md"
     },
     {
-      "label": "TerraVolt MCP \u2014 Godot 4 addon",
+      "label": "Terravolt MCP \u2014 Godot 4 addon",
       "file_type": "document",
       "source_file": "packages/godot-mcp-addon/README.md",
       "source_location": "L1",
@@ -64102,7 +64102,7 @@
       "norm_label": "a.3 polling cadence"
     },
     {
-      "label": "A.4 Connection state \u2194 TerraVolt FSM mapping",
+      "label": "A.4 Connection state \u2194 Terravolt FSM mapping",
       "file_type": "document",
       "source_file": "tools/.linear-batch/03-parent-description.md",
       "source_location": "L327",
@@ -72481,7 +72481,7 @@
       "id": "architecture_system_overview_md"
     },
     {
-      "label": "TerraVolt Godot MCP \u2014 system overview",
+      "label": "Terravolt Godot MCP \u2014 system overview",
       "file_type": "document",
       "source_file": "architecture/SYSTEM_OVERVIEW.md",
       "source_location": "L1",
@@ -72526,7 +72526,7 @@
       "id": "context_map_readme_md"
     },
     {
-      "label": "Context map \u2014 TerraVolt Godot MCP",
+      "label": "Context map \u2014 Terravolt Godot MCP",
       "file_type": "document",
       "source_file": "context-map/README.md",
       "source_location": "L1",
