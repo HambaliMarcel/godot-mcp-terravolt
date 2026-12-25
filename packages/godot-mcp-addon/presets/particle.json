@@ -1,0 +1,261 @@
+{
+  "dust": {
+    "description": "Motes that drift slowly over the ground.",
+    "2d": {
+      "size": 5,
+      "node": {
+        "amount": 60,
+        "lifetime": 4.0,
+        "preprocess": 4.0,
+        "visibility_rect": [-300, -150, 600, 300]
+      },
+      "material": {
+        "emission_shape": 3,
+        "emission_box_extents": [200, 20, 1],
+        "direction": [1, 0, 0],
+        "spread": 180,
+        "initial_velocity_min": 4,
+        "initial_velocity_max": 14,
+        "gravity": [0, -2, 0],
+        "scale_min": 0.5,
+        "scale_max": 1.5,
+        "color": "#c8b290",
+        "color_ramp": [
+          [0, "#ffffff00"],
+          [0.3, "#ffffff99"],
+          [1, "#ffffff00"]
+        ]
+      }
+    },
+    "3d": {
+      "size": 0.04,
+      "node": {
+        "amount": 80,
+        "lifetime": 4.0,
+        "preprocess": 4.0,
+        "visibility_aabb": [-5, -2, -5, 10, 5, 10]
+      },
+      "material": {
+        "emission_shape": 3,
+        "emission_box_extents": [3, 0.3, 3],
+        "direction": [1, 0, 0],
+        "spread": 180,
+        "initial_velocity_min": 0.03,
+        "initial_velocity_max": 0.15,
+        "gravity": [0, -0.02, 0],
+        "scale_min": 0.5,
+        "scale_max": 1.5,
+        "color": "#c8b290",
+        "color_ramp": [
+          [0, "#ffffff00"],
+          [0.3, "#ffffff99"],
+          [1, "#ffffff00"]
+        ]
+      }
+    }
+  },
+  "fire": {
+    "description": "A flame that rises and glows, from yellow to red.",
+    "2d": {
+      "size": 24,
+      "additive": true,
+      "node": { "amount": 60, "lifetime": 0.9, "visibility_rect": [-100, -200, 200, 260] },
+      "material": {
+        "emission_shape": 1,
+        "emission_sphere_radius": 10,
+        "direction": [0, -1, 0],
+        "spread": 12,
+        "initial_velocity_min": 40,
+        "initial_velocity_max": 90,
+        "gravity": [0, -60, 0],
+        "scale_min": 0.6,
+        "scale_max": 1.4,
+        "scale_curve": [
+          [0, 1],
+          [1, 0.2]
+        ],
+        "color_ramp": [
+          [0, "#fff2a0"],
+          [0.35, "#ff9a1f"],
+          [0.75, "#d9300f99"],
+          [1, "#60100000"]
+        ]
+      }
+    },
+    "3d": {
+      "size": 0.35,
+      "additive": true,
+      "node": { "amount": 60, "lifetime": 0.9, "visibility_aabb": [-2, -1, -2, 4, 5, 4] },
+      "material": {
+        "emission_shape": 1,
+        "emission_sphere_radius": 0.15,
+        "direction": [0, 1, 0],
+        "spread": 12,
+        "initial_velocity_min": 0.5,
+        "initial_velocity_max": 1.2,
+        "gravity": [0, 1.0, 0],
+        "scale_min": 0.6,
+        "scale_max": 1.4,
+        "scale_curve": [
+          [0, 1],
+          [1, 0.2]
+        ],
+        "color_ramp": [
+          [0, "#fff2a0"],
+          [0.35, "#ff9a1f"],
+          [0.75, "#d9300f99"],
+          [1, "#60100000"]
+        ]
+      }
+    }
+  },
+  "smoke": {
+    "description": "Grey puffs that rise slowly, grow and fade.",
+    "2d": {
+      "size": 32,
+      "node": { "amount": 40, "lifetime": 3.0, "visibility_rect": [-200, -300, 400, 360] },
+      "material": {
+        "emission_shape": 1,
+        "emission_sphere_radius": 8,
+        "direction": [0, -1, 0],
+        "spread": 20,
+        "initial_velocity_min": 20,
+        "initial_velocity_max": 40,
+        "gravity": [0, -10, 0],
+        "scale_min": 0.8,
+        "scale_max": 1.4,
+        "scale_curve": [
+          [0, 0.5],
+          [1, 2]
+        ],
+        "color": "#8a8a8a",
+        "color_ramp": [
+          [0, "#ffffff00"],
+          [0.15, "#ffffff80"],
+          [1, "#ffffff00"]
+        ]
+      }
+    },
+    "3d": {
+      "size": 0.6,
+      "node": { "amount": 40, "lifetime": 3.0, "visibility_aabb": [-3, -1, -3, 6, 7, 6] },
+      "material": {
+        "emission_shape": 1,
+        "emission_sphere_radius": 0.1,
+        "direction": [0, 1, 0],
+        "spread": 20,
+        "initial_velocity_min": 0.3,
+        "initial_velocity_max": 0.8,
+        "gravity": [0, 0.15, 0],
+        "scale_min": 0.8,
+        "scale_max": 1.4,
+        "scale_curve": [
+          [0, 0.5],
+          [1, 2]
+        ],
+        "color": "#8a8a8a",
+        "color_ramp": [
+          [0, "#ffffff00"],
+          [0.15, "#ffffff80"],
+          [1, "#ffffff00"]
+        ]
+      }
+    }
+  },
+  "snow": {
+    "description": "Flakes that fall gently from a wide area above the node.",
+    "2d": {
+      "size": 6,
+      "node": {
+        "amount": 200,
+        "lifetime": 8.0,
+        "preprocess": 8.0,
+        "visibility_rect": [-800, -50, 1600, 900]
+      },
+      "material": {
+        "emission_shape": 3,
+        "emission_box_extents": [600, 10, 1],
+        "direction": [0, 1, 0],
+        "spread": 15,
+        "initial_velocity_min": 30,
+        "initial_velocity_max": 70,
+        "gravity": [0, 4, 0],
+        "scale_min": 0.5,
+        "scale_max": 1.3,
+        "color": "#ffffffe6"
+      }
+    },
+    "3d": {
+      "size": 0.05,
+      "node": {
+        "amount": 400,
+        "lifetime": 6.0,
+        "preprocess": 6.0,
+        "visibility_aabb": [-7, -9, -7, 14, 11, 14]
+      },
+      "material": {
+        "emission_shape": 3,
+        "emission_box_extents": [5, 0.1, 5],
+        "direction": [0, -1, 0],
+        "spread": 15,
+        "initial_velocity_min": 0.5,
+        "initial_velocity_max": 1.0,
+        "gravity": [0, -0.1, 0],
+        "scale_min": 0.5,
+        "scale_max": 1.3,
+        "color": "#ffffffe6"
+      }
+    }
+  },
+  "sparks": {
+    "description": "A burst of fast, bright sparks that fall and die quickly.",
+    "2d": {
+      "size": 5,
+      "additive": true,
+      "node": {
+        "amount": 40,
+        "lifetime": 0.6,
+        "explosiveness": 0.9,
+        "visibility_rect": [-300, -300, 600, 600]
+      },
+      "material": {
+        "direction": [0, -1, 0],
+        "spread": 70,
+        "initial_velocity_min": 150,
+        "initial_velocity_max": 350,
+        "gravity": [0, 600, 0],
+        "scale_min": 0.5,
+        "scale_max": 1.0,
+        "color_ramp": [
+          [0, "#fff8d0"],
+          [0.5, "#ffb030"],
+          [1, "#ff401000"]
+        ]
+      }
+    },
+    "3d": {
+      "size": 0.05,
+      "additive": true,
+      "node": {
+        "amount": 40,
+        "lifetime": 0.6,
+        "explosiveness": 0.9,
+        "visibility_aabb": [-4, -4, -4, 8, 8, 8]
+      },
+      "material": {
+        "direction": [0, 1, 0],
+        "spread": 70,
+        "initial_velocity_min": 2,
+        "initial_velocity_max": 5,
+        "gravity": [0, -9.8, 0],
+        "scale_min": 0.5,
+        "scale_max": 1.0,
+        "color_ramp": [
+          [0, "#fff8d0"],
+          [0.5, "#ffb030"],
+          [1, "#ff401000"]
+        ]
+      }
+    }
+  }
+}

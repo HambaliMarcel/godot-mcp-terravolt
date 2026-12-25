@@ -1,0 +1,17 @@
+{
+  "description": "A platformer enemy (CharacterBody2D) that patrols, chases the node in the group \"player\" when it is near, and attacks it. It calls take_damage(amount) on its target.",
+  "name": "Enemy",
+  "files": [
+    { "file": "enemy.gd" },
+    { "file": "enemy.tscn" },
+    { "file": "enemy_demo.tscn", "when": { "demo": true } },
+    { "file": "enemy_demo_target.gd", "when": { "demo": true } }
+  ],
+  "options": {
+    "demo": {
+      "type": "bool",
+      "default": true,
+      "description": "A floor with a target to try it on."
+    }
+  }
+}

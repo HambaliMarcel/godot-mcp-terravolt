@@ -1,0 +1,45 @@
+{
+  "description": "A 3D character (CharacterBody3D) that walks and jumps, seen in third or first person. The mouse turns the camera, Escape frees the mouse.",
+  "name": "Player",
+  "files": [
+    { "file": "player.gd" },
+    { "file": "player.tscn", "when": { "view": "third" } },
+    { "file": "player_first_person.tscn", "as": "player.tscn", "when": { "view": "first" } },
+    { "file": "player_demo.tscn", "when": { "demo": true } }
+  ],
+  "options": {
+    "view": {
+      "type": "string",
+      "default": "third",
+      "values": ["third", "first"],
+      "description": "Where the camera is."
+    },
+    "demo": { "type": "bool", "default": true, "description": "A small level to try it in." }
+  },
+  "inputs": {
+    "move_left": [
+      { "type": "key", "key": "A", "physical": true },
+      { "type": "key", "key": "Left" },
+      { "type": "joy_axis", "axis": 0, "value": -1 }
+    ],
+    "move_right": [
+      { "type": "key", "key": "D", "physical": true },
+      { "type": "key", "key": "Right" },
+      { "type": "joy_axis", "axis": 0, "value": 1 }
+    ],
+    "move_forward": [
+      { "type": "key", "key": "W", "physical": true },
+      { "type": "key", "key": "Up" },
+      { "type": "joy_axis", "axis": 1, "value": -1 }
+    ],
+    "move_back": [
+      { "type": "key", "key": "S", "physical": true },
+      { "type": "key", "key": "Down" },
+      { "type": "joy_axis", "axis": 1, "value": 1 }
+    ],
+    "jump": [
+      { "type": "key", "key": "Space" },
+      { "type": "joy_button", "button": 0 }
+    ]
+  }
+}

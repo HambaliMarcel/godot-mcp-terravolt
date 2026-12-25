@@ -1,0 +1,19 @@
+{
+  "description": "A pause menu (CanvasLayer). Add it to a level: Escape or the Start button pauses the game and shows it.",
+  "name": "PauseMenu",
+  "files": [{ "file": "pause_menu.gd" }, { "file": "pause_menu.tscn" }],
+  "options": {
+    "menu_scene": {
+      "type": "string",
+      "default": "",
+      "description": "Scene of the main menu. With one, the pause menu has a button for it.",
+      "replace": "var menu_scene := \"{value}\""
+    }
+  },
+  "inputs": {
+    "pause": [
+      { "type": "key", "key": "Escape" },
+      { "type": "joy_button", "button": 6 }
+    ]
+  }
+}

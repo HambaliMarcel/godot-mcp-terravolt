@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://template/enemy.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(28, 36)
+
+[node name="Enemy" type="CharacterBody2D" groups=["enemies"]]
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.9, 0.3, 0.3, 1)
+polygon = PackedVector2Array(-14, -18, 14, -18, 14, 18, -14, 18)

@@ -1,0 +1,14 @@
+{
+  "description": "An autoload that saves a Dictionary into numbered slots as versioned JSON. A damaged file loads as empty and is not overwritten unless asked.",
+  "name": "SaveGame",
+  "files": [{ "file": "save_game.gd" }],
+  "options": {
+    "slots": {
+      "type": "int",
+      "default": 3,
+      "description": "Number of save slots.",
+      "replace": "const SLOT_COUNT := {value}"
+    }
+  },
+  "autoloads": { "{name}": "save_game.gd" }
+}

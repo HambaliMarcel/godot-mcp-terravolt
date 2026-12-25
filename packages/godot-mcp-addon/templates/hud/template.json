@@ -1,0 +1,13 @@
+{
+  "description": "A HUD (CanvasLayer) with a health bar and a score. Change them with take_damage, heal and add_score, or let follow(node) listen to the signals of your player.",
+  "name": "Hud",
+  "files": [{ "file": "hud.gd" }, { "file": "hud.tscn" }],
+  "options": {
+    "max_health": {
+      "type": "int",
+      "default": 100,
+      "description": "Full health.",
+      "replace": "var max_health := {value}"
+    }
+  }
+}

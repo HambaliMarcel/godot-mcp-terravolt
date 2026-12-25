@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://template/enemy.tscn" id="1"]
+[ext_resource type="Script" path="res://template/enemy_demo_target.gd" id="2"]
+
+[sub_resource type="RectangleShape2D" id="ground"]
+size = Vector2(1600, 40)
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(24, 36)
+
+[node name="EnemyDemo" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("ground")
+
+[node name="Look" type="Polygon2D" parent="Ground"]
+color = Color(0.35, 0.4, 0.45, 1)
+polygon = PackedVector2Array(-800, -20, 800, -20, 800, 20, -800, 20)
+
+[node name="Enemy" parent="." instance=ExtResource("1")]
+position = Vector2(-150, 60)
+
+[node name="Target" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(350, 60)
+script = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Target"]
+shape = SubResource("body")
+
+[node name="Body" type="Polygon2D" parent="Target"]
+color = Color(0.3, 0.7, 1, 1)
+polygon = PackedVector2Array(-12, -18, 12, -18, 12, 18, -12, 18)

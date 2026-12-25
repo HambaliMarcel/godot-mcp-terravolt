@@ -1,0 +1,5 @@
+{
+  "description": "A dialogue box (CanvasLayer) with typewriter text and choices. Call start(lines); the signal finished tells when it is over. Run the scene alone to see a sample.",
+  "name": "DialogueBox",
+  "files": [{ "file": "dialogue_box.gd" }, { "file": "dialogue_box.tscn" }]
+}

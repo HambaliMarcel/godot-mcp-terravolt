@@ -1,0 +1,40 @@
+{
+  "description": "A character seen from above (CharacterBody2D) that walks in all directions.",
+  "name": "Player",
+  "files": [
+    { "file": "player.gd" },
+    { "file": "player.tscn" },
+    { "file": "player_demo.tscn", "when": { "demo": true } }
+  ],
+  "options": {
+    "camera": {
+      "type": "bool",
+      "default": true,
+      "description": "A camera that follows the player."
+    },
+    "demo": { "type": "bool", "default": true, "description": "A small room to try it in." }
+  },
+  "remove_nodes": [{ "file": "player.tscn", "node": "Camera2D", "when": { "camera": false } }],
+  "inputs": {
+    "move_left": [
+      { "type": "key", "key": "A", "physical": true },
+      { "type": "key", "key": "Left" },
+      { "type": "joy_axis", "axis": 0, "value": -1 }
+    ],
+    "move_right": [
+      { "type": "key", "key": "D", "physical": true },
+      { "type": "key", "key": "Right" },
+      { "type": "joy_axis", "axis": 0, "value": 1 }
+    ],
+    "move_up": [
+      { "type": "key", "key": "W", "physical": true },
+      { "type": "key", "key": "Up" },
+      { "type": "joy_axis", "axis": 1, "value": -1 }
+    ],
+    "move_down": [
+      { "type": "key", "key": "S", "physical": true },
+      { "type": "key", "key": "Down" },
+      { "type": "joy_axis", "axis": 1, "value": 1 }
+    ]
+  }
+}

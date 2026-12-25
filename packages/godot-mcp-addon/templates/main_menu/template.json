@@ -1,0 +1,19 @@
+{
+  "description": "A main menu with a title, a button that starts the game and a button that quits.",
+  "name": "MainMenu",
+  "files": [{ "file": "main_menu.gd" }, { "file": "main_menu.tscn" }],
+  "options": {
+    "title": {
+      "type": "string",
+      "default": "My Game",
+      "description": "The title above the buttons.",
+      "replace": "text = \"{value}\""
+    },
+    "game_scene": {
+      "type": "string",
+      "default": "{main_scene}",
+      "description": "The scene Play opens. The default is the main scene of the project.",
+      "replace": "var game_scene := \"{value}\""
+    }
+  }
+}

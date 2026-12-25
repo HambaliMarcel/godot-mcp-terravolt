@@ -1,0 +1,10 @@
+{
+  "description": "A settings screen with a volume slider for every audio bus, fullscreen and vsync. The autoload GameSettings saves them to user:// and applies them when the game starts.",
+  "name": "SettingsMenu",
+  "files": [
+    { "file": "game_settings.gd" },
+    { "file": "settings_menu.gd" },
+    { "file": "settings_menu.tscn" }
+  ],
+  "autoloads": { "GameSettings": "game_settings.gd" }
+}

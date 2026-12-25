@@ -1,0 +1,34 @@
+{
+  "description": "A platformer character (CharacterBody2D) that runs and jumps, with coyote time, a jump buffer and a shorter jump when the button is let go early.",
+  "name": "Player",
+  "files": [
+    { "file": "player.gd" },
+    { "file": "player.tscn" },
+    { "file": "player_demo.tscn", "when": { "demo": true } }
+  ],
+  "options": {
+    "camera": {
+      "type": "bool",
+      "default": true,
+      "description": "A camera that follows the player."
+    },
+    "demo": { "type": "bool", "default": true, "description": "A small level to try it in." }
+  },
+  "remove_nodes": [{ "file": "player.tscn", "node": "Camera2D", "when": { "camera": false } }],
+  "inputs": {
+    "move_left": [
+      { "type": "key", "key": "A", "physical": true },
+      { "type": "key", "key": "Left" },
+      { "type": "joy_axis", "axis": 0, "value": -1 }
+    ],
+    "move_right": [
+      { "type": "key", "key": "D", "physical": true },
+      { "type": "key", "key": "Right" },
+      { "type": "joy_axis", "axis": 0, "value": 1 }
+    ],
+    "jump": [
+      { "type": "key", "key": "Space" },
+      { "type": "joy_button", "button": 0 }
+    ]
+  }
+}
