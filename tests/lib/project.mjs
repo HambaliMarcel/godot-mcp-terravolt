@@ -31,6 +31,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const fixture = join(root, "tests", "fixtures", "game");
 const addon = join(root, "packages", "godot-mcp-addon");
 const temp = join(tmpdir(), "terravolt-tests");
+mkdirSync(temp, { recursive: true });
 
 export function godotBinary() {
   const binary = process.env.TERRAVOLT_GODOT_BINARY;
@@ -56,7 +57,6 @@ function importedFixture(binary) {
   }
   const ready = join(temp, `game-${hash.digest("hex").slice(0, 12)}`);
   if (existsSync(ready)) return ready;
-  mkdirSync(temp, { recursive: true });
   const work = mkdtempSync(join(temp, "import-"));
   cpSync(fixture, work, { recursive: true });
   const run = spawnSync(binary, ["--headless", "--path", work, "--import"], { encoding: "utf8" });
