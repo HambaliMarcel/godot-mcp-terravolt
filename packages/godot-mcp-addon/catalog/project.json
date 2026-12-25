@@ -1,0 +1,97 @@
+{
+  "project.info": {
+    "title": "Project info",
+    "description": "Show the name, the main scene, the autoloads, the addons and the size of the project.",
+    "readOnly": true
+  },
+  "project.get_settings": {
+    "title": "Read project settings",
+    "description": "Read project settings. Without a filter, the ones that were changed are returned.",
+    "properties": {
+      "names": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Settings such as display/window/size/viewport_width."
+      },
+      "prefix": {
+        "type": "string",
+        "description": "All settings that start with this, such as display/window/."
+      }
+    },
+    "readOnly": true
+  },
+  "project.set_settings": {
+    "title": "Change project settings",
+    "description": "Change project settings. All of them or none are changed.",
+    "properties": {
+      "settings": {
+        "type": "object",
+        "description": "Values by name. The value null resets a setting."
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Only show what would change."
+      }
+    },
+    "required": ["settings"]
+  },
+  "project.list_autoloads": {
+    "title": "List autoloads",
+    "description": "List the scripts and scenes that are loaded with every scene.",
+    "readOnly": true
+  },
+  "project.add_autoload": {
+    "title": "Add an autoload",
+    "description": "Load a script or scene with every scene.",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The name scripts use for it."
+      },
+      "path": {
+        "type": "string",
+        "description": "The script or scene file."
+      },
+      "singleton": {
+        "type": "boolean",
+        "description": "Whether scripts can reach it by its name. The default is true."
+      }
+    },
+    "required": ["name", "path"]
+  },
+  "project.remove_autoload": {
+    "title": "Remove an autoload",
+    "description": "Stop loading a script or scene with every scene.",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": ["name"]
+  },
+  "project.set_main_scene": {
+    "title": "Set the main scene",
+    "description": "Choose the scene the game starts with.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the scene file, such as res://levels/level_1.tscn."
+      }
+    },
+    "required": ["path"]
+  },
+  "project.refresh": {
+    "title": "Pick up changed files",
+    "description": "Import new and changed files, and reload open scripts. Use it after files were changed outside Godot.",
+    "properties": {
+      "reload_scene": {
+        "type": "boolean",
+        "description": "Also load the open scene again, without its unsaved changes."
+      }
+    }
+  }
+}

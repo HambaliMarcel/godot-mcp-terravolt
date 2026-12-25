@@ -1,0 +1,203 @@
+{
+  "tilemap.create_tileset": {
+    "title": "Create a tile set",
+    "description": "Create a tile set file from a texture, with a tile for every part of the grid that is not empty.",
+    "properties": {
+      "output_path": {
+        "type": "string",
+        "description": "The .tres or .res file to write."
+      },
+      "texture_path": {
+        "type": "string",
+        "description": "The texture with the tiles."
+      },
+      "tile_size": {
+        "description": "Size of a tile in pixels, as [width, height]."
+      },
+      "margins": {
+        "description": "Pixels around the whole grid, as [x, y]. The default is [0, 0]."
+      },
+      "separation": {
+        "description": "Pixels between tiles, as [x, y]. The default is [0, 0]."
+      },
+      "physics": {
+        "type": "boolean",
+        "description": "Give every tile a collision square on layer 1."
+      },
+      "overwrite": {
+        "type": "boolean",
+        "description": "Replace a file that exists."
+      }
+    },
+    "required": ["output_path", "texture_path", "tile_size"]
+  },
+  "tilemap.describe": {
+    "title": "Describe a tile layer",
+    "description": "Show the tile set of a TileMapLayer and the area it uses.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the TileMapLayer in the scene."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "tilemap.tileset_info": {
+    "title": "Describe a tile set",
+    "description": "List the sources, tiles, terrains, physics and custom data layers of a tile set. Give a file or a layer.",
+    "properties": {
+      "tileset_path": {
+        "type": "string",
+        "description": "A tile set file."
+      },
+      "path": {
+        "type": "string",
+        "description": "Path of the TileMapLayer in the scene."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "readOnly": true
+  },
+  "tilemap.set_cells": {
+    "title": "Set tiles",
+    "description": "Set or clear single cells of a TileMapLayer. It is refused for tiles the tile set does not have.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the TileMapLayer in the scene."
+      },
+      "cells": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "description": "Cell as [x, y]."
+            },
+            "tile": {
+              "description": "Position of the tile in the atlas as [x, y]. null clears the cell."
+            },
+            "source": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The source of the tile set. The default is the only one."
+            },
+            "alternative": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Alternative tile, or the scene of a scene collection. The default is 0."
+            }
+          },
+          "required": ["at", "tile"],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "description": "The cells."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "cells"]
+  },
+  "tilemap.fill": {
+    "title": "Fill an area with a tile",
+    "description": "Fill a rectangle or a polygon of cells with one tile, or clear it.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the TileMapLayer in the scene."
+      },
+      "rect": {
+        "description": "Cells as [x, y, width, height]."
+      },
+      "polygon": {
+        "type": "array",
+        "items": {},
+        "minItems": 3,
+        "description": "Corners as [x, y] in cells. A cell is filled when its center is inside."
+      },
+      "tile": {
+        "description": "Position of the tile in the atlas as [x, y]. null clears the cell."
+      },
+      "source": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "The source of the tile set. The default is the only one."
+      },
+      "alternative": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Alternative tile, or the scene of a scene collection. The default is 0."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "tile"]
+  },
+  "tilemap.query_cells": {
+    "title": "Read tiles",
+    "description": "List the cells of a TileMapLayer that have a tile.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the TileMapLayer in the scene."
+      },
+      "rect": {
+        "description": "Only cells in [x, y, width, height]."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10000,
+        "description": "How many cells to return. The default is 500."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "tilemap.terrain_paint": {
+    "title": "Paint terrain",
+    "description": "Paint cells with a terrain. Godot picks the tiles and adjusts the neighbors.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the TileMapLayer in the scene."
+      },
+      "cells": {
+        "type": "array",
+        "items": {},
+        "minItems": 1,
+        "description": "Cells as [x, y]."
+      },
+      "terrain": {
+        "description": "Name or index of the terrain."
+      },
+      "terrain_set": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "The default is the set that has the named terrain, else 0."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "cells", "terrain"]
+  }
+}

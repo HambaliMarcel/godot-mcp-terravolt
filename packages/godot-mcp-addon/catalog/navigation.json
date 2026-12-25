@@ -1,0 +1,100 @@
+{
+  "navigation.add_region": {
+    "title": "Add a navigation region",
+    "description": "Add a navigation region with a mesh that can be baked. With outline or size it is walkable at once: a 2D outline is baked and shrinks by agent_radius, a 3D one is used as it is until a bake replaces it.",
+    "properties": {
+      "parent_path": {
+        "type": "string",
+        "description": "The node to add it under. The default is the root."
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the new node. The default is its class."
+      },
+      "outline": {
+        "type": "array",
+        "items": {},
+        "minItems": 3,
+        "description": "Corners of the walkable area, as [x, y] in 2D. In 3D as [x, z] on the ground, or [x, y, z]."
+      },
+      "size": {
+        "description": "A rectangle around the region instead of an outline, as [width, height] in 2D or [width, depth] in 3D."
+      },
+      "dimension": {
+        "type": "string",
+        "enum": ["2d", "3d"],
+        "description": "Only needed when the parent is neither a 2D nor a 3D node."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Property values of the new node by name, such as position."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    }
+  },
+  "navigation.bake": {
+    "title": "Bake navigation",
+    "description": "Bake a navigation region, or all of the scene, and save the result with the scene. The source geometry is the meshes and static colliders below the region. It is refused when a region gets no polygon.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "The region. The default is every region of the scene."
+      },
+      "settings": {
+        "type": "object",
+        "description": "Properties of the NavigationMesh or NavigationPolygon to set first, such as agent_radius or cell_size."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    }
+  },
+  "navigation.add_agent": {
+    "title": "Add a navigation agent",
+    "description": "Add a NavigationAgent below a node that is to move.",
+    "properties": {
+      "parent_path": {
+        "type": "string",
+        "description": "The node that moves. The default is the root."
+      },
+      "dimension": {
+        "type": "string",
+        "enum": ["2d", "3d"],
+        "description": "Only needed when the parent is neither a 2D nor a 3D node."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Properties of the agent, such as radius or target_desired_distance."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    }
+  },
+  "navigation.path": {
+    "title": "Find a path in the game",
+    "description": "Ask the navigation map of the running game for a path. It fails when the map is empty or there is no path.",
+    "properties": {
+      "from": {
+        "description": "A position, as [x, y] in 2D and [x, y, z] in 3D."
+      },
+      "to": {
+        "description": "A position, as [x, y] in 2D and [x, y, z] in 3D."
+      },
+      "layers": {
+        "description": "Only use regions on these navigation layers, as numbers from 1 to 32 or layer names: one, or a list."
+      },
+      "optimize": {
+        "type": "boolean",
+        "description": "Cut corners instead of following the middle of polygon edges. The default is true."
+      }
+    },
+    "required": ["from", "to"],
+    "readOnly": true
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "export.list_presets": {
+    "title": "Export presets",
+    "description": "List the export presets, and whether the export templates of this Godot version are installed.",
+    "readOnly": true
+  },
+  "export.build": {
+    "title": "Export the project",
+    "description": "Export with a separate headless Godot. It needs the export templates, except with pack_only.",
+    "properties": {
+      "preset": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the export preset."
+      },
+      "output_path": {
+        "type": "string",
+        "description": "The file to write, inside the project. The default is the export path of the preset."
+      },
+      "debug": {
+        "type": "boolean",
+        "description": "Export a debug build. The default is false."
+      },
+      "pack_only": {
+        "type": "boolean",
+        "description": "Only write a .pck or .zip with the game data. The default is false."
+      },
+      "timeout_ms": {
+        "type": "integer",
+        "minimum": 1000,
+        "maximum": 3600000,
+        "default": 600000,
+        "description": "The default is 600000."
+      }
+    },
+    "required": ["preset"]
+  },
+  "export.list_android_devices": {
+    "title": "Android devices",
+    "description": "List the Android devices that adb sees.",
+    "readOnly": true
+  },
+  "export.install_android": {
+    "title": "Install on Android",
+    "description": "Install an APK on a device with adb, and start it if asked. With a preset and no apk_path, a debug build is exported first.",
+    "properties": {
+      "apk_path": {
+        "type": "string",
+        "description": "An APK in the project."
+      },
+      "preset": {
+        "type": "string",
+        "description": "An Android export preset. It also gives the package name of the app."
+      },
+      "device": {
+        "type": "string",
+        "description": "Serial of the device. Needed when several are connected."
+      },
+      "launch": {
+        "type": "boolean",
+        "description": "Start the app after installing. The default is false."
+      }
+    }
+  }
+}

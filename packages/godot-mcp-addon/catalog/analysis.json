@@ -1,0 +1,33 @@
+{
+  "analysis.scene_complexity": {
+    "title": "Scene complexity",
+    "description": "Count the nodes, depth, widest nodes and instances of one scene, or of the largest scenes of the project.",
+    "properties": {
+      "scene_path": {
+        "type": "string",
+        "description": "Only this scene."
+      },
+      "pattern": {
+        "type": "string",
+        "description": "Only scenes that fit, such as res://levels/**."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "description": "How many scenes to return. The default is 10."
+      }
+    },
+    "readOnly": true
+  },
+  "analysis.signal_flow": {
+    "title": "Unused signals and broken connections",
+    "description": "Find script signals that nothing emits or connects, and scene connections to methods that don't exist. It reads the source, so a signal whose name is built at run time counts as unused.",
+    "readOnly": true
+  },
+  "analysis.metrics": {
+    "title": "Project metrics",
+    "description": "Count scripts, lines of code without blank lines and comments, scenes, resources and assets outside addons.",
+    "readOnly": true
+  }
+}

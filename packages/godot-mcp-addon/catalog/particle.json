@@ -1,0 +1,65 @@
+{
+  "particle.add_system": {
+    "title": "Add particles",
+    "description": "Add a particle system, 2D or 3D like its parent, with a preset or your own material values.",
+    "properties": {
+      "parent_path": {
+        "type": "string",
+        "description": "The node to add it under. The default is the root."
+      },
+      "preset": {
+        "type": "string",
+        "description": "A ready-made look, see particle_list_presets."
+      },
+      "cpu": {
+        "type": "boolean",
+        "description": "Make CPUParticles instead of GPUParticles. The default is false."
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the new node. The default is the preset or the class."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Properties of the node, such as position or amount."
+      },
+      "material": {
+        "type": "object",
+        "description": "Process material values by name, such as spread. color_ramp takes a list of [offset, color], a curve such as scale_curve a list of [offset, value]."
+      },
+      "dimension": {
+        "type": "string",
+        "enum": ["2d", "3d"],
+        "description": "Only needed when the parent is neither a 2D nor a 3D node."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    }
+  },
+  "particle.set_material": {
+    "title": "Change a particle material",
+    "description": "Change the process material of a particle system, and create it when there is none. On CPUParticles the values are set on the node.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Values by name. color_ramp takes a list of [offset, color], a curve such as scale_curve a list of [offset, value]."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "properties"]
+  },
+  "particle.list_presets": {
+    "title": "List particle presets",
+    "description": "List the presets that particle_add_system knows.",
+    "readOnly": true
+  }
+}

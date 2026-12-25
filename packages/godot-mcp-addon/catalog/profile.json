@@ -1,0 +1,29 @@
+{
+  "profile.monitor": {
+    "title": "Measure the running game",
+    "description": "Read Godot's performance monitors in the running game and give minimum, average and maximum of each. Godot updates frame rate and times only once a second. A headless game has no rendering monitors.",
+    "properties": {
+      "monitors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "description": "Monitor names, such as fps, process_time_sec, objects or a custom monitor. The default is frame rate, times, draw calls, memory and nodes."
+      },
+      "duration_ms": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 60000,
+        "description": "How long to measure. The default is 2000."
+      },
+      "samples": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 600,
+        "description": "How many readings to take in that time. The default is 30."
+      }
+    },
+    "readOnly": true
+  }
+}

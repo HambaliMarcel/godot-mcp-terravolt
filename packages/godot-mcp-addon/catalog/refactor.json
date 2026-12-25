@@ -1,0 +1,86 @@
+{
+  "refactor.rename_class": {
+    "title": "Rename a class",
+    "description": "Rename a GDScript class_name in the code of all scripts and in scenes and resources. Strings and comments are not changed, strings with the name are listed.",
+    "properties": {
+      "from": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The current class name."
+      },
+      "to": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The new class name."
+      },
+      "rename_file": {
+        "type": "boolean",
+        "description": "Also rename the script file after the new name, in snake_case. The default is false."
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Only report what would change. The default is false."
+      }
+    },
+    "required": ["from", "to"]
+  },
+  "refactor.move_folder": {
+    "title": "Move a folder",
+    "description": "Move a folder with all its files and update the res:// paths that point into it, also in strings and project settings. It refuses to overwrite files.",
+    "properties": {
+      "from": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The folder to move, such as res://enemies."
+      },
+      "to": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Its new path."
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Only report what would change. The default is false."
+      }
+    },
+    "required": ["from", "to"]
+  },
+  "refactor.replace_text": {
+    "title": "Replace in files",
+    "description": "Find and replace in the text files that fit a pattern. project.godot is left alone.",
+    "properties": {
+      "find": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The text to find."
+      },
+      "replace": {
+        "type": "string",
+        "description": "What takes its place. With regex, $1 is the first group."
+      },
+      "pattern": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Which files, such as res://**/*.gd."
+      },
+      "regex": {
+        "type": "boolean",
+        "description": "Read find as a regular expression. The default is false."
+      },
+      "case_sensitive": {
+        "type": "boolean",
+        "description": "The default is true."
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Only report what would change. The default is false."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Write nothing if there would be more changes than this. The default is 1000."
+      }
+    },
+    "required": ["find", "replace", "pattern"]
+  }
+}

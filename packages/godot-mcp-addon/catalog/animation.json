@@ -1,0 +1,301 @@
+{
+  "animation.list": {
+    "title": "List animations",
+    "description": "List the AnimationPlayer nodes of the scene with their animations.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Only this AnimationPlayer."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "readOnly": true
+  },
+  "animation.get": {
+    "title": "Animation details",
+    "description": "Show the tracks of an animation with their targets and keys.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the AnimationPlayer in the scene."
+      },
+      "animation": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the animation, as library/name for one outside the default library."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "animation"],
+    "readOnly": true
+  },
+  "animation.create": {
+    "title": "Create an animation",
+    "description": "Create an animation, optionally with its tracks. A library that does not exist yet is added.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the AnimationPlayer in the scene."
+      },
+      "animation": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the animation, as library/name for one outside the default library."
+      },
+      "length": {
+        "type": "number",
+        "minimum": 0.001,
+        "description": "Seconds. The default is the time of the last key, or 1."
+      },
+      "loop": {
+        "type": "string",
+        "enum": ["none", "linear", "pingpong"],
+        "description": "The default is none."
+      },
+      "step": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Snap step of the editor in seconds."
+      },
+      "tracks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The node, as a path in the scene. For value and bezier with the property: Player/Sprite2D:modulate."
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "value",
+                "method",
+                "bezier",
+                "audio",
+                "animation",
+                "position_3d",
+                "rotation_3d",
+                "scale_3d"
+              ],
+              "description": "The default is value."
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "time": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Seconds from the start."
+                  },
+                  "value": {
+                    "description": "The value. method: {\"method\", \"args\"}. audio: the path of a stream, or {\"stream\", \"start_offset\", \"end_offset\"}. animation: a name. rotation_3d: degrees as [x, y, z], or a quaternion."
+                  },
+                  "transition": {
+                    "type": "number",
+                    "description": "Easing of the step to the next key. The default is 1, linear."
+                  }
+                },
+                "required": ["time", "value"],
+                "additionalProperties": false
+              },
+              "description": "The keys."
+            },
+            "interpolation": {
+              "type": "string",
+              "enum": ["nearest", "linear", "cubic", "linear_angle", "cubic_angle"],
+              "description": "The default is linear."
+            },
+            "update": {
+              "type": "string",
+              "enum": ["continuous", "discrete", "capture"],
+              "description": "For value tracks. The default is continuous, or discrete for bools, texts and resources."
+            }
+          },
+          "required": ["target"],
+          "additionalProperties": false
+        },
+        "description": "Tracks, as animation_add_track takes them."
+      },
+      "overwrite": {
+        "type": "boolean",
+        "description": "Replace an animation of this name."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "animation"]
+  },
+  "animation.add_track": {
+    "title": "Add an animation track",
+    "description": "Add a track with its keys to an animation. It is refused when the target does not exist, or when the animation already has this track.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the AnimationPlayer in the scene."
+      },
+      "animation": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the animation, as library/name for one outside the default library."
+      },
+      "target": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The node, as a path in the scene. For value and bezier with the property: Player/Sprite2D:modulate."
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "value",
+          "method",
+          "bezier",
+          "audio",
+          "animation",
+          "position_3d",
+          "rotation_3d",
+          "scale_3d"
+        ],
+        "description": "The default is value."
+      },
+      "keys": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "time": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Seconds from the start."
+            },
+            "value": {
+              "description": "The value. method: {\"method\", \"args\"}. audio: the path of a stream, or {\"stream\", \"start_offset\", \"end_offset\"}. animation: a name. rotation_3d: degrees as [x, y, z], or a quaternion."
+            },
+            "transition": {
+              "type": "number",
+              "description": "Easing of the step to the next key. The default is 1, linear."
+            }
+          },
+          "required": ["time", "value"],
+          "additionalProperties": false
+        },
+        "description": "The keys."
+      },
+      "interpolation": {
+        "type": "string",
+        "enum": ["nearest", "linear", "cubic", "linear_angle", "cubic_angle"],
+        "description": "The default is linear."
+      },
+      "update": {
+        "type": "string",
+        "enum": ["continuous", "discrete", "capture"],
+        "description": "For value tracks. The default is continuous, or discrete for bools, texts and resources."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "animation", "target"]
+  },
+  "animation.set_keyframes": {
+    "title": "Set keyframes",
+    "description": "Add keys to a track. A key at the same time as an old one replaces it.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the AnimationPlayer in the scene."
+      },
+      "animation": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the animation, as library/name for one outside the default library."
+      },
+      "track": {
+        "description": "The index of the track, or its target."
+      },
+      "keys": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "time": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Seconds from the start."
+            },
+            "value": {
+              "description": "The value. method: {\"method\", \"args\"}. audio: the path of a stream, or {\"stream\", \"start_offset\", \"end_offset\"}. animation: a name. rotation_3d: degrees as [x, y, z], or a quaternion."
+            },
+            "transition": {
+              "type": "number",
+              "description": "Easing of the step to the next key. The default is 1, linear."
+            }
+          },
+          "required": ["time", "value"],
+          "additionalProperties": false
+        },
+        "description": "The keys."
+      },
+      "replace": {
+        "type": "boolean",
+        "description": "Remove the old keys of the track first."
+      },
+      "length": {
+        "type": "number",
+        "minimum": 0.001,
+        "description": "Also change the length of the animation, in seconds."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "animation", "track", "keys"]
+  },
+  "animation.play": {
+    "title": "Control an animation in the game",
+    "description": "Play, pause, stop or seek an AnimationPlayer of the running game, and tell what it plays.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the AnimationPlayer in the running game."
+      },
+      "animation": {
+        "type": "string",
+        "description": "The animation to play. The default is the current one, or autoplay."
+      },
+      "action": {
+        "type": "string",
+        "enum": ["play", "pause", "stop", "seek"],
+        "description": "The default is play."
+      },
+      "speed": {
+        "type": "number",
+        "minimum": 0.01,
+        "description": "The default is 1."
+      },
+      "backwards": {
+        "type": "boolean",
+        "description": "Play from the end to the start."
+      },
+      "seek": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Jump to this time in seconds."
+      }
+    },
+    "required": ["path"]
+  }
+}

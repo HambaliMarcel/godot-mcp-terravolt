@@ -1,0 +1,208 @@
+{
+  "resource.list": {
+    "title": "List resources",
+    "description": "List the .tres and .res files with their class and script class.",
+    "properties": {
+      "type": {
+        "type": "string",
+        "description": "Only resources of this engine class or script class, or of a class that extends it."
+      },
+      "pattern": {
+        "type": "string",
+        "description": "A pattern such as res://items/**/*.tres or *.png."
+      }
+    },
+    "readOnly": true
+  },
+  "resource.get": {
+    "title": "Resource details",
+    "description": "Show the class and script of a resource and the properties that differ from their defaults, with the resources inside of it.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the file, such as res://items/sword.tres."
+      },
+      "properties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Show these properties instead, also ones that have their default."
+      },
+      "max_depth": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 6,
+        "description": "How many levels of inner resources to show. The default is 3."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "resource.create": {
+    "title": "Create a resource",
+    "description": "Create a .tres or .res file. Unknown properties are refused.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the file, such as res://items/sword.tres."
+      },
+      "type": {
+        "type": "string",
+        "minLength": 1,
+        "description": "An engine class, or a script class that extends Resource."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Property values by name. A name can go into a value, as in shape:size. A vector is {\"x\": 1, \"y\": 2} or [1, 2], a color \"#ff8800\", a resource its path or {\"class\": \"BoxShape3D\", \"properties\": {...}}."
+      },
+      "overwrite": {
+        "type": "boolean",
+        "description": "Replace a file that exists. The default is false."
+      }
+    },
+    "required": ["path", "type"]
+  },
+  "resource.update": {
+    "title": "Change a resource",
+    "description": "Set properties of a .tres or .res file. Unknown properties are refused, and so is a name that goes into a resource with its own file.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the file, such as res://items/sword.tres."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Property values by name. A name can go into a value, as in shape:size. A vector is {\"x\": 1, \"y\": 2} or [1, 2], a color \"#ff8800\", a resource its path or {\"class\": \"BoxShape3D\", \"properties\": {...}}."
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Only report what would change. The default is false."
+      }
+    },
+    "required": ["path", "properties"]
+  },
+  "resource.duplicate": {
+    "title": "Duplicate a resource",
+    "description": "Copy a file of the project under a new UID. A copy of a script loses its class_name, because two scripts can't share one.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the file, such as res://items/sword.tres."
+      },
+      "new_path": {
+        "type": "string",
+        "description": "The copy, with the same extension."
+      },
+      "overwrite": {
+        "type": "boolean",
+        "description": "Replace a file that exists. The default is false."
+      }
+    },
+    "required": ["path", "new_path"]
+  },
+  "resource.delete": {
+    "title": "Delete a file",
+    "description": "Delete any file of the project with its .import and .uid files. It is refused while other files use it, and the error names them. Paths that scripts put together at run time are not seen.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the file, such as res://items/sword.tres."
+      },
+      "force": {
+        "type": "boolean",
+        "description": "Delete it even if other files use it. The default is false."
+      }
+    },
+    "required": ["path"]
+  },
+  "resource.rename": {
+    "title": "Move or rename a file",
+    "description": "Move any file of the project with its .import and .uid files, and update the references to it, also in project.godot. The extension stays. Paths that scripts put together at run time are not seen.",
+    "properties": {
+      "from": {
+        "type": "string",
+        "description": "Path of the file, such as res://items/sword.tres."
+      },
+      "to": {
+        "type": "string",
+        "description": "The new path."
+      },
+      "overwrite": {
+        "type": "boolean",
+        "description": "Replace a file that exists. The default is false."
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Only report what would change. The default is false."
+      }
+    },
+    "required": ["from", "to"]
+  },
+  "resource.get_dependencies": {
+    "title": "What a file uses",
+    "description": "List the files that a file uses, and the ones of them that are missing.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the file, such as res://items/sword.tres."
+      },
+      "deep": {
+        "type": "boolean",
+        "description": "Also what those files use. The default is false."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "resource.get_dependents": {
+    "title": "Who uses a file",
+    "description": "List the files that use a file, by path, UID or class name. Paths that scripts put together at run time are not seen.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the file, such as res://items/sword.tres."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "resource.replace_references": {
+    "title": "Use another file instead",
+    "description": "Make the files that use one file use another one. Both have to exist and to be of fitting classes.",
+    "properties": {
+      "from": {
+        "type": "string",
+        "description": "The file in use now."
+      },
+      "to": {
+        "type": "string",
+        "description": "The file to use instead."
+      },
+      "pattern": {
+        "type": "string",
+        "description": "Only change files that fit this pattern."
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Only report what would change. The default is false."
+      }
+    },
+    "required": ["from", "to"]
+  },
+  "resource.validate": {
+    "title": "Check files",
+    "description": "Load resources, scenes, scripts and assets and report missing dependencies and the errors Godot prints. It needs a path or a pattern.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the file, such as res://items/sword.tres."
+      },
+      "pattern": {
+        "type": "string",
+        "description": "A pattern such as res://items/**/*.tres or *.png."
+      }
+    },
+    "readOnly": true
+  }
+}

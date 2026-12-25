@@ -1,0 +1,102 @@
+{
+  "input.list_actions": {
+    "title": "List input actions",
+    "description": "List the input actions of the project with their events.",
+    "properties": {
+      "include_builtin": {
+        "type": "boolean",
+        "description": "Also list the ui_ actions of Godot."
+      }
+    },
+    "readOnly": true
+  },
+  "input.add_action": {
+    "title": "Add an input action",
+    "description": "Add an action to the input map of the project.",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the input action."
+      },
+      "deadzone": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "How far a stick has to move. The default is 0.2."
+      },
+      "events": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "description": "{\"key\": \"Space\"} with optional ctrl, shift, alt, meta and physical, {\"mouse_button\": \"left\"}, {\"joy_button\": \"a\"} or {\"joy_axis\": \"left_x\", \"direction\": -1}. Every device reacts unless device is given."
+        },
+        "description": "The events that trigger the action."
+      }
+    },
+    "required": ["name"]
+  },
+  "input.remove_action": {
+    "title": "Remove an input action",
+    "description": "Remove an action. It is refused while scripts or scenes use its name, and for the actions of Godot.",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the input action."
+      },
+      "force": {
+        "type": "boolean",
+        "description": "Remove it anyway."
+      }
+    },
+    "required": ["name"]
+  },
+  "input.set_action_events": {
+    "title": "Set the events of an action",
+    "description": "Replace all events of an action.",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the input action."
+      },
+      "events": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "description": "{\"key\": \"Space\"} with optional ctrl, shift, alt, meta and physical, {\"mouse_button\": \"left\"}, {\"joy_button\": \"a\"} or {\"joy_axis\": \"left_x\", \"direction\": -1}. Every device reacts unless device is given."
+        },
+        "description": "The events that trigger the action."
+      },
+      "deadzone": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "The default is the one it has."
+      }
+    },
+    "required": ["name", "events"]
+  },
+  "input.rename_action": {
+    "title": "Rename an input action",
+    "description": "Rename an action, also where scripts and scenes have its name as a whole string. Every line is listed, so look with dry_run first.",
+    "properties": {
+      "from": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the input action."
+      },
+      "to": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the input action."
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Only show what would change."
+      }
+    },
+    "required": ["from", "to"]
+  }
+}

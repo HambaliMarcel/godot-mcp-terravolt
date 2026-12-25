@@ -1,0 +1,94 @@
+{
+  "theme_ui.describe": {
+    "title": "Describe a theme",
+    "description": "Show the items of a theme file, or the overrides of a control and the values it really uses.",
+    "properties": {
+      "theme_path": {
+        "type": "string",
+        "description": "A theme file, such as res://ui/theme.tres. Give this or path."
+      },
+      "path": {
+        "type": "string",
+        "description": "Path of a Control in the scene. Give this or theme_path."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "readOnly": true
+  },
+  "theme_ui.set": {
+    "title": "Set theme items",
+    "description": "Set items in a theme file, which is created when missing, or as overrides of one control. Unknown item names are refused.",
+    "properties": {
+      "theme_path": {
+        "type": "string",
+        "description": "A theme file, such as res://ui/theme.tres. Give this or path."
+      },
+      "path": {
+        "type": "string",
+        "description": "Path of a Control in the scene. Give this or theme_path."
+      },
+      "type": {
+        "type": "string",
+        "description": "For a theme file: the class or type variation the items are for, such as Button."
+      },
+      "base_type": {
+        "type": "string",
+        "description": "Make type a variation of this class."
+      },
+      "colors": {
+        "type": "object",
+        "description": "Colors by item name, such as {\"font_color\": \"#ffffff\"}. A value of null removes it."
+      },
+      "constants": {
+        "type": "object",
+        "description": "Whole numbers by item name. A value of null removes it."
+      },
+      "font_sizes": {
+        "type": "object",
+        "description": "Sizes by item name. A value of null removes it."
+      },
+      "fonts": {
+        "type": "object",
+        "description": "Font files by item name. A value of null removes it."
+      },
+      "styleboxes": {
+        "type": "object",
+        "description": "By item name: a path, or {bg_color, border_color, border_width, corner_radius, content_margin, expand_margin, shadow_color, shadow_size, draw_center}, which changes a flat box. A value of null removes it."
+      },
+      "default_font": {
+        "type": "string",
+        "description": "Font file of the whole theme."
+      },
+      "default_font_size": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    }
+  },
+  "theme_ui.preview": {
+    "title": "Preview a theme",
+    "description": "Take a picture of common controls with a theme.",
+    "properties": {
+      "theme_path": {
+        "type": "string",
+        "description": "The theme file."
+      },
+      "max_size": {
+        "type": "integer",
+        "minimum": 64,
+        "maximum": 4096,
+        "description": "Longest side of the picture in pixels. The default is 1024."
+      }
+    },
+    "required": ["theme_path"],
+    "readOnly": true,
+    "editorOnly": true
+  }
+}

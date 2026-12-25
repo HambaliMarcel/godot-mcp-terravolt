@@ -1,0 +1,245 @@
+{
+  "scene_3d.add_mesh_instance": {
+    "title": "Add a mesh",
+    "description": "Add a primitive, a mesh file or a model to a 3D scene, optionally with a material and a static collision body.",
+    "properties": {
+      "mesh": {
+        "description": "The path of a mesh or model, or {\"type\"} with box, sphere, capsule, cylinder, plane, quad, prism or torus and properties of that mesh, such as size, radius or height."
+      },
+      "material": {
+        "description": "The path of a material, a color, or properties of a StandardMaterial3D. Not for models."
+      },
+      "collision": {
+        "type": "boolean",
+        "description": "Also add a StaticBody3D with a fitting shape. The default is false."
+      },
+      "parent_path": {
+        "type": "string",
+        "description": "The node to add it under. The default is the root."
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the new node."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Property values of the new node by name, such as position."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["mesh"]
+  },
+  "scene_3d.add_camera": {
+    "title": "Add a camera",
+    "description": "Add a Camera3D.",
+    "properties": {
+      "parent_path": {
+        "type": "string",
+        "description": "The node to add it under. The default is the root."
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the new node. The default is its class."
+      },
+      "look_at": {
+        "description": "A position [x, y, z] or the path of a node to point the camera at."
+      },
+      "projection": {
+        "type": "string",
+        "enum": ["perspective", "orthogonal", "frustum"],
+        "description": "The default is perspective."
+      },
+      "current": {
+        "type": "boolean",
+        "description": "Make it the camera the game starts with."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Property values of the new node by name, such as position."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    }
+  },
+  "scene_3d.add_light": {
+    "title": "Add a light",
+    "description": "Add a directional, omni or spot light.",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": ["directional", "omni", "spot"],
+        "description": "The kind of light."
+      },
+      "parent_path": {
+        "type": "string",
+        "description": "The node to add it under. The default is the root."
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the new node. The default is its class."
+      },
+      "color": {
+        "description": "Such as \"#ffcc88\". The default is white."
+      },
+      "energy": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Brightness. The default is 1."
+      },
+      "shadows": {
+        "type": "boolean",
+        "description": "The default is false."
+      },
+      "look_at": {
+        "description": "A position [x, y, z] or the path of a node to point the light at."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Properties of the light, such as position, omni_range or spot_angle."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["type"]
+  },
+  "scene_3d.set_environment": {
+    "title": "Set the environment",
+    "description": "Change the WorldEnvironment of the scene, or add one. Only what you give is changed.",
+    "properties": {
+      "sky": {
+        "type": "string",
+        "description": "procedural, none, a background color, or the path of a panorama picture."
+      },
+      "ambient_color": {
+        "description": "Color of the ambient light."
+      },
+      "ambient_energy": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Strength of the ambient light."
+      },
+      "fog": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Density of the fog, such as 0.02. 0 turns it off."
+      },
+      "fog_color": {
+        "description": "Color of the fog."
+      },
+      "tonemap": {
+        "type": "string",
+        "enum": ["linear", "reinhard", "filmic", "aces", "agx"]
+      },
+      "glow": {
+        "type": "boolean"
+      },
+      "ssao": {
+        "type": "boolean",
+        "description": "Darken corners. Only the Forward+ renderer shows it."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Any other property of the Environment by name."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    }
+  },
+  "scene_3d.add_gridmap": {
+    "title": "Add a grid map",
+    "description": "Add a GridMap that uses a MeshLibrary, optionally with cells.",
+    "properties": {
+      "mesh_library_path": {
+        "type": "string",
+        "description": "The MeshLibrary file."
+      },
+      "cell_size": {
+        "description": "Size of a cell as [x, y, z]. The default is [2, 2, 2]."
+      },
+      "cells": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "description": "Cell position [x, y, z]."
+            },
+            "item": {
+              "description": "Name or id of the item."
+            },
+            "rotation": {
+              "description": "Degrees around Y, or [x, y, z]. It snaps to right angles."
+            }
+          },
+          "required": ["at", "item"],
+          "additionalProperties": false
+        },
+        "description": "The cells to fill."
+      },
+      "parent_path": {
+        "type": "string",
+        "description": "The node to add it under. The default is the root."
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the new node. The default is its class."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Property values of the new node by name, such as position."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["mesh_library_path"]
+  },
+  "scene_3d.frame_subject": {
+    "title": "Frame with a camera",
+    "description": "Move a camera so that the meshes and sprites of the subjects fit in its view, for the window size of the project.",
+    "properties": {
+      "camera_path": {
+        "type": "string",
+        "description": "The Camera3D to move."
+      },
+      "subjects": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "description": "Paths of the nodes to show. The default is the whole scene."
+      },
+      "margin": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Room around the subjects. The default is 1.1, and 1 is none."
+      },
+      "yaw_deg": {
+        "type": "number",
+        "description": "Where to look from, turned around the up axis. 0 is from +Z, 90 from +X. The default is 0."
+      },
+      "pitch_deg": {
+        "type": "number",
+        "minimum": -90,
+        "maximum": 90,
+        "description": "How far to look down on the subjects. The default is 20."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["camera_path"]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "script.list": {
+    "title": "List scripts",
+    "description": "List script and shader files with their language, class name, base class and line count.",
+    "properties": {
+      "pattern": {
+        "type": "string",
+        "description": "Only files that fit, such as res://enemies/**/*.gd or *.gdshader."
+      }
+    },
+    "readOnly": true
+  },
+  "script.read": {
+    "title": "Read a script",
+    "description": "Read a script or shader file as it is, with its line count and a revision for later writes.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "A .gd, .cs, .gdshader or .gdshaderinc file."
+      },
+      "from_line": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "First line to return. The default is 1."
+      },
+      "to_line": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Last line to return. The default is the end."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "script.write": {
+    "title": "Write a script",
+    "description": "Write a whole script or shader file and return what the compiler says about it. C# is not checked.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "A .gd, .cs, .gdshader or .gdshaderinc file."
+      },
+      "content": {
+        "type": "string",
+        "description": "The new content."
+      },
+      "overwrite": {
+        "type": "boolean",
+        "description": "Replace a file that exists. The default is false."
+      },
+      "if_revision": {
+        "type": "string",
+        "description": "Replace the file only if it still has this revision. This also allows replacing it."
+      }
+    },
+    "required": ["path", "content"]
+  },
+  "script.patch": {
+    "title": "Edit a script",
+    "description": "Replace pieces of text in a script or shader file. All edits are made or none. Returns the changed lines and the compiler's problems.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "A .gd, .cs, .gdshader or .gdshaderinc file."
+      },
+      "edits": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "old_text": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Text that is in the file exactly once, unless all is set."
+            },
+            "new_text": {
+              "type": "string",
+              "description": "What takes its place."
+            },
+            "all": {
+              "type": "boolean",
+              "description": "Replace every occurrence. The default is false."
+            }
+          },
+          "required": ["old_text", "new_text"],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "description": "Made one after another."
+      },
+      "if_revision": {
+        "type": "string",
+        "description": "The revision that script_read returned. The call is refused when the file changed since then."
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Only report what would change. The default is false."
+      }
+    },
+    "required": ["path", "edits"]
+  },
+  "script.validate": {
+    "title": "Check scripts",
+    "description": "Compile GDScript and shader files and return the compiler's messages with line numbers. C# can't be checked. Without path or pattern the whole project is checked.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "A .gd, .cs, .gdshader or .gdshaderinc file."
+      },
+      "pattern": {
+        "type": "string",
+        "description": "Only files that fit, such as res://enemies/**/*.gd or *.gdshader."
+      }
+    },
+    "readOnly": true
+  },
+  "script.find_usages": {
+    "title": "Find usages",
+    "description": "Find a name as a whole word in the code of scripts and shaders.",
+    "properties": {
+      "symbol": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The name to look for."
+      },
+      "pattern": {
+        "type": "string",
+        "description": "Only files that fit, such as res://enemies/**/*.gd or *.gdshader."
+      },
+      "include_strings": {
+        "type": "boolean",
+        "description": "Also return where it stands in strings, comments, scenes and resources. The default is false."
+      }
+    },
+    "required": ["symbol"],
+    "readOnly": true
+  },
+  "script.rename_symbol": {
+    "title": "Rename a symbol",
+    "description": "Rename a variable, function, signal or constant in GDScript code, and in the scenes and resources that store it. It renames every use of the word, also on other objects, so try dry_run first. Strings are only listed. Class names are refused.",
+    "properties": {
+      "from": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The current name."
+      },
+      "to": {
+        "type": "string",
+        "minLength": 1,
+        "description": "A name that the files don't use yet."
+      },
+      "pattern": {
+        "type": "string",
+        "description": "Only rename in these GDScript files. The default is all outside addons."
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Only report what would change. The default is false."
+      }
+    },
+    "required": ["from", "to"]
+  }
+}

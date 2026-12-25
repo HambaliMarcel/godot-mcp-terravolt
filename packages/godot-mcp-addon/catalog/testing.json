@@ -1,0 +1,235 @@
+{
+  "testing.list_suites": {
+    "title": "List tests",
+    "description": "Find the tests of the project: GUT, GdUnit4 and plain test scripts.",
+    "readOnly": true
+  },
+  "testing.run": {
+    "title": "Run tests",
+    "description": "Run tests in separate headless Godot processes and return what passed and failed. It waits until they end.",
+    "properties": {
+      "framework": {
+        "type": "string",
+        "enum": ["gut", "gdunit4", "script"],
+        "description": "Which tests. script means test_*.gd and *_test.gd files that extend SceneTree or MainLoop."
+      },
+      "paths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "description": "Test files or folders. The default is all tests of the framework."
+      },
+      "timeout_ms": {
+        "type": "integer",
+        "minimum": 1000,
+        "maximum": 3600000,
+        "default": 120000,
+        "description": "Stop the processes after this time. The default is 120000."
+      }
+    },
+    "required": ["framework"]
+  },
+  "testing.check": {
+    "title": "Check the running game",
+    "description": "Evaluate expressions on nodes of the running game and say for each whether it holds and what its value was.",
+    "properties": {
+      "checks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "A node of the running game, such as /root/Main/Player. The default is the current scene."
+            },
+            "expression": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A Godot expression on that node, such as position.x > 0."
+            },
+            "equals": {
+              "description": "The value has to equal this."
+            },
+            "near": {
+              "description": "Numbers have to be this close to these."
+            },
+            "tolerance": {
+              "type": "number",
+              "minimum": 0,
+              "description": "For near. The default is 0.001."
+            },
+            "is_true": {
+              "type": "boolean",
+              "description": "The value has to be this boolean."
+            }
+          },
+          "required": ["expression"],
+          "additionalProperties": false,
+          "description": "Give exactly one of equals, near and is_true."
+        },
+        "minItems": 1
+      }
+    },
+    "required": ["checks"]
+  },
+  "testing.run_scenario": {
+    "title": "Run a test scenario",
+    "description": "Play steps in the running game one after another: input, waiting, checks and screenshots.",
+    "properties": {
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "sequence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "hold_ms": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 60000
+                      },
+                      "then_release": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": ["action"],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                },
+                "pace_ms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                }
+              },
+              "required": ["sequence"],
+              "additionalProperties": false,
+              "description": "Input actions to hold one after another, as in runtime_simulate_sequence."
+            },
+            "wait_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "wait_until": {
+              "type": "string",
+              "description": "An expression to wait for until it is true."
+            },
+            "path": {
+              "type": "string",
+              "description": "The node for wait_until. The default is the current scene."
+            },
+            "timeout_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60000,
+              "description": "For wait_until. The default is 5000."
+            },
+            "check": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "A node of the running game, such as /root/Main/Player. The default is the current scene."
+                },
+                "expression": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "A Godot expression on that node, such as position.x > 0."
+                },
+                "equals": {
+                  "description": "The value has to equal this."
+                },
+                "near": {
+                  "description": "Numbers have to be this close to these."
+                },
+                "tolerance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "For near. The default is 0.001."
+                },
+                "is_true": {
+                  "type": "boolean",
+                  "description": "The value has to be this boolean."
+                }
+              },
+              "required": ["expression"],
+              "additionalProperties": false,
+              "description": "Give exactly one of equals, near and is_true."
+            },
+            "screenshot": {
+              "type": "string",
+              "description": "The .png file to write. It needs a game with a window."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Exactly one of input, wait_ms, wait_until, check and screenshot."
+        },
+        "minItems": 1
+      },
+      "stop_on_failure": {
+        "type": "boolean",
+        "description": "The default is true."
+      },
+      "overwrite": {
+        "type": "boolean",
+        "description": "Let screenshot steps replace files. The default is false."
+      }
+    },
+    "required": ["steps"]
+  },
+  "testing.compare_images": {
+    "title": "Compare pictures",
+    "description": "Compare two image files pixel by pixel and return the share of different pixels.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The picture to test."
+      },
+      "golden_path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The picture it should look like."
+      },
+      "tolerance": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "The largest share of different pixels that still matches, from 0 to 1. The default is 0."
+      },
+      "pixel_threshold": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "A pixel differs when a channel is off by more than this, from 0 to 1. The default is 0."
+      },
+      "diff_path": {
+        "type": "string",
+        "description": "A .png file that shows the different pixels in red. Written only when some differ."
+      },
+      "create_golden": {
+        "type": "boolean",
+        "description": "Save the picture as golden_path when that file does not exist yet. The default is false."
+      },
+      "overwrite": {
+        "type": "boolean",
+        "description": "Replace a file at diff_path. The default is false."
+      }
+    },
+    "required": ["path", "golden_path"]
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "node.add": {
+    "title": "Add a node",
+    "description": "Add a node to the scene, optionally with nodes below it.",
+    "properties": {
+      "type": {
+        "type": "string",
+        "description": "A class such as Sprite2D, a script class, or the path of a scene or script."
+      },
+      "parent_path": {
+        "type": "string",
+        "description": "The node to add it under. The default is the root."
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the node. The default is its class."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Property values by name. A vector is {\"x\": 1, \"y\": 2} or [1, 2], a color \"#ff8800\", a resource its path or {\"class\": \"BoxShape3D\", \"properties\": {...}}."
+      },
+      "groups": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Groups to put it in."
+      },
+      "children": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "description": "A node as {\"type\", \"name\", \"properties\", \"groups\", \"children\"}. Only the type is needed. It is a class, a script class, or the path of a scene or script."
+        },
+        "description": "The nodes below it."
+      },
+      "index": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Position among the other children. The default is last."
+      },
+      "unique_name": {
+        "type": "boolean",
+        "description": "Make it reachable as %Name in the scripts of the scene."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["type"]
+  },
+  "node.delete": {
+    "title": "Delete a node",
+    "description": "Delete a node and everything below it.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path"]
+  },
+  "node.duplicate": {
+    "title": "Duplicate a node",
+    "description": "Copy a node and everything below it.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "parent_path": {
+        "type": "string",
+        "description": "Where to put the copy. The default is next to the original."
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the copy."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path"]
+  },
+  "node.move": {
+    "title": "Move a node",
+    "description": "Move a node to another parent or another position. Paths to it in the scene and its animations are updated.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "parent_path": {
+        "type": "string",
+        "description": "The new parent. The default is the current one."
+      },
+      "index": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Position among the other children. The default is last."
+      },
+      "keep_global_transform": {
+        "type": "boolean",
+        "description": "Stay in the same place in the world. The default is true."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path"]
+  },
+  "node.rename": {
+    "title": "Rename a node",
+    "description": "Rename a node. Paths to it in the scene and its animations are updated. Scripts that name it are listed, not changed.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "new_name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "new_name"]
+  },
+  "node.get": {
+    "title": "Node details",
+    "description": "Show a node: its class, script, groups, children and the properties that differ from their defaults.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "properties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Show these properties instead."
+      },
+      "all_properties": {
+        "type": "boolean",
+        "description": "Show every property."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "node.modify": {
+    "title": "Change a node",
+    "description": "Set properties, groups and metadata of a node in one step.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Property values by name. A vector is {\"x\": 1, \"y\": 2} or [1, 2], a color \"#ff8800\", a resource its path or {\"class\": \"BoxShape3D\", \"properties\": {...}}."
+      },
+      "add_groups": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "remove_groups": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "metadata": {
+        "type": "object",
+        "description": "Metadata by name. The value null removes an entry."
+      },
+      "unique_name": {
+        "type": "boolean",
+        "description": "Whether scripts can reach the node as %Name."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path"]
+  },
+  "node.list_groups": {
+    "title": "Groups in the scene",
+    "description": "List the groups of the scene and the nodes in them.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Only this node and the nodes below it."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "readOnly": true
+  },
+  "node.attach_script": {
+    "title": "Attach a script",
+    "description": "Attach a script to a node.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "script_path": {
+        "type": "string",
+        "description": "The script file."
+      },
+      "replace": {
+        "type": "boolean",
+        "description": "Replace a script that is already attached."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "script_path"]
+  },
+  "node.detach_script": {
+    "title": "Detach a script",
+    "description": "Remove the script from a node.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path"]
+  },
+  "node.evaluate_expression": {
+    "title": "Evaluate an expression",
+    "description": "Evaluate a Godot expression on a node of the scene, such as position.x + 10. The result is not saved.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "expression": {
+        "type": "string",
+        "minLength": 1
+      },
+      "inputs": {
+        "type": "object",
+        "description": "Values the expression can use by name."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "expression"]
+  }
+}

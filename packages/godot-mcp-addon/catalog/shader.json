@@ -1,0 +1,66 @@
+{
+  "shader.list": {
+    "title": "List shaders",
+    "description": "List shader files, shader resources such as visual shaders, and the materials that use a shader.",
+    "properties": {
+      "pattern": {
+        "type": "string",
+        "description": "Only files that fit, such as res://shaders/**."
+      }
+    },
+    "readOnly": true
+  },
+  "shader.validate": {
+    "title": "Check a shader",
+    "description": "Compile a shader and return the compiler's messages with line numbers. An include is checked through the shaders that include it.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "A shader file, shader include, shader resource or ShaderMaterial."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "shader.list_params": {
+    "title": "Shader parameters",
+    "description": "List the uniforms of a shader with type, default and range. For a material the values it sets are included, null meaning the default.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "A .gdshader file, a shader resource or a ShaderMaterial."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "shader.set_material_params": {
+    "title": "Set shader parameters",
+    "description": "Set uniforms on a ShaderMaterial file, or on the material of a node. Name one of material_path and path. Unknown uniforms are refused.",
+    "properties": {
+      "material_path": {
+        "type": "string",
+        "description": "The ShaderMaterial file to change."
+      },
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "property": {
+        "type": "string",
+        "description": "The property of the node that holds the material. The default is material, then material_override."
+      },
+      "params": {
+        "type": "object",
+        "description": "Values by uniform name. A texture is its path, null goes back to the default."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["params"]
+  }
+}

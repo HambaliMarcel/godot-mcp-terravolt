@@ -1,0 +1,30 @@
+{
+  "ping": {
+    "title": "Ping",
+    "description": "Check that Godot answers.",
+    "readOnly": true
+  },
+  "server.info": {
+    "title": "Server info",
+    "description": "Show the versions of the addon and Godot, the open project and where the log is.",
+    "readOnly": true
+  },
+  "log.tail": {
+    "title": "Server log",
+    "description": "Show the last calls and errors of the addon.",
+    "properties": {
+      "lines": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "description": "How many entries to return. The default is 100."
+      },
+      "level": {
+        "type": "string",
+        "enum": ["debug", "info", "warn", "error"],
+        "description": "Leave out entries below this level."
+      }
+    },
+    "readOnly": true
+  }
+}

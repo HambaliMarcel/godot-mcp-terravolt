@@ -1,0 +1,107 @@
+{
+  "audio.list_buses": {
+    "title": "List audio buses",
+    "description": "List the audio buses with their volume, sends and effects.",
+    "readOnly": true
+  },
+  "audio.add_bus": {
+    "title": "Add an audio bus",
+    "description": "Add a bus to the bus layout and save the layout file.",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the bus."
+      },
+      "send_to": {
+        "type": "string",
+        "description": "A bus before the new one. The default is Master."
+      },
+      "volume_db": {
+        "type": "number",
+        "description": "The default is 0."
+      },
+      "index": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Position, 1 or more. The default is last."
+      }
+    },
+    "required": ["name"]
+  },
+  "audio.remove_bus": {
+    "title": "Remove an audio bus",
+    "description": "Remove a bus from the layout. Buses that sent to it are sent elsewhere.",
+    "properties": {
+      "bus": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the bus."
+      },
+      "send_to": {
+        "type": "string",
+        "description": "Where they send now. The default is where the removed bus sent."
+      }
+    },
+    "required": ["bus"]
+  },
+  "audio.set_bus": {
+    "title": "Change an audio bus",
+    "description": "Change the name, volume, mute, solo, bypass or send of a bus and save the layout.",
+    "properties": {
+      "bus": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the bus."
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The new name. Sends to the bus follow it."
+      },
+      "volume_db": {
+        "type": "number"
+      },
+      "mute": {
+        "type": "boolean"
+      },
+      "solo": {
+        "type": "boolean"
+      },
+      "bypass_effects": {
+        "type": "boolean"
+      },
+      "send_to": {
+        "type": "string",
+        "description": "A bus before this one."
+      }
+    },
+    "required": ["bus"]
+  },
+  "audio.add_effect": {
+    "title": "Add an audio effect",
+    "description": "Add an effect to a bus and save the layout.",
+    "properties": {
+      "bus": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the bus."
+      },
+      "type": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Such as Reverb, Delay, Compressor or LowPassFilter."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Properties of the effect by name."
+      },
+      "index": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Position among the effects of the bus. The default is last."
+      }
+    },
+    "required": ["bus", "type"]
+  }
+}

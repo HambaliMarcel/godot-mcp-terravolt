@@ -1,0 +1,116 @@
+{
+  "editor.screenshot": {
+    "title": "Picture of the editor",
+    "description": "Take a picture of the editor window or of its 2D or 3D view.",
+    "properties": {
+      "target": {
+        "type": "string",
+        "enum": ["editor", "2d", "3d"],
+        "description": "The default is editor."
+      },
+      "max_size": {
+        "type": "integer",
+        "minimum": 64,
+        "maximum": 4096,
+        "description": "Longest side of the picture in pixels. The default is 1024."
+      }
+    },
+    "readOnly": true,
+    "editorOnly": true
+  },
+  "editor.focus_node": {
+    "title": "Select a node",
+    "description": "Select a node of the open scene and show it in the inspector.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      }
+    },
+    "required": ["path"],
+    "editorOnly": true
+  },
+  "editor.open_script": {
+    "title": "Open a script",
+    "description": "Open a script in the script editor.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "The script file."
+      },
+      "line": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Line to jump to."
+      },
+      "column": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": ["path"],
+    "editorOnly": true
+  },
+  "editor.run_undo": {
+    "title": "Undo",
+    "description": "Undo the last steps in the open scene.",
+    "properties": {
+      "steps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "The default is 1."
+      }
+    },
+    "editorOnly": true
+  },
+  "editor.run_redo": {
+    "title": "Redo",
+    "description": "Redo steps that were undone in the open scene.",
+    "properties": {
+      "steps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "The default is 1."
+      }
+    },
+    "editorOnly": true
+  },
+  "editor.execute_script": {
+    "title": "Run code in the editor",
+    "description": "Run GDScript inside the editor. The user has to allow it first, with the project setting terravolt_mcp/security/allow_execute_script.",
+    "properties": {
+      "code": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The body of a function. It can use `root`, the root of the open scene, and return a value."
+      }
+    },
+    "required": ["code"],
+    "editorOnly": true
+  },
+  "editor.error_log_tail": {
+    "title": "Godot output",
+    "description": "Show the last errors, warnings and messages Godot printed. The output of a running game is in runtime_log_tail.",
+    "properties": {
+      "lines": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "description": "How many entries to return. The default is 50."
+      },
+      "level": {
+        "type": "string",
+        "enum": ["info", "warning", "error"],
+        "description": "Leave out entries below this level. The default is warning."
+      },
+      "after": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Only entries after this position, from an earlier answer."
+      }
+    },
+    "readOnly": true
+  }
+}

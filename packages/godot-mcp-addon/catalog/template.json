@@ -1,0 +1,35 @@
+{
+  "template.list": {
+    "title": "List templates",
+    "description": "List the ready-made scenes and scripts that can be added to the project, with their options.",
+    "readOnly": true
+  },
+  "template.create": {
+    "title": "Create from a template",
+    "description": "Copy a template into the project and add its input actions and autoloads. Files are not overwritten unless asked.",
+    "properties": {
+      "template": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the template, from template_list."
+      },
+      "folder": {
+        "type": "string",
+        "description": "Folder for the files. The default is res://<name>."
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the node or autoload, which also names the files. Each template has a default."
+      },
+      "options": {
+        "type": "object",
+        "description": "Values for the options of the template."
+      },
+      "overwrite": {
+        "type": "boolean",
+        "description": "Replace files and autoloads that exist."
+      }
+    },
+    "required": ["template"]
+  }
+}

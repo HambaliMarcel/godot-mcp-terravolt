@@ -1,0 +1,179 @@
+{
+  "animation_tree.describe": {
+    "title": "Describe an animation tree",
+    "description": "Show the states, transitions, blend nodes and parameters of an AnimationTree.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the AnimationTree in the scene."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "animation_tree.add_state": {
+    "title": "Add an animation state",
+    "description": "Add a state to a state machine. A tree without a root gets a state machine. Give an animation or a type.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the AnimationTree in the scene."
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the state."
+      },
+      "animation": {
+        "type": "string",
+        "description": "The animation the state plays."
+      },
+      "type": {
+        "type": "string",
+        "enum": ["state_machine", "blend_tree", "blend_space_1d", "blend_space_2d"],
+        "description": "A state that holds other nodes."
+      },
+      "position": {
+        "description": "Place in the graph as [x, y]. The default is a free place."
+      },
+      "machine": {
+        "type": "string",
+        "description": "A state machine inside the root one, such as Ground/Attack. The default is the root."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "name"]
+  },
+  "animation_tree.remove_state": {
+    "title": "Remove an animation state",
+    "description": "Remove a state and its transitions.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the AnimationTree in the scene."
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "machine": {
+        "type": "string",
+        "description": "A state machine inside the root one, such as Ground/Attack. The default is the root."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "name"]
+  },
+  "animation_tree.add_transition": {
+    "title": "Add a transition",
+    "description": "Connect two states of a state machine. Start and End are states too.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the AnimationTree in the scene."
+      },
+      "from": {
+        "type": "string",
+        "minLength": 1
+      },
+      "to": {
+        "type": "string",
+        "minLength": 1
+      },
+      "advance_condition": {
+        "type": "string",
+        "description": "Name of a boolean, set as parameters/conditions/<name>."
+      },
+      "advance_expression": {
+        "type": "string",
+        "description": "An expression that starts the transition when it is true."
+      },
+      "advance_mode": {
+        "type": "string",
+        "enum": ["disabled", "enabled", "auto"],
+        "description": "auto follows by itself, enabled only for travel. The default is auto with a condition or expression, else enabled."
+      },
+      "switch_mode": {
+        "type": "string",
+        "enum": ["immediate", "sync", "at_end"],
+        "description": "The default is immediate."
+      },
+      "xfade_time": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Seconds of cross fade. The default is 0."
+      },
+      "machine": {
+        "type": "string",
+        "description": "A state machine inside the root one, such as Ground/Attack. The default is the root."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "from", "to"]
+  },
+  "animation_tree.remove_transition": {
+    "title": "Remove a transition",
+    "description": "Remove the transition between two states.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the AnimationTree in the scene."
+      },
+      "from": {
+        "type": "string",
+        "minLength": 1
+      },
+      "to": {
+        "type": "string",
+        "minLength": 1
+      },
+      "machine": {
+        "type": "string",
+        "description": "A state machine inside the root one, such as Ground/Attack. The default is the root."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "from", "to"]
+  },
+  "animation_tree.travel": {
+    "title": "Travel to a state",
+    "description": "In the running game, travel to a state and tell where the state machine is. Without a state it only tells.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the AnimationTree in the running game."
+      },
+      "state": {
+        "type": "string",
+        "description": "The state to go to."
+      },
+      "machine": {
+        "type": "string",
+        "description": "A state machine inside the root one, such as Ground/Attack. The default is the root."
+      },
+      "wait_ms": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 60000,
+        "description": "Wait this long before answering. The default is 100."
+      }
+    },
+    "required": ["path"]
+  }
+}

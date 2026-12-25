@@ -1,0 +1,275 @@
+{
+  "scene.list": {
+    "title": "List scenes",
+    "description": "List the scene files of the project.",
+    "properties": {
+      "pattern": {
+        "type": "string",
+        "description": "A pattern such as res://levels/**/*.tscn."
+      },
+      "include_imported": {
+        "type": "boolean",
+        "description": "Also list 3D models, which can be used like scenes."
+      }
+    },
+    "readOnly": true
+  },
+  "scene.get": {
+    "title": "Scene details",
+    "description": "Show the root, the number of nodes and the dependencies of a scene file.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the scene file, such as res://levels/level_1.tscn."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "scene.open": {
+    "title": "Open a scene",
+    "description": "Open a scene. Tools that work on a scene use it from now on.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the scene file, such as res://levels/level_1.tscn."
+      }
+    },
+    "required": ["path"]
+  },
+  "scene.close": {
+    "title": "Close the scene",
+    "description": "Close the open scene. It is refused while the scene has unsaved changes, unless you say what to do with them.",
+    "properties": {
+      "unsaved": {
+        "type": "string",
+        "enum": ["save", "discard"],
+        "description": "What to do with unsaved changes."
+      }
+    }
+  },
+  "scene.save": {
+    "title": "Save the scene",
+    "description": "Save the open scene. Headless Godot saves after every change by itself."
+  },
+  "scene.save_as": {
+    "title": "Save the scene as",
+    "description": "Save the open scene to another file and go on with that file.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the scene file, such as res://levels/level_1.tscn."
+      },
+      "overwrite": {
+        "type": "boolean",
+        "description": "Replace a file that exists."
+      }
+    },
+    "required": ["path"]
+  },
+  "scene.create": {
+    "title": "Create a scene",
+    "description": "Create a scene file, optionally with nodes in it.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the scene file, such as res://levels/level_1.tscn."
+      },
+      "root_type": {
+        "type": "string",
+        "description": "Class of the root node. The default is Node2D."
+      },
+      "root_name": {
+        "type": "string",
+        "description": "Name of the root node. The default is the file name."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Property values by name. A vector is {\"x\": 1, \"y\": 2} or [1, 2], a color \"#ff8800\", a resource its path or {\"class\": \"BoxShape3D\", \"properties\": {...}}."
+      },
+      "children": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "description": "A node as {\"type\", \"name\", \"properties\", \"groups\", \"children\"}. Only the type is needed. It is a class, a script class, or the path of a scene or script."
+        },
+        "description": "The nodes below the root."
+      },
+      "overwrite": {
+        "type": "boolean",
+        "description": "Replace a file that exists."
+      }
+    },
+    "required": ["path"]
+  },
+  "scene.delete": {
+    "title": "Delete a scene",
+    "description": "Delete a scene file. It is refused while other files use the scene.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the scene file, such as res://levels/level_1.tscn."
+      },
+      "force": {
+        "type": "boolean",
+        "description": "Delete it even if other files use it."
+      }
+    },
+    "required": ["path"]
+  },
+  "scene.instantiate": {
+    "title": "Add a scene to the scene",
+    "description": "Place an instance of another scene in the scene.",
+    "properties": {
+      "source_path": {
+        "type": "string",
+        "description": "The scene or 3D model to place."
+      },
+      "parent_path": {
+        "type": "string",
+        "description": "The node to place it under. The default is the root."
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the new node."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Property values by name. A vector is {\"x\": 1, \"y\": 2} or [1, 2], a color \"#ff8800\", a resource its path or {\"class\": \"BoxShape3D\", \"properties\": {...}}."
+      },
+      "index": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Position among the other children. The default is last."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["source_path"]
+  },
+  "scene.pack": {
+    "title": "Save a branch as a scene",
+    "description": "Save a node and everything below it as a new scene file.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "output_path": {
+        "type": "string",
+        "description": "The scene file to write."
+      },
+      "replace": {
+        "type": "boolean",
+        "description": "Put an instance of the new scene in place of the node."
+      },
+      "overwrite": {
+        "type": "boolean",
+        "description": "Replace a file that exists."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "output_path"]
+  },
+  "scene.get_tree": {
+    "title": "Scene tree",
+    "description": "Show the nodes of the scene as a tree.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Start at this node. The default is the root."
+      },
+      "max_depth": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "How many levels to show. The default is 4."
+      },
+      "max_children": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "How many children of each node to show. The default is 50."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "readOnly": true
+  },
+  "scene.find_in_tree": {
+    "title": "Find nodes",
+    "description": "Find nodes of the scene by class, group or name.",
+    "properties": {
+      "type": {
+        "type": "string",
+        "description": "Only nodes of this class or script class."
+      },
+      "group": {
+        "type": "string",
+        "description": "Only nodes in this group."
+      },
+      "name": {
+        "type": "string",
+        "description": "Only nodes whose name fits this pattern, such as Enemy*."
+      },
+      "below": {
+        "type": "string",
+        "description": "Only this node and the nodes below it."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "description": "How many nodes to return. The default is 50."
+      },
+      "include_properties": {
+        "type": "boolean",
+        "description": "Also return the properties that differ from their defaults."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "readOnly": true
+  },
+  "scene.validate": {
+    "title": "Check a scene",
+    "description": "Look for missing files, scripts with errors and signals connected to methods that do not exist.",
+    "properties": {
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "readOnly": true
+  },
+  "scene.replace": {
+    "title": "Replace a node",
+    "description": "Replace a node by one of another class, or by a scene. The name, the groups, the children and all properties that both have are kept.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "type": {
+        "type": "string",
+        "description": "The new class, script class, or path of a scene."
+      },
+      "keep_children": {
+        "type": "boolean",
+        "description": "The default is true."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "type"]
+  }
+}

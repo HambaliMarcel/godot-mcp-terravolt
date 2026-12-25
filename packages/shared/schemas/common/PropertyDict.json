@@ -1,8 +1,0 @@
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://terravolt.dev/schemas/common/PropertyDict.json",
-  "title": "PropertyDict",
-  "type": "object",
-  "additionalProperties": true,
-  "description": "Open-ended key/value map whose values round-trip through Terravolt Variant-JSON mapping."
-}

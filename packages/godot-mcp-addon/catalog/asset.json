@@ -1,0 +1,155 @@
+{
+  "asset.list": {
+    "title": "List assets",
+    "description": "List the files that Godot imports: images, sounds, models, fonts and others.",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": ["image", "audio", "model", "font", "other"],
+        "description": "Only this kind."
+      },
+      "pattern": {
+        "type": "string",
+        "description": "A pattern such as res://items/**/*.tres or *.png."
+      }
+    },
+    "readOnly": true
+  },
+  "asset.import_status": {
+    "title": "Import status",
+    "description": "Show which assets are not imported, changed since the import, or failed to import.",
+    "properties": {
+      "pattern": {
+        "type": "string",
+        "description": "A pattern such as res://items/**/*.tres or *.png."
+      }
+    },
+    "readOnly": true
+  },
+  "asset.reimport": {
+    "title": "Import again",
+    "description": "Import assets again. It needs paths or a pattern.",
+    "properties": {
+      "paths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "description": "The asset files. Without them a pattern is needed."
+      },
+      "pattern": {
+        "type": "string",
+        "description": "A pattern such as res://items/**/*.tres or *.png."
+      }
+    }
+  },
+  "asset.get_import_settings": {
+    "title": "Import settings",
+    "description": "Show the importer and the import settings of an asset.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "The asset file."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "asset.set_import_settings": {
+    "title": "Change import settings",
+    "description": "Set import settings of one or many assets and import them again. A setting that one of the files doesn't have is refused. It needs paths or a pattern.",
+    "properties": {
+      "paths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "description": "The asset files. Without them a pattern is needed."
+      },
+      "pattern": {
+        "type": "string",
+        "description": "A pattern such as res://items/**/*.tres or *.png."
+      },
+      "settings": {
+        "type": "object",
+        "description": "Settings by name, as asset_get_import_settings shows them, such as {\"mipmaps/generate\": true}."
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Only report what would change. The default is false."
+      }
+    },
+    "required": ["settings"]
+  },
+  "asset.add": {
+    "title": "Add an asset",
+    "description": "Write an asset file into the project and import it. A new file that Godot can't import is removed again.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Where to write it, such as res://art/coin.png."
+      },
+      "content_base64": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The bytes of the file as base64."
+      },
+      "overwrite": {
+        "type": "boolean",
+        "description": "Replace a file that exists. The default is false."
+      }
+    },
+    "required": ["path", "content_base64"]
+  },
+  "asset.preview": {
+    "title": "Picture of an asset",
+    "description": "Show a picture of an image file. With the editor also of scenes, meshes, materials and other resources, when it can draw one.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "The file."
+      },
+      "max_size": {
+        "type": "integer",
+        "minimum": 16,
+        "maximum": 2048,
+        "description": "Longest side of the picture in pixels. The default is 512."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "asset.metadata": {
+    "title": "Asset details",
+    "description": "Show what Godot knows about an asset: size of an image, length of a sound, meshes, animations and bounds of a model, family of a font.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "The asset file."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "asset.find_unused": {
+    "title": "Find unused assets",
+    "description": "List the assets that no scene, script, resource or project setting mentions, by path or UID. Paths that scripts put together at run time are not seen, so check before you delete.",
+    "properties": {
+      "kinds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": ["image", "audio", "model", "font", "other"]
+        },
+        "description": "Only these kinds. The default is all."
+      },
+      "pattern": {
+        "type": "string",
+        "description": "A pattern such as res://items/**/*.tres or *.png."
+      }
+    },
+    "readOnly": true
+  }
+}

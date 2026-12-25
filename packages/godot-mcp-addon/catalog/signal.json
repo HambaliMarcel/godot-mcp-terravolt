@@ -1,0 +1,269 @@
+{
+  "signal.list_declared": {
+    "title": "Signals of a node",
+    "description": "List the signals a node can emit, with their arguments.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "include_builtin": {
+        "type": "boolean",
+        "description": "Also list the signals of the Godot class."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path"],
+    "readOnly": true
+  },
+  "signal.add_declaration": {
+    "title": "Declare a signal",
+    "description": "Add a signal to a GDScript file.",
+    "properties": {
+      "script_path": {
+        "type": "string",
+        "description": "The script file."
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the signal."
+      },
+      "arguments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "description": "{\"name\", \"type\"}. The type is optional."
+        },
+        "description": "Arguments of the signal."
+      },
+      "comment": {
+        "type": "string",
+        "description": "A documentation comment."
+      }
+    },
+    "required": ["script_path", "name"]
+  },
+  "signal.remove_declaration": {
+    "title": "Remove a signal",
+    "description": "Remove the declaration of a signal from a GDScript file. It is refused while the script still uses the signal.",
+    "properties": {
+      "script_path": {
+        "type": "string",
+        "description": "The script file."
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the signal."
+      },
+      "force": {
+        "type": "boolean",
+        "description": "Remove it anyway."
+      }
+    },
+    "required": ["script_path", "name"]
+  },
+  "signal.connect": {
+    "title": "Connect a signal",
+    "description": "Connect a signal to a method. The connection is saved with the scene.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "The node that emits the signal."
+      },
+      "signal": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the signal."
+      },
+      "target_path": {
+        "type": "string",
+        "description": "The node that reacts."
+      },
+      "method": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The method to call."
+      },
+      "deferred": {
+        "type": "boolean",
+        "description": "Call it at the end of the frame."
+      },
+      "one_shot": {
+        "type": "boolean",
+        "description": "Disconnect after the first time."
+      },
+      "binds": {
+        "type": "array",
+        "items": {},
+        "description": "Extra arguments for the method."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "signal", "target_path", "method"]
+  },
+  "signal.disconnect": {
+    "title": "Disconnect a signal",
+    "description": "Remove a connection from the scene.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "The node that emits the signal."
+      },
+      "signal": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the signal."
+      },
+      "target_path": {
+        "type": "string",
+        "description": "The node that reacts."
+      },
+      "method": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The method to call."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path", "signal", "target_path", "method"]
+  },
+  "signal.list_connections": {
+    "title": "List connections",
+    "description": "List the connections that are saved in the scene.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Only connections of this node, in both directions."
+      },
+      "signal": {
+        "type": "string",
+        "description": "Only this signal."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "readOnly": true
+  },
+  "signal.bulk_connect": {
+    "title": "Connect several signals",
+    "description": "Connect several signals in one step. All of them or none are connected.",
+    "properties": {
+      "connections": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The node that emits the signal."
+            },
+            "signal": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Name of the signal."
+            },
+            "target_path": {
+              "type": "string",
+              "description": "The node that reacts."
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The method to call."
+            },
+            "deferred": {
+              "type": "boolean",
+              "description": "Call it at the end of the frame."
+            },
+            "one_shot": {
+              "type": "boolean",
+              "description": "Disconnect after the first time."
+            },
+            "binds": {
+              "type": "array",
+              "items": {},
+              "description": "Extra arguments for the method."
+            }
+          },
+          "required": ["path", "signal", "target_path", "method"],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["connections"]
+  },
+  "signal.bulk_disconnect": {
+    "title": "Disconnect several signals",
+    "description": "Remove several connections in one step. All of them or none are removed.",
+    "properties": {
+      "connections": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The node that emits the signal."
+            },
+            "signal": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Name of the signal."
+            },
+            "target_path": {
+              "type": "string",
+              "description": "The node that reacts."
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The method to call."
+            }
+          },
+          "required": ["path", "signal", "target_path", "method"],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["connections"]
+  },
+  "signal.graph": {
+    "title": "Signal diagram",
+    "description": "Draw the connections of the scene as a diagram.",
+    "properties": {
+      "format": {
+        "type": "string",
+        "enum": ["mermaid", "dot"],
+        "description": "The default is mermaid."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "readOnly": true
+  }
+}

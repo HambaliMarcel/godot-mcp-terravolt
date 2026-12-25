@@ -1,0 +1,164 @@
+{
+  "physics.add_body": {
+    "title": "Add a physics body",
+    "description": "Add a body or an area with its collision shape. 2D or 3D follows from the class.",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "StaticBody2D",
+          "CharacterBody2D",
+          "RigidBody2D",
+          "AnimatableBody2D",
+          "Area2D",
+          "StaticBody3D",
+          "CharacterBody3D",
+          "RigidBody3D",
+          "AnimatableBody3D",
+          "Area3D"
+        ],
+        "description": "The class of the body."
+      },
+      "shape": {
+        "type": "object",
+        "description": "{\"type\": \"box\", \"size\": [w, h]} with a third number in 3D, circle (2D) or sphere (3D) with radius, capsule or cylinder (3D) with radius and height, polygon (2D) or convex with points, or world_boundary. {\"fit\": \"Player/Sprite2D\"} takes the sizes and the place from what that node shows, with type box unless you give another."
+      },
+      "parent_path": {
+        "type": "string",
+        "description": "The node to add it under. The default is the root."
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the new node. The default is its class."
+      },
+      "properties": {
+        "type": "object",
+        "description": "Property values of the new node by name, such as position."
+      },
+      "layers": {
+        "description": "The layers the body is on, as numbers from 1 to 32 or layer names: one, or a list."
+      },
+      "mask": {
+        "description": "The layers it detects, as numbers from 1 to 32 or layer names: one, or a list."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["type", "shape"]
+  },
+  "physics.set_layers": {
+    "title": "Set collision layers",
+    "description": "Set the layers a body is on and the layers it detects. Give layers, mask or both. Unknown names are refused.",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path of the node inside the scene, such as Player/Sprite2D. A dot is the root."
+      },
+      "layers": {
+        "description": "The layers the body is on, as numbers from 1 to 32 or layer names: one, or a list."
+      },
+      "mask": {
+        "description": "The layers it detects, as numbers from 1 to 32 or layer names: one, or a list."
+      },
+      "scene_path": {
+        "type": "string",
+        "description": "The scene to work on. Without it the open scene is used."
+      }
+    },
+    "required": ["path"]
+  },
+  "physics.list_layers": {
+    "title": "List layer names",
+    "description": "List the layers that have a name in the project settings.",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": [
+          "2d_physics",
+          "3d_physics",
+          "2d_render",
+          "3d_render",
+          "2d_navigation",
+          "3d_navigation",
+          "avoidance"
+        ],
+        "description": "Only this kind. The default is all kinds."
+      }
+    },
+    "readOnly": true
+  },
+  "physics.set_layer_name": {
+    "title": "Name a layer",
+    "description": "Name a layer in the project settings. An empty name removes it.",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": [
+          "2d_physics",
+          "3d_physics",
+          "2d_render",
+          "3d_render",
+          "2d_navigation",
+          "3d_navigation",
+          "avoidance"
+        ],
+        "description": "What the layer is for."
+      },
+      "layer": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 32,
+        "description": "Number of the layer."
+      },
+      "name": {
+        "type": "string",
+        "description": "The new name."
+      }
+    },
+    "required": ["kind", "layer", "name"]
+  },
+  "physics.raycast": {
+    "title": "Cast rays in the game",
+    "description": "Cast rays in the running game and report what they hit first. Start the game before.",
+    "properties": {
+      "from": {
+        "description": "A position, as [x, y] in 2D and [x, y, z] in 3D."
+      },
+      "to": {
+        "description": "A position, as [x, y] in 2D and [x, y, z] in 3D."
+      },
+      "rays": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "from": {},
+            "to": {}
+          },
+          "required": ["from", "to"],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "maxItems": 64,
+        "description": "Several rays as {from, to}, instead of from and to."
+      },
+      "mask": {
+        "description": "Only hit bodies on these layers, as numbers from 1 to 32 or layer names: one, or a list."
+      },
+      "exclude": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Paths of bodies the rays pass through."
+      },
+      "hit_areas": {
+        "type": "boolean",
+        "description": "Also hit areas. The default is false."
+      }
+    },
+    "readOnly": true
+  }
+}
