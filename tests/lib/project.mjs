@@ -256,7 +256,9 @@ export async function openProject({ scene = "res://main.tscn", files = {} } = {}
       await session.stop();
       const printed = [...errors, ...session.errors].join("\n");
       rmSync(folder, { recursive: true, force: true, maxRetries: 5 });
-      assert.doesNotMatch(printed, /godot-mcp-addon/, `Godot reported errors:\n${printed}`);
+      // The addon is a caller in every backtrace of a game that a test drives. Only entry [0] caused the error.
+      const causes = printed.replace(/^ *\[[1-9]\d*\] .*$/gm, "");
+      assert.doesNotMatch(causes, /godot-mcp-addon/, `Godot reported errors:\n${printed}`);
     },
   });
 }
