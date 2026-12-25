@@ -1,275 +1,207 @@
 @tool
-extends RefCounted
-class_name TerravoltProjectHandlers
+extends "handler.gd"
 
-const _Utils := preload("./handler_utils.gd")
+const _ADDON_CONFIG := "plugin.cfg"
 
-var _dispatcher: TerravoltDispatcher
-var _logger: TerravoltLogger
-
-const _LOCKED_PREFIXES = ["application/config/features"]
-
-
-func attach(dispatcher: TerravoltDispatcher, logger: TerravoltLogger) -> void:
-	_dispatcher = dispatcher
-	_logger = logger
-	_register_all()
+## Settings that need more than a value, or that only the user may change.
+const _RESERVED := {
+	"autoload/": "Use project_add_autoload and project_remove_autoload.",
+	"input/": "Use the input tools.",
+	"terravolt_mcp/": "Only the user can change this, in the project settings.",
+}
 
 
-func _register_all() -> void:
-	_dispatcher.register(
-		"project.info",
-		{"type": "object", "properties": {}, "additionalProperties": false},
-		_h_info
-	)
-	_dispatcher.register(
-		"project.get_settings",
+func register(dispatcher: Dispatcher) -> void:
+	dispatcher.add("project.info", _info)
+	dispatcher.add("project.get_settings", _get_settings)
+	dispatcher.add("project.set_settings", _set_settings)
+	dispatcher.add("project.list_autoloads", _list_autoloads)
+	dispatcher.add("project.add_autoload", _add_autoload)
+	dispatcher.add("project.remove_autoload", _remove_autoload)
+	dispatcher.add("project.set_main_scene", _set_main_scene)
+	dispatcher.add_task("project.refresh", _refresh)
+
+
+func _info(_p: Dictionary) -> Dictionary:
+	var files := {}
+	for path in Files.list():
+		var kind := path.get_extension().to_lower()
+		if not kind in ["import", "uid"]:
+			files[kind] = files.get(kind, 0) + 1
+	return ok(
 		{
-			"type": "object",
-			"properties": {
-				"keys": {"type": "array", "items": {"type": "string"}},
-				"group": {"type": "string"},
-				"include_defaults": {"type": "boolean"},
-			},
-			"additionalProperties": false,
-		},
-		_h_get_settings
-	)
-	_dispatcher.register(
-		"project.set_settings",
-		{
-			"type": "object",
-			"required": ["patch"],
-			"properties": {
-				"patch": {"type": "object"},
-				"save": {"type": "boolean"},
-				"dry_run": {"type": "boolean"},
-				"confirm_high_risk": {"type": "boolean"},
-			},
-			"additionalProperties": false,
-		},
-		_h_set_settings
-	)
-	_dispatcher.register(
-		"project.list_autoloads",
-		{"type": "object", "properties": {}, "additionalProperties": false},
-		_h_list_autoloads
-	)
-	_dispatcher.register(
-		"project.add_autoload",
-		{
-			"type": "object",
-			"required": ["name", "path"],
-			"properties": {
-				"name": {"type": "string", "minLength": 1},
-				"path": {"type": "string", "minLength": 1},
-				"singleton": {"type": "boolean"},
-			},
-			"additionalProperties": false,
-		},
-		_h_add_autoload
-	)
-	_dispatcher.register(
-		"project.remove_autoload",
-		{
-			"type": "object",
-			"required": ["name"],
-			"properties": {"name": {"type": "string", "minLength": 1}},
-			"additionalProperties": false,
-		},
-		_h_remove_autoload
-	)
-	_dispatcher.register(
-		"project.set_main_scene",
-		{
-			"type": "object",
-			"required": ["path"],
-			"properties": {
-				"path": {"type": "string", "minLength": 1},
-				"validate": {"type": "boolean"},
-			},
-			"additionalProperties": false,
-		},
-		_h_set_main_scene
+			"name": ProjectSettings.get_setting("application/config/name"),
+			"version": ProjectSettings.get_setting("application/config/version"),
+			"path": ProjectSettings.globalize_path("res://"),
+			"user_data_path": ProjectSettings.globalize_path("user://"),
+			"main_scene": _main_scene(),
+			"open_scene": workspace.scene_path(),
+			"features": ProjectSettings.get_setting("application/config/features"),
+			"renderer": ProjectSettings.get_setting("rendering/renderer/rendering_method"),
+			"autoloads": _autoloads(),
+			"addons": _addons(),
+			"files_by_type": files,
+		}
 	)
 
 
-func _h_info(_ctx: Dictionary) -> Dictionary:
-	var main_scene := str(ProjectSettings.get_setting("application/run/main_scene", ""))
-	var dotnet := ProjectSettings.has_setting("dotnet/project/assembly_name")
-	var info := {
-		"name": str(ProjectSettings.get_setting("application/config/name", "")),
-		"version": str(ProjectSettings.get_setting("application/config/version", "")),
-		"godot_version_required": str(ProjectSettings.get_setting("config/features", PackedStringArray())),
-		"main_scene": main_scene,
-		"renderer": str(ProjectSettings.get_setting("rendering/renderer/rendering_method", "")),
-		"dotnet": dotnet,
-		"autoload_count": _list_autoload_rows().size(),
-		"addon_count": 0,
-		"feature_tags": _feature_tags_active(),
-		"path_user_dir": ProjectSettings.globalize_path("user://"),
-		"path_res_dir": ProjectSettings.globalize_path("res://"),
-	}
-	return {"ok": true, "result": info}
+static func _main_scene() -> String:
+	var path := str(ProjectSettings.get_setting("application/run/main_scene", ""))
+	return ResourceUID.uid_to_path(path) if path.begins_with("uid://") else path
 
 
-func _h_get_settings(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var include_defaults := bool(p.get("include_defaults", false))
-	var settings: Dictionary = {}
-	if p.has("keys"):
-		for k in p["keys"] as Array:
-			var key := str(k)
-			settings[key] = _setting_row(key, include_defaults)
-	elif p.has("group"):
-		var group := str(p["group"])
-		for pi in ProjectSettings.get_property_list():
-			if typeof(pi) != TYPE_DICTIONARY:
-				continue
-			var name := str((pi as Dictionary).get("name", ""))
-			if name.begins_with(group):
-				settings[name] = _setting_row(name, include_defaults)
-	else:
-		for pi in ProjectSettings.get_property_list():
-			if typeof(pi) != TYPE_DICTIONARY:
-				continue
-			var name := str((pi as Dictionary).get("name", ""))
-			if name.begins_with("application/") or name.begins_with("rendering/"):
-				settings[name] = _setting_row(name, include_defaults)
-	return {"ok": true, "result": {"settings": settings}}
+static func _addons() -> Array:
+	var enabled: PackedStringArray = ProjectSettings.get_setting("editor_plugins/enabled", PackedStringArray())
+	var out := []
+	for path in Files.list(["cfg"], true, "res://addons"):
+		var config := ConfigFile.new()
+		if path.get_file() == _ADDON_CONFIG and config.load(path) == OK:
+			out.append(
+				{
+					"name": config.get_value("plugin", "name", ""),
+					"version": config.get_value("plugin", "version", ""),
+					"path": path,
+					"enabled": path in enabled,
+				}
+			)
+	return out
 
 
-func _setting_row(key: String, include_defaults: bool) -> Dictionary:
-	var has := ProjectSettings.has_setting(key)
-	var val: Variant = ProjectSettings.get_setting(key) if has else null
-	var row := {
-		"value": val,
-		"type": typeof(val),
-		"hint": 0,
-		"hint_string": "",
-		"default": null,
-		"is_overridden": has,
-	}
-	if include_defaults and ProjectSettings.has_setting(key):
-		row["default"] = ProjectSettings.get_setting(key)
-	return row
+func _get_settings(p: Dictionary) -> Dictionary:
+	var names: Array = p.get("names", [])
+	for name: String in names:
+		if not ProjectSettings.has_setting(name):
+			return fail("project.setting_unknown", "There is no setting %s." % name)
+	if names.is_empty():
+		for info in ProjectSettings.get_property_list():
+			var name: String = info["name"]
+			var wanted := name.begins_with(p["prefix"]) if p.has("prefix") else _is_changed(name)
+			if wanted and ProjectSettings.has_setting(name):
+				names.append(name)
+	var out := {}
+	for name: String in names:
+		out[name] = {
+			"value": ProjectSettings.get_setting(name),
+			"default": ProjectSettings.property_get_revert(name),
+		}
+	return ok({"settings": out})
 
 
-func _h_set_settings(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var patch: Dictionary = p.get("patch", {}) as Dictionary
-	var dry_run := bool(p.get("dry_run", false))
-	var save := bool(p.get("save", true))
-	var confirm_high_risk := bool(p.get("confirm_high_risk", false))
-	var applied: Dictionary = {}
-	for key in patch.keys():
-		var k := str(key)
-		if _is_locked(k) and not confirm_high_risk:
-			return {
-				"ok": false,
-				"error": TerravoltErrors.tv_rpc_error(
-					TerravoltErrors.PROJECT_SETTING_LOCKED,
-					"project.setting_locked",
-					"High-risk or locked key; pass confirm_high_risk=true.",
-					{"key": k}
-				),
-			}
-		var before: Variant = ProjectSettings.get_setting(k) if ProjectSettings.has_setting(k) else null
-		applied[k] = {"before": before, "after": patch[key]}
-		if not dry_run:
-			ProjectSettings.set_setting(k, patch[key])
-	if not dry_run and save:
-		ProjectSettings.save()
-		if _dispatcher.server_ref:
-			var svc = _dispatcher.server_ref.get_ref()
-			if svc != null and svc.has_method("notify_server_event"):
-				svc.call("notify_server_event", "event.project.setting_changed", {"keys": patch.keys()})
-	return {"ok": true, "result": {"applied": applied, "dry_run": dry_run, "state": _h_info({}).get("result", {})}}
+static func _is_changed(name: String) -> bool:
+	var value: Variant = ProjectSettings.get_setting(name)
+	var default: Variant = ProjectSettings.property_get_revert(name)
+	return typeof(value) != typeof(default) or value != default
 
 
-func _is_locked(key: String) -> bool:
-	for pref in _LOCKED_PREFIXES:
-		if key.begins_with(pref):
-			return true
-	if key == "application/config/name":
-		return true
-	return false
-
-
-func _list_autoload_rows() -> Array[Dictionary]:
-	var rows: Array[Dictionary] = []
-	for pi in ProjectSettings.get_property_list():
-		if typeof(pi) != TYPE_DICTIONARY:
+func _set_settings(p: Dictionary) -> Dictionary:
+	var settings: Dictionary = p["settings"]
+	var converted := {}
+	for name: String in settings:
+		for prefix: String in _RESERVED:
+			if name.begins_with(prefix):
+				return fail("project.setting_locked", "%s can't be changed here. %s" % [name, _RESERVED[prefix]])
+		if settings[name] == null:
+			converted[name] = ProjectSettings.property_get_revert(name)
 			continue
-		var name := str((pi as Dictionary).get("name", ""))
+		var info := Values.property_info(ProjectSettings, name)
+		if info.is_empty():
+			info = {"name": name, "type": TYPE_NIL}
+		var value := Values.convert_to(settings[name], info, ProjectSettings.get_setting(name))
+		if not value["ok"]:
+			return value
+		converted[name] = value["result"]
+
+	var changes := {}
+	for name: String in converted:
+		changes[name] = {"before": ProjectSettings.get_setting(name), "after": converted[name]}
+	if p.get("dry_run", false):
+		return ok({"changed": changes, "dry_run": true})
+	for name: String in converted:
+		ProjectSettings.set_setting(name, converted[name])
+	var saved := _save()
+	return ok({"changed": changes, "dry_run": false}) if saved["ok"] else saved
+
+
+static func _save() -> Dictionary:
+	if not Engine.is_editor_hint() and Files.exists("res://override.cfg"):
+		return fail("project.has_override", "The settings in override.cfg would end up in project.godot. Do this in the editor.")
+	var error := ProjectSettings.save()
+	if error != OK:
+		return fail("file.write_failed", "Godot could not write project.godot: %s." % error_string(error))
+	return ok(null)
+
+
+static func _autoloads() -> Array:
+	var out := []
+	for info in ProjectSettings.get_property_list():
+		var name: String = info["name"]
 		if not name.begins_with("autoload/"):
 			continue
-		var val := str(ProjectSettings.get_setting(name, ""))
-		var singleton := val.begins_with("*")
-		var path := val.lstrip("*")
-		rows.append(
+		var value: String = ProjectSettings.get_setting(name)
+		var path := value.trim_prefix("*")
+		out.append(
 			{
-				"name": name.substr("autoload/".length()),
-				"path": path,
-				"singleton": singleton,
-				"source": "project",
+				"name": name.trim_prefix("autoload/"),
+				"path": ResourceUID.uid_to_path(path) if path.begins_with("uid://") else path,
+				"singleton": value.begins_with("*"),
 			}
 		)
-	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a.get("name", "")) < str(b.get("name", "")))
-	return rows
+	return out
 
 
-func _h_list_autoloads(_ctx: Dictionary) -> Dictionary:
-	return {"ok": true, "result": {"autoloads": _list_autoload_rows()}}
+func _list_autoloads(_p: Dictionary) -> Dictionary:
+	return ok({"autoloads": _autoloads()})
 
 
-func _h_add_autoload(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var name := str(p.get("name", ""))
-	var path := _Utils.resolve_resource_path(str(p.get("path", "")))
-	var singleton := bool(p.get("singleton", true))
-	if OS.has_feature("editor"):
-		var plug := _Utils.editor_plugin(_dispatcher)
-		if plug:
-			plug.add_autoload_singleton(name, path)
-			return {"ok": true, "result": {"added": true, "autoload": {"name": name, "path": path, "singleton": singleton}, "state": {"autoloads": _list_autoload_rows()}}}
-	var prefix := "*" if singleton else ""
-	ProjectSettings.set_setting("autoload/%s" % name, "%s%s" % [prefix, path])
-	ProjectSettings.save()
-	return {"ok": true, "result": {"added": true, "autoload": {"name": name, "path": path, "singleton": singleton}, "state": {"autoloads": _list_autoload_rows()}}}
+func _add_autoload(p: Dictionary) -> Dictionary:
+	var name: String = p["name"]
+	var setting := "autoload/" + name
+	if not name.is_valid_ascii_identifier():
+		return fail("project.autoload_name_invalid", "%s is not a name that scripts can use." % name)
+	var is_class := ProjectSettings.get_global_class_list().any(func(c: Dictionary) -> bool: return c["class"] == name)
+	if ProjectSettings.has_setting(setting) or ClassDB.class_exists(name) or Engine.has_singleton(name) or is_class:
+		return fail("project.autoload_name_taken", "%s is already the name of an autoload or a class." % name)
+	var file := existing_file(p["path"], "project.autoload_path_not_found")
+	if not file["ok"]:
+		return file
+	var resource := load(file["path"]) if ResourceLoader.exists(file["path"]) else null
+	var is_node_script: bool = resource is Script and ClassDB.is_parent_class(resource.get_instance_base_type(), "Node")
+	if not resource is PackedScene and not is_node_script:
+		return fail("project.autoload_invalid", "An autoload is a scene, or a script that extends Node.")
+	ProjectSettings.set_setting(setting, ("*" if p.get("singleton", true) else "") + file["path"])
+	var saved := _save()
+	if not saved["ok"]:
+		return saved
+	workspace.names_changed()
+	return ok({"autoloads": _autoloads()})
 
 
-func _h_remove_autoload(ctx: Dictionary) -> Dictionary:
-	var name := str(_Utils.params_dict(ctx).get("name", ""))
-	if OS.has_feature("editor"):
-		var plug := _Utils.editor_plugin(_dispatcher)
-		if plug:
-			plug.remove_autoload_singleton(name)
-			return {"ok": true, "result": {"removed": true, "name": name, "state": {"autoloads": _list_autoload_rows()}}}
-	if ProjectSettings.has_setting("autoload/%s" % name):
-		ProjectSettings.clear("autoload/%s" % name)
-		ProjectSettings.save()
-	return {"ok": true, "result": {"removed": true, "name": name, "state": {"autoloads": _list_autoload_rows()}}}
+func _remove_autoload(p: Dictionary) -> Dictionary:
+	var setting := "autoload/" + str(p["name"])
+	if not ProjectSettings.has_setting(setting):
+		return fail("project.autoload_unknown", "There is no autoload %s." % p["name"])
+	ProjectSettings.set_setting(setting, null)
+	var saved := _save()
+	if not saved["ok"]:
+		return saved
+	workspace.names_changed()
+	return ok({"autoloads": _autoloads()})
 
 
-func _h_set_main_scene(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var path := _Utils.resolve_resource_path(str(p.get("path", "")))
-	var validate := bool(p.get("validate", true))
-	if validate and not _Utils.scene_file_exists(path):
-		return _Utils.err_scene_not_found(path)
-	var previous: Variant = ProjectSettings.get_setting("application/run/main_scene", null)
-	ProjectSettings.set_setting("application/run/main_scene", path)
-	ProjectSettings.save()
-	return {
-		"ok": true,
-		"result": {"set": true, "path": path, "previous": previous, "state": _h_info({}).get("result", {})},
-	}
+func _set_main_scene(p: Dictionary) -> Dictionary:
+	var file := existing_file(p["path"], "scene.path_not_found")
+	if not file["ok"]:
+		return file
+	var before := _main_scene()
+	ProjectSettings.set_setting("application/run/main_scene", file["path"])
+	var saved := _save()
+	return ok({"before": before, "after": file["path"]}) if saved["ok"] else saved
 
 
-func _feature_tags_active() -> PackedStringArray:
-	var tags: PackedStringArray = []
-	for nm in ["editor", "template", "release", "debug", "pc", "mobile", "web", "wasm", "dotnet"]:
-		if OS.has_feature(nm):
-			tags.append(nm)
-	return tags
+func _refresh(p: Dictionary, _call: RefCounted) -> Dictionary:
+	var imported: Dictionary = await workspace.import_files()
+	if not imported["ok"]:
+		return imported
+	if p.get("reload_scene", false) and workspace.root() != null:
+		workspace.reload()
+	return ok({"scene": workspace.scene_path(), "scene_reloaded": p.get("reload_scene", false)})

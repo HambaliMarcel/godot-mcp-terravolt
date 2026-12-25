@@ -1,246 +1,371 @@
 @tool
-extends RefCounted
-class_name TerravoltScriptHandlers
+extends "handler.gd"
 
-const _Utils := preload("./handler_utils.gd")
-const _Scripts := preload("./script_helpers.gd")
-const _ErrorBuffer := preload("../services/editor_error_buffer.gd")
+## Script and shader files: reading, writing, checking, searching and renaming.
 
-var _dispatcher: TerravoltDispatcher
-var _logger: TerravoltLogger
-var _revisions: Dictionary = {}
+const CodeFiles := preload("../services/code_files.gd")
+const Rename := preload("../services/rename.gd")
+const Source := preload("../services/source.gd")
 
+const _KEYWORDS := [
+	"if", "elif", "else", "for", "while", "match", "when", "break", "continue", "pass", "return", "class", "class_name",
+	"extends", "is", "in", "as", "self", "super", "signal", "func", "static", "const", "enum", "var", "breakpoint",
+	"preload", "await", "yield", "assert", "void", "PI", "TAU", "INF", "NAN", "true", "false", "null", "not", "and",
+	"or", "get", "set",
+]
+const _LIMIT := 200
 
-func attach(dispatcher: TerravoltDispatcher, logger: TerravoltLogger) -> void:
-	_dispatcher = dispatcher
-	_logger = logger
-	_register_all()
-
-
-func _register_all() -> void:
-	var rp := {"type": "string", "minLength": 1}
-	_dispatcher.register("script.list", _schema({"pattern": {"type": "string"}, "include_addon": {"type": "boolean"}}), _h_list)
-	_dispatcher.register("script.read", _schema({"path": rp, "range": {"type": "object"}, "format": {"type": "string"}}, ["path"]), _h_read)
-	_dispatcher.register("script.write", _schema({"path": rp, "content": {"type": "string"}, "mode": {"type": "string"}, "if_match": {}}, ["path", "content"]), _h_write)
-	_dispatcher.register("script.patch", _schema({"path": rp, "hunks": {"type": "array"}, "if_match": {}}, ["path", "hunks"]), _h_patch)
-	_dispatcher.register("script.validate", _schema({"path": rp, "mode": {"type": "string"}}, ["path"]), _h_validate)
-	_dispatcher.register("script.find_usages", _schema({"symbol": {"type": "string"}, "kind": {"type": "string"}, "case_sensitive": {"type": "boolean"}}, ["symbol"]), _h_find_usages)
-	_dispatcher.register("script.rename_symbol", _schema({"scope": {}, "from": {"type": "string"}, "to": {"type": "string"}, "kind": {"type": "string"}, "dry_run": {"type": "boolean"}, "exclude": {"type": "array"}}, ["from", "to", "kind"]), _h_rename_symbol)
-	_dispatcher.register("script.format", _schema({"path": rp, "in_place": {"type": "boolean"}}, ["path"]), _h_format)
+static var _declared := (
+	"(?m)\\b(?:var|const|func|signal|enum|class|for)\\s+%s\\b"
+	+ "|\\bfunc\\b[^(\\n]*\\([^)]*\\b%s\\b|\\benum\\b[^{]*\\{[^}]*\\b%s\\b"
+)
+static var _member := "(?m)^(?:@\\w+(?:\\([^)\\n]*\\))?[ \\t]+)*(?:static[ \\t]+)?(?:var|const|func|signal)[ \\t]+%s\\b"
 
 
-func _schema(props: Dictionary, required: Array = []) -> Dictionary:
-	var s := {"type": "object", "properties": props, "additionalProperties": false}
-	if not required.is_empty():
-		s["required"] = required
-	return s
+func register(dispatcher: Dispatcher) -> void:
+	dispatcher.add("script.list", _list)
+	dispatcher.add("script.read", _read)
+	dispatcher.add("script.write", _write)
+	dispatcher.add("script.patch", _patch)
+	dispatcher.add("script.validate", _validate)
+	dispatcher.add("script.find_usages", _find_usages)
+	dispatcher.add("script.rename_symbol", _rename_symbol)
 
 
-func _revision(path: String) -> String:
-	return str(_revisions.get(path, Time.get_ticks_msec()))
+func _list(p: Dictionary) -> Dictionary:
+	var out := []
+	for path in CodeFiles.list(p.get("pattern", ""), CodeFiles.SCRIPTS):
+		var text := CodeFiles.read(path)
+		var entry := {"path": path, "language": {"gd": "gdscript", "cs": "csharp"}.get(path.get_extension(), "shader")}
+		entry.merge(_declaration(path, text))
+		entry["lines"] = CodeFiles.line_count(text)
+		out.append(entry)
+	return ok({"scripts": out})
 
 
-func _bump_revision(path: String) -> String:
-	var r := str(Time.get_ticks_msec())
-	_revisions[path] = r
-	return r
+## `class_name` and `extends` of a script, as far as it has them.
+static func _declaration(path: String, text: String) -> Dictionary:
+	var out := {}
+	var code := CodeFiles.code_only(path, text)
+	if path.get_extension() == "gd":
+		var name := Source.global_name(code)
+		var base := RegEx.create_from_string("(?m)^(?:.*\\s)?extends[ \\t]+").search(code)
+		if not name.is_empty():
+			out["class_name"] = name
+		if base != null:
+			out["extends"] = text.substr(base.get_end()).get_slice("\n", 0).get_slice("#", 0).strip_edges()
+	elif path.get_extension() == "cs":
+		var found := RegEx.create_from_string("\\bclass\\s+(\\w+)(?:\\s*:\\s*([\\w.]+))?").search(code)
+		if found != null:
+			if code.contains("[GlobalClass"):
+				out["class_name"] = found.get_string(1)
+			if not found.get_string(2).is_empty():
+				out["extends"] = found.get_string(2)
+	return out
 
 
-func _h_list(_ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(_ctx)
-	var rows := _Scripts.walk_scripts(str(p.get("pattern", "")), bool(p.get("include_addon", false)))
-	return {"ok": true, "result": {"scripts": rows, "total": rows.size()}}
+func _script_file(raw: String) -> Dictionary:
+	var file := existing_file(raw, "script.path_not_found")
+	if file["ok"] and not file["path"].get_extension() in CodeFiles.SCRIPTS:
+		var hint := "This works with .%s files." % ", .".join(CodeFiles.SCRIPTS)
+		return fail("file.wrong_type", hint, {"path": file["path"]})
+	return file
 
 
-func _h_read(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var path := _Utils.resolve_resource_path(str(p.get("path", "")))
-	var r := _Scripts.read_script(path, p.get("range"), str(p.get("format", "text")))
-	if not r.get("ok", false):
-		return _err_path_not_found(path)
-	return {"ok": true, "result": r}
+func _read(p: Dictionary) -> Dictionary:
+	var file := _script_file(p["path"])
+	if not file["ok"]:
+		return file
+	var path: String = file["path"]
+	var text := CodeFiles.read(path)
+	var total := CodeFiles.line_count(text)
+	if p.has("from_line") or p.has("to_line"):
+		var first := int(p.get("from_line", 1))
+		var last := mini(int(p.get("to_line", total)), total)
+		if first > total or last < first:
+			return fail("script.line_out_of_range", "The file has %d lines." % total, {"total_lines": total})
+		var lines := text.split("\n")
+		var part := "\n".join(lines.slice(first - 1, last))
+		text = part + ("\n" if last < lines.size() else "")
+	return ok({"path": path, "text": text, "total_lines": total, "revision": CodeFiles.revision(path)})
 
 
-func _h_write(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var path := _Utils.resolve_resource_path(str(p.get("path", "")))
-	if p.has("if_match") and str(p.get("if_match", "")) != _revision(path):
-		return _err_idempotency()
-	var w := _Scripts.write_script(path, str(p.get("content", "")), str(p.get("mode", "overwrite")))
-	if w.get("exists", false):
-		return {
-			"ok": false,
-			"error": TerravoltErrors.tv_rpc_error(
-				TerravoltErrors.SCRIPT_PATH_EXISTS,
-				"script.path_exists",
-				"File already exists; use overwrite mode.",
-				{"path": path}
-			),
-		}
-	if not w.get("ok", false):
-		return _err_path_not_found(path)
-	_rescan(path)
-	return {"ok": true, "result": {"written": true, "path": path, "bytes_written": w.bytes_written, "lines": w.lines, "revision": _bump_revision(path)}}
+func _changed(path: String, expected: String) -> Dictionary:
+	if Files.exists(path) and CodeFiles.revision(path) == expected:
+		return {"ok": true}
+	return fail("script.changed", "%s is not the file you read. Read it again with script_read." % path, {"path": path})
 
 
-func _h_patch(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var path := _Utils.resolve_resource_path(str(p.get("path", "")))
-	if p.has("if_match") and str(p.get("if_match", "")) != _revision(path):
-		return _err_idempotency()
-	var hunks: Array = p.get("hunks", []) as Array
-	var r := _Scripts.apply_hunks(path, hunks)
-	if r.get("missing", false):
-		return _err_path_not_found(path)
-	if r.get("conflict", false):
-		return {
-			"ok": false,
-			"error": TerravoltErrors.tv_rpc_error(
-				TerravoltErrors.SCRIPT_PATCH_CONFLICT,
-				"script.patch_conflict",
-				"Hunk line range does not match current file.",
-				{"path": path}
-			),
-		}
-	_rescan(path)
-	return {
-		"ok": true,
-		"result": {
-			"patched": true,
-			"hunks_applied": r.hunks_applied,
-			"lines_before": r.lines_before,
-			"lines_after": r.lines_after,
-			"revision": _bump_revision(path),
-		},
-	}
+func _write(p: Dictionary) -> Dictionary:
+	var overwrite: bool = p.get("overwrite", false) or p.has("if_revision")
+	var file := new_file(p["path"], overwrite, CodeFiles.SCRIPTS)
+	if not file["ok"]:
+		return file
+	var path: String = file["path"]
+	if p.has("if_revision"):
+		var same := _changed(path, p["if_revision"])
+		if not same["ok"]:
+			return same
+	var written := workspace.write_text(path, CodeFiles.with_mark(path, p["content"]))
+	if not written["ok"]:
+		return written
+	var result := {"path": path, "revision": CodeFiles.revision(path)}
+	result.merge(_problems(path, p["content"]))
+	return ok(result)
 
 
-func _h_validate(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var path := _Utils.resolve_resource_path(str(p.get("path", "")))
-	var lang := _Scripts.language_for(path)
-	if lang == "cs":
-		if not OS.has_feature("dotnet"):
-			return {
-				"ok": false,
-				"error": TerravoltErrors.tv_rpc_error(
-					TerravoltErrors.SCRIPT_DOTNET_UNAVAILABLE,
-					"script.dotnet_unavailable",
-					".NET / C# toolchain not available in this Godot build.",
-					{"path": path}
-				),
-			}
-		return {"ok": true, "result": {"ok": true, "errors": [], "warnings": [], "duration_ms": 0}}
-	if lang != "gd":
-		return {"ok": true, "result": {"ok": true, "errors": [], "warnings": [], "duration_ms": 0}}
-	var r := _Scripts.validate_gd(path)
-	if r.get("missing", false):
-		return _err_path_not_found(path)
-	if not r.get("ok", true):
-		for e in r.get("errors", []):
-			if typeof(e) != TYPE_DICTIONARY:
-				continue
-			var row := e as Dictionary
-			_ErrorBuffer.append(
-				"error",
-				str(row.get("message", "validate failed")),
-				"script",
-				path,
-				int(row.get("line", -1))
-			)
-	return {"ok": true, "result": r}
+## The part of an answer that says what the compiler thinks of a file.
+func _problems(path: String, text: String) -> Dictionary:
+	if path.get_extension() == "gdshaderinc" and CodeFiles.read(path) != text:
+		return {"unchecked": "An include is checked after it is written."}
+	var checked := CodeFiles.check(path, text, output)
+	return {"problems": checked["problems"]} if checked["checked"] else {"unchecked": checked["reason"]}
 
 
-func _h_find_usages(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var usages := _Scripts.find_usages(
-		str(p.get("symbol", "")),
-		str(p.get("kind", "any")),
-		bool(p.get("case_sensitive", true))
-	)
-	return {"ok": true, "result": {"usages": usages, "truncated": false}}
+func _patch(p: Dictionary) -> Dictionary:
+	var file := _script_file(p["path"])
+	if not file["ok"]:
+		return file
+	var path: String = file["path"]
+	if p.has("if_revision"):
+		var same := _changed(path, p["if_revision"])
+		if not same["ok"]:
+			return same
+	var text := CodeFiles.read(path)
+	var crlf := text.contains("\r\n")
+	var ranges: Array[Vector2i] = []
+	for i: int in p["edits"].size():
+		var edit: Dictionary = p["edits"][i]
+		var old: String = edit["old_text"]
+		var new: String = edit["new_text"]
+		if crlf:
+			old = old.replace("\r\n", "\n").replace("\n", "\r\n")
+			new = new.replace("\r\n", "\n").replace("\n", "\r\n")
+		var at: Array[int] = []
+		var next := text.find(old)
+		while next >= 0:
+			at.append(next)
+			next = text.find(old, next + old.length())
+		if at.is_empty():
+			return fail("script.text_not_found", "Edit %d: the old_text is not in the file." % i, {"edit": i})
+		if at.size() > 1 and not edit.get("all", false):
+			var lines := at.map(func(position: int) -> int: return Source.line_at(text, position))
+			var hint := "Edit %d: the old_text occurs %d times. Make it longer, or set all." % [i, at.size()]
+			return fail("script.text_not_unique", hint, {"edit": i, "lines": lines})
+		for n in range(at.size() - 1, -1, -1):
+			text = text.substr(0, at[n]) + new + text.substr(at[n] + old.length())
+			ranges = _moved(ranges, at[n], old.length(), new.length())
+
+	ranges.sort()
+	var changed := []
+	for range_ in ranges:
+		var lines := [Source.line_at(text, range_.x), Source.line_at(text, maxi(range_.x, range_.y - 1))]
+		if not changed.is_empty() and lines[0] <= changed[-1][1] + 1:
+			changed[-1][1] = maxi(changed[-1][1], lines[1])
+		else:
+			changed.append(lines)
+	var result := {"path": path, "changed_lines": changed}
+	if not p.get("dry_run", false):
+		var written := workspace.write_text(path, CodeFiles.with_mark(path, text))
+		if not written["ok"]:
+			return written
+		result["revision"] = CodeFiles.revision(path)
+	result.merge(_problems(path, text))
+	return ok(result)
 
 
-func _h_rename_symbol(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var from_sym := str(p.get("from", ""))
-	var to_sym := str(p.get("to", ""))
-	var dry_run := bool(p.get("dry_run", false))
-	var usages := _Scripts.find_usages(from_sym, str(p.get("kind", "any")), true)
-	var edits: Array = []
-	var files: Dictionary = {}
-	for u in usages:
-		if str(u.get("confidence", "")) != "exact":
+## The changed ranges after `old` characters at `at` were replaced by `new` ones, with that change added.
+static func _moved(ranges: Array[Vector2i], at: int, old: int, new: int) -> Array[Vector2i]:
+	var added := Vector2i(at, at + new)
+	var out: Array[Vector2i] = []
+	for range_ in ranges:
+		if range_.y <= at:
+			out.append(range_)
+		elif range_.x >= at + old:
+			out.append(range_ + Vector2i(new - old, new - old))
+		else:
+			added = Vector2i(mini(added.x, range_.x), maxi(added.y, range_.y + new - old))
+	out.append(added)
+	return out
+
+
+func _validate(p: Dictionary) -> Dictionary:
+	var paths := PackedStringArray()
+	if p.has("path"):
+		var file := _script_file(p["path"])
+		if not file["ok"]:
+			return file
+		paths.append(file["path"])
+	else:
+		paths = CodeFiles.list(p.get("pattern", ""), CodeFiles.SCRIPTS)
+	var problems := []
+	var unchecked := []
+	var checked := 0
+	for path in paths:
+		var found := CodeFiles.check(path, CodeFiles.read(path), output)
+		if not found["checked"]:
+			if p.has("path"):
+				return fail("script.cannot_check", found["reason"], {"path": path})
+			unchecked.append({"path": path, "reason": found["reason"]})
 			continue
-		var fp := str(u.get("path", ""))
-		files[fp] = true
-		edits.append({"path": fp, "line": u.line, "col": u.col, "before": from_sym, "after": to_sym})
+		checked += 1
+		for problem: Dictionary in found["problems"]:
+			if not problem in problems:
+				problems.append(problem)
+	var result := {"valid": problems.is_empty(), "checked": checked, "problems": problems.slice(0, _LIMIT)}
+	if problems.size() > _LIMIT:
+		result["problem_count"] = problems.size()
+	if not unchecked.is_empty():
+		result["unchecked"] = unchecked
+	return ok(result)
+
+
+func _find_usages(p: Dictionary) -> Dictionary:
+	var symbol: String = p["symbol"]
+	if not symbol.is_valid_ascii_identifier():
+		return fail("value.invalid", "%s is not a name." % symbol)
+	var others: bool = p.get("include_strings", false)
+	var pattern: String = p.get("pattern", "")
+	var word := RegEx.create_from_string("\\b%s\\b" % symbol)
+	var uses := []
+	var mentions := []
+	for path in CodeFiles.list(pattern, CodeFiles.SCRIPTS):
+		var text := CodeFiles.read(path)
+		var code := CodeFiles.code_only(path, text)
+		for found in word.search_all(code):
+			_add_line(uses, path, text, found.get_start())
+		if others:
+			for token in CodeFiles.tokens(path, text):
+				for found in word.search_all(token.get_string()):
+					_add_line(mentions, path, text, token.get_start() + found.get_start())
+	if others:
+		for path in CodeFiles.list(pattern, ["tscn", "tres"]):
+			var text := CodeFiles.read(path)
+			for found in word.search_all(text):
+				_add_line(mentions, path, text, found.get_start())
+	var result := {"uses": uses.slice(0, _LIMIT), "use_lines": uses.size()}
+	if others:
+		result["mentions"] = mentions.slice(0, _LIMIT)
+		result["mention_lines"] = mentions.size()
+	return ok(result)
+
+
+static func _add_line(out: Array, path: String, text: String, position: int) -> void:
+	var line := Source.line_at(text, position)
+	if out.is_empty() or out[-1]["path"] != path or out[-1]["line"] != line:
+		out.append({"path": path, "line": line, "text": CodeFiles.line_of(text, line)})
+
+
+func _rename_symbol(p: Dictionary) -> Dictionary:
+	var from: String = p["from"]
+	var to: String = p["to"]
+	var valid := _check_names(from, to)
+	if not valid["ok"]:
+		return valid
+	var sources := {}
+	var member_of := PackedStringArray()
+	var declared := false
+	for path in CodeFiles.list(p.get("pattern", ""), ["gd"]):
+		var text := CodeFiles.read(path)
+		sources[path] = text
+		var code := Source.code_only(text)
+		declared = declared or RegEx.create_from_string(_declared % [from, from, from]).search(code) != null
+		if RegEx.create_from_string(_member % from).search(code) != null:
+			member_of.append(path)
+		if not Rename.uses(path, text, to).is_empty():
+			return fail("script.name_taken", "%s already uses the name %s." % [path, to], {"path": path})
+	if not declared:
+		return fail("script.symbol_not_declared", "No GDScript file that fits declares %s." % from)
+	var native := _check_native(member_of, from, to)
+	if not native["ok"]:
+		return native
+
+	var edits := {}
+	var strings := []
+	var word := RegEx.create_from_string("\\b%s\\b" % from)
+	for path: String in sources:
+		var text: String = sources[path]
+		var at := Rename.uses(path, text, from)
+		if not at.is_empty():
+			edits[path] = {"text": Rename.replace_at(text, at, from.length(), to), "changes": at.size()}
+		for token in CodeFiles.tokens(path, text):
+			if not token.get_string().begins_with("#") and word.search(token.get_string()) != null:
+				_add_line(strings, path, text, token.get_start())
+	if not member_of.is_empty():
+		var found := Rename.scene_uses(member_of, from)
+		var resources := Array(Files.list(["tscn", "tres"]))
+		for path: String in resources:
+			var text := CodeFiles.read(path)
+			var changed := Rename.in_resource(path, text, member_of, from, to, found)
+			if changed != text:
+				edits[path] = {"text": changed, "changes": _different_lines(text, changed)}
+	return _apply(edits, p.get("dry_run", false), {"strings_to_check": strings.slice(0, _LIMIT)})
+
+
+static func _different_lines(before: String, after: String) -> int:
+	var old := before.split("\n")
+	var new := after.split("\n")
+	return range(old.size()).filter(func(i: int) -> bool: return old[i] != new[i]).size()
+
+
+func _check_names(from: String, to: String) -> Dictionary:
+	for name: String in [from, to]:
+		if not name.is_valid_ascii_identifier() or name in _KEYWORDS:
+			return fail("value.invalid", "%s is not a name a script can use." % name)
+	if from == to:
+		return fail("value.invalid", "The new name is the old one.")
+	for entry in ProjectSettings.get_global_class_list():
+		if entry["class"] == from:
+			return fail("script.is_class_name", "%s is a class name. Rename it with refactor_rename_class." % from)
+		if entry["class"] == to:
+			return fail("script.name_taken", "%s is the name of a class." % to)
+	if ClassDB.class_exists(to) or ProjectSettings.has_setting("autoload/" + to) or _is_type_name(to):
+		return fail("script.name_taken", "%s is the name of a class, a type or an autoload." % to)
+	return {"ok": true}
+
+
+static func _is_type_name(name: String) -> bool:
+	return range(TYPE_MAX).any(func(type: int) -> bool: return type_string(type) == name)
+
+
+## A member can't take or lose a name that the class of its script has already.
+func _check_native(scripts: PackedStringArray, from: String, to: String) -> Dictionary:
+	for path in scripts:
+		var script := load(path) as GDScript
+		if script == null:
+			continue
+		var base := script.get_instance_base_type()
+		for name: String in [from, to]:
+			if _is_native_member(base, name):
+				var hint := "%s is a member of %s, the class that %s extends." % [name, base, path]
+				return fail("script.builtin_name", hint, {"path": path})
+	return {"ok": true}
+
+
+static func _is_native_member(base: StringName, name: String) -> bool:
+	return (
+		ClassDB.class_has_method(base, name)
+		or ClassDB.class_has_signal(base, name)
+		or ClassDB.class_get_property_list(base).any(func(info: Dictionary) -> bool: return info["name"] == name)
+	)
+
+
+## Write the new contents, unless `dry_run`, and answer with what changes.
+func _apply(edits: Dictionary, dry_run: bool, more: Dictionary) -> Dictionary:
+	var paths := PackedStringArray(edits.keys())
 	if not dry_run:
-		for fp in files.keys():
-			var abs := _Scripts.abs_path(fp)
-			var text := FileAccess.get_file_as_string(abs)
-			var re := RegEx.new()
-			var pat := "\\b%s\\b" % from_sym.replace(".", "\\.")
-			if re.compile(pat) == OK:
-				text = re.sub(text, to_sym, true)
-				FileAccess.open(abs, FileAccess.WRITE).store_string(text)
-			_rescan(fp)
-	return {
-		"ok": true,
-		"result": {"edits": edits, "applied": not dry_run, "dry_run": dry_run, "files_changed": files.size()},
-	}
-
-
-func _h_format(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var path := _Utils.resolve_resource_path(str(p.get("path", "")))
-	var abs := _Scripts.abs_path(path)
-	if not FileAccess.file_exists(abs):
-		return _err_path_not_found(path)
-	var before := FileAccess.get_file_as_string(abs)
-	var lines_before := before.split("\n", false).size()
-	var formatted := _Scripts.minimal_format(before)
-	if bool(p.get("in_place", true)):
-		FileAccess.open(abs, FileAccess.WRITE).store_string(formatted)
-	_rescan(path)
-	return {
-		"ok": true,
-		"result": {
-			"formatted": formatted != before,
-			"path": path,
-			"lines_before": lines_before,
-			"lines_after": formatted.split("\n", false).size(),
-			"diff_summary": "minimal_format",
-		},
-	}
-
-
-func _rescan(path: String) -> void:
-	if OS.has_feature("editor"):
-		var plug := _Utils.editor_plugin(_dispatcher)
-		if plug:
-			plug.get_editor_interface().get_resource_filesystem().scan()
-
-
-func _err_path_not_found(path: String) -> Dictionary:
-	return {
-		"ok": false,
-		"error": TerravoltErrors.tv_rpc_error(
-			TerravoltErrors.SCRIPT_PATH_NOT_FOUND_CAT,
-			"script.path_not_found",
-			"Script file not found.",
-			{"path": path}
-		),
-	}
-
-
-func _err_idempotency() -> Dictionary:
-	return {
-		"ok": false,
-		"error": TerravoltErrors.tv_rpc_error(
-			TerravoltErrors.PROTOCOL_IDEMPOTENCY_CONFLICT,
-			"protocol.idempotency_conflict",
-			"Revision token mismatch.",
-			{}
-		),
-	}
+		var saved := CodeFiles.refuse_unsaved(paths)
+		if not saved["ok"]:
+			return saved
+		for path in paths:
+			var written := Files.write(path, CodeFiles.with_mark(path, edits[path]["text"]))
+			if not written["ok"]:
+				return written
+		workspace.files_changed(paths)
+		CodeFiles.reload_open_scenes(paths)
+	var files := Array(paths).map(
+		func(path: String) -> Dictionary: return {"path": path, "changes": edits[path]["changes"]}
+	)
+	var result := {"files": files}
+	result.merge(more)
+	return ok(result)

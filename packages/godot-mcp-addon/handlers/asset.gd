@@ -1,266 +1,411 @@
 @tool
-extends RefCounted
-class_name TerravoltAssetHandlers
+extends "handler.gd"
 
-const _Utils := preload("./handler_utils.gd")
-const _Assets := preload("./asset_helpers.gd")
+## The files that Godot imports: images, sounds, models, fonts and translations.
 
-var _dispatcher: TerravoltDispatcher
-var _logger: TerravoltLogger
-var _revisions: Dictionary = {}
+const References := preload("../services/references.gd")
 
-
-func attach(dispatcher: TerravoltDispatcher, logger: TerravoltLogger) -> void:
-	_dispatcher = dispatcher
-	_logger = logger
-	_register_all()
+const _KINDS := {
+	"image": ["png", "jpg", "jpeg", "webp", "bmp", "tga", "svg", "exr", "hdr"],
+	"audio": ["wav", "ogg", "mp3"],
+	"model": ["gltf", "glb", "fbx", "blend", "dae", "obj"],
+	"font": ["ttf", "otf", "woff", "woff2", "pfb", "pfm", "fnt"],
+}
+const _PREVIEW_MS := 10_000
 
 
-func _register_all() -> void:
-	var rp := {"type": "string", "minLength": 1}
-	_dispatcher.register("asset.list", _schema({"kind": {"type": "string"}, "pattern": {"type": "string"}, "include_imports": {"type": "boolean"}}), _h_list)
-	_dispatcher.register("asset.import_status", _schema({"path": rp, "scope": {"type": "string"}, "folder": rp}), _h_import_status)
-	_dispatcher.register("asset.reimport", _schema({"path": rp, "scope": {"type": "string"}, "folder": rp}), _h_reimport)
-	_dispatcher.register("asset.get_import_settings", _schema({"path": rp}, ["path"]), _h_get_import_settings)
-	_dispatcher.register("asset.set_import_settings", _schema({"path": rp, "patch": {"type": "object"}, "reimport_after": {"type": "boolean"}}, ["path", "patch"]), _h_set_import_settings)
-	_dispatcher.register("asset.add", _schema({"path": rp, "content_base64": {"type": "string"}, "source_url": {"type": "string"}, "overwrite": {"type": "boolean"}}, ["path"]), _h_add)
-	_dispatcher.register("asset.delete", _schema({"path": rp, "force": {"type": "boolean"}}, ["path"]), _h_delete)
-	_dispatcher.register("asset.rename", _schema({"from": rp, "to": rp, "update_references": {"type": "boolean"}, "dry_run": {"type": "boolean"}}, ["from", "to"]), _h_rename)
-	_dispatcher.register("asset.preview", _schema({"path": rp, "size": {"type": "object"}}, ["path"]), _h_preview)
-	_dispatcher.register("asset.metadata", _schema({"path": rp}, ["path"]), _h_metadata)
-	_dispatcher.register("asset.batch_import_presets", _schema({"preset": {"type": "string"}, "paths": {"type": "array"}, "pattern": {"type": "string"}, "dry_run": {"type": "boolean"}}, ["preset"]), _h_batch_presets)
-	_dispatcher.register("asset.find_unused", _schema({"kind": {"type": "string"}, "exclude": {"type": "array"}}), _h_find_unused)
+class Receiver:
+	extends RefCounted
+	var done := false
+	var picture: Texture2D
+
+	func receive(_path: String, preview: Texture2D, _thumbnail: Texture2D, _data: Variant) -> void:
+		picture = preview
+		done = true
 
 
-func _schema(props: Dictionary, required: Array = []) -> Dictionary:
-	var s := {"type": "object", "properties": props, "additionalProperties": false}
-	if not required.is_empty():
-		s["required"] = required
-	return s
+func register(dispatcher: Dispatcher) -> void:
+	dispatcher.add("asset.list", _list)
+	dispatcher.add("asset.import_status", _import_status)
+	dispatcher.add_task("asset.reimport", _reimport)
+	dispatcher.add("asset.get_import_settings", _get_import_settings)
+	dispatcher.add_task("asset.set_import_settings", _set_import_settings)
+	dispatcher.add_task("asset.add", _add)
+	dispatcher.add_task("asset.preview", _preview)
+	dispatcher.add("asset.metadata", _metadata)
+	dispatcher.add("asset.find_unused", _find_unused)
 
 
-func _revision(path: String) -> String:
-	return str(_revisions.get(path, Time.get_ticks_msec()))
+## The kind of an asset, or "" for a file that Godot does not import.
+static func _kind(path: String) -> String:
+	var type := path.get_extension().to_lower()
+	for kind: String in _KINDS:
+		if type in _KINDS[kind]:
+			return kind
+	return "other" if type == "csv" or Files.exists(path + ".import") else ""
 
 
-func _bump_revision(path: String) -> String:
-	var r := str(Time.get_ticks_msec())
-	_revisions[path] = r
-	return r
+static func _assets(pattern: String, kinds: Array = []) -> PackedStringArray:
+	var out := PackedStringArray()
+	for path in Files.list():
+		var kind := _kind(path)
+		if not kind.is_empty() and (kinds.is_empty() or kind in kinds) and Files.matches(path, pattern):
+			out.append(path)
+	return out
 
 
-func _h_list(_ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(_ctx)
-	var rows := _Assets.walk_assets(str(p.get("kind", "any")), str(p.get("pattern", "")), bool(p.get("include_imports", true)))
-	return {"ok": true, "result": {"assets": rows, "total": rows.size()}}
+func _list(p: Dictionary) -> Dictionary:
+	var kinds: Array = [p["kind"]] if p.has("kind") else []
+	var out := []
+	for path in _assets(p.get("pattern", ""), kinds):
+		out.append({"path": path, "kind": _kind(path), "size_bytes": FileAccess.get_size(path)})
+	return ok({"assets": out})
 
 
-func _h_import_status(_ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(_ctx)
-	var items := _Assets.import_status_for(str(p.get("path", "")), str(p.get("scope", "all")), str(p.get("folder", "")))
-	return {"ok": true, "result": {"items": items}}
+## "imported", "changed" (since the import), "not_imported" or "failed".
+static func _status(path: String) -> String:
+	var config := ConfigFile.new()
+	if not Files.exists(path + ".import") or config.load(path + ".import") != OK:
+		return "not_imported"
+	if config.get_value("remap", "importer", "") in ["keep", "skip"]:
+		return "imported"
+	if not config.get_value("remap", "valid", true):
+		return "failed"
+	# Godot writes the checksum of the file it imported next to the result.
+	var stamp := "res://.godot/imported/%s-%s.md5" % [path.get_file(), path.md5_text()]
+	if not Files.exists(stamp):
+		return "not_imported"
+	for result: String in config.get_value("deps", "dest_files", []):
+		if not Files.exists(result):
+			return "not_imported"
+	var sum := 'source_md5="%s"' % FileAccess.get_md5(path)
+	return "imported" if FileAccess.get_file_as_string(stamp).contains(sum) else "changed"
 
 
-func _h_reimport(ctx: Dictionary) -> Dictionary:
-	var ed := _Utils.require_editor(_dispatcher)
-	if not ed.get("ok", false):
-		return ed
-	var p := _Utils.params_dict(ctx)
-	var scope := str(p.get("scope", "file"))
-	var paths: Array = []
-	if scope == "project":
-		for row in _Assets.walk_assets("any", "", true):
-			paths.append(str(row.get("path", "")))
-	elif scope == "folder":
-		var folder := _Utils.resolve_resource_path(str(p.get("folder", "")))
-		for row in _Assets.walk_assets("any", "", true):
-			var rp := str(row.get("path", ""))
-			if rp.begins_with(folder):
-				paths.append(rp)
-	else:
-		paths.append(_Utils.resolve_resource_path(str(p.get("path", ""))))
-	var t0 := Time.get_ticks_msec()
-	var fs := (ed.plugin as EditorPlugin).get_editor_interface().get_resource_filesystem()
-	var reimported: Array = []
-	var errors: Array = []
-	for rp in paths:
-		if not _Assets.file_exists(str(rp)):
-			errors.append({"path": rp, "message": "missing"})
-			continue
-		fs.reimport_files(PackedStringArray([str(rp)]))
-		reimported.append(rp)
-	_scan()
-	return {"ok": true, "result": {"reimported": reimported, "duration_ms": Time.get_ticks_msec() - t0, "errors": errors}}
+func _import_status(p: Dictionary) -> Dictionary:
+	var paths := _assets(p.get("pattern", ""))
+	var problems := []
+	for path in paths:
+		var status := _status(path)
+		if status != "imported":
+			problems.append({"path": path, "status": status})
+	return ok({"checked": paths.size(), "problems": problems})
 
 
-func _h_get_import_settings(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var path := _Utils.resolve_resource_path(str(p.get("path", "")))
-	if not _Assets.file_exists(path):
-		return _err_path_not_found(path)
-	return {"ok": true, "result": _Assets.get_import_settings(path)}
-
-
-func _h_set_import_settings(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var path := _Utils.resolve_resource_path(str(p.get("path", "")))
-	if not _Assets.file_exists(path):
-		return _err_path_not_found(path)
-	var patch: Dictionary = p.get("patch", {}) as Dictionary
-	var applied := _Assets.set_import_settings(path, patch, bool(p.get("reimport_after", true)))
-	if not applied.get("ok", false):
-		return _err_path_not_found(path)
-	if bool(p.get("reimport_after", true)):
-		var ed := _Utils.require_editor(_dispatcher)
-		if ed.get("ok", false):
-			var fs := (ed.plugin as EditorPlugin).get_editor_interface().get_resource_filesystem()
-			fs.reimport_files(PackedStringArray([path]))
-	_scan()
-	return {"ok": true, "result": {"updated": true, "applied": applied.get("applied", {}), "reimported": bool(p.get("reimport_after", true)), "revision": _bump_revision(path)}}
-
-
-func _h_add(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var path := _Utils.resolve_resource_path(str(p.get("path", "")))
-	if _Assets.file_exists(path) and not bool(p.get("overwrite", false)):
-		return _err_path_exists(path)
-	var bytes := PackedByteArray()
-	if p.has("content_base64"):
-		bytes = Marshalls.base64_to_raw(str(p.get("content_base64", "")))
-	elif p.has("source_url"):
-		var url := str(p.get("source_url", ""))
-		if url.begins_with("file://"):
-			var local := url.substr(7)
-			if FileAccess.file_exists(local):
-				bytes = FileAccess.get_file_as_bytes(local)
-	if bytes.is_empty():
-		return {"ok": false, "error": TerravoltErrors.tv_rpc_error(TerravoltErrors.ASSET_TOO_LARGE, "asset.too_large", "No asset bytes provided.", {})}
-	if bytes.size() > _Assets.MAX_INLINE_KB * 1024:
-		return {"ok": false, "error": TerravoltErrors.tv_rpc_error(TerravoltErrors.ASSET_TOO_LARGE, "asset.too_large", "Asset exceeds inline byte limit.", {"max_kb": _Assets.MAX_INLINE_KB})}
-	var added := _Assets.add_asset(path, bytes, bool(p.get("overwrite", false)))
-	if added.get("exists", false):
-		return _err_path_exists(path)
-	if added.get("too_large", false):
-		return {"ok": false, "error": TerravoltErrors.tv_rpc_error(TerravoltErrors.ASSET_TOO_LARGE, "asset.too_large", "Asset exceeds inline byte limit.", {})}
-	_scan()
-	return {"ok": true, "result": {"added": true, "path": added.path, "size_bytes": added.size_bytes, "kind": added.kind, "import_triggered": true}}
-
-
-func _h_delete(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var path := _Utils.resolve_resource_path(str(p.get("path", "")))
-	if not _Assets.file_exists(path):
-		return _err_path_not_found(path)
-	var deleted := _Assets.delete_asset(path, bool(p.get("force", false)))
-	if deleted.get("blocked", false):
-		return {"ok": false, "error": TerravoltErrors.tv_rpc_error(TerravoltErrors.RESOURCE_DEPENDENCY_BLOCK, "resource.dependency_block", "Asset has inbound references.", {"path": path})}
-	if not deleted.get("deleted", false):
-		return _err_path_not_found(path)
-	_scan()
-	return {"ok": true, "result": deleted}
-
-
-func _h_rename(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var from_p := _Utils.resolve_resource_path(str(p.get("from", "")))
-	var to_p := _Utils.resolve_resource_path(str(p.get("to", "")))
-	if not _Assets.file_exists(from_p):
-		return _err_path_not_found(from_p)
-	if _Assets.file_exists(to_p):
-		return _err_path_exists(to_p)
-	var result := _Assets.rename_asset(from_p, to_p, bool(p.get("update_references", true)), bool(p.get("dry_run", false)))
-	if result.get("ok", true) == false:
-		return _err_path_not_found(from_p)
-	if not bool(p.get("dry_run", false)):
-		_scan()
-	return {"ok": true, "result": result}
-
-
-func _h_preview(ctx: Dictionary) -> Dictionary:
-	var ed := _Utils.require_editor(_dispatcher)
-	if not ed.get("ok", false):
-		return ed
-	var p := _Utils.params_dict(ctx)
-	var path := _Utils.resolve_resource_path(str(p.get("path", "")))
-	if not _Assets.file_exists(path):
-		return _err_path_not_found(path)
-	var tex: Texture2D = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE)
-	if tex == null:
-		return {"ok": true, "result": {"kind": _Assets.kind_for_name(path), "content_base64": "", "mime": "image/png"}}
-	var img := tex.get_image()
-	if img == null or img.is_empty():
-		img = Image.new()
-		if img.load(_Assets.abs_path(path)) != OK:
-			return {"ok": true, "result": {"kind": _Assets.kind_for_name(path), "content_base64": "", "mime": "image/png"}}
-	var size := p.get("size", {}) as Dictionary
-	var w := int(size.get("w", 256))
-	var h := int(size.get("h", 256))
-	img.resize(maxi(1, w), maxi(1, h))
-	return {"ok": true, "result": {"kind": _Assets.kind_for_name(path), "content_base64": Marshalls.raw_to_base64(img.save_png_to_buffer()), "mime": "image/png"}}
-
-
-func _h_metadata(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var path := _Utils.resolve_resource_path(str(p.get("path", "")))
-	if not _Assets.file_exists(path):
-		return _err_path_not_found(path)
-	return {"ok": true, "result": _Assets.metadata_for(path)}
-
-
-func _h_batch_presets(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var preset := str(p.get("preset", ""))
-	if not _Assets.IMPORT_PRESETS.has(preset):
-		return {"ok": false, "error": TerravoltErrors.tv_rpc_error(TerravoltErrors.ASSET_PRESET_UNKNOWN, "asset.preset_unknown", "Unknown import preset.", {"preset": preset})}
-	var patch: Dictionary = _Assets.IMPORT_PRESETS[preset]
-	var targets: Array = []
+## The assets that `paths` or `pattern` names.
+func _selected(p: Dictionary) -> Dictionary:
+	var paths := PackedStringArray()
 	if p.has("paths"):
-		for rp in p.get("paths", []):
-			targets.append(_Utils.resolve_resource_path(str(rp)))
+		for raw: String in p["paths"]:
+			var file := existing_file(raw, "asset.path_not_found")
+			if not file["ok"]:
+				return file
+			if _kind(file["path"]).is_empty():
+				return fail("file.wrong_type", "Godot does not import %s." % file["path"], {"path": file["path"]})
+			paths.append(file["path"])
+	elif p.has("pattern"):
+		paths = _assets(p["pattern"])
 	else:
-		var pat := str(p.get("pattern", ""))
-		for row in _Assets.walk_assets("texture", pat, true):
-			targets.append(str(row.get("path", "")))
-	var applied: Array = []
-	var dry := bool(p.get("dry_run", false))
-	for rp in targets:
-		if dry:
-			applied.append(rp)
-			continue
-		_Assets.set_import_settings(str(rp), patch, false)
-		applied.append(rp)
-	if not dry:
-		var ed := _Utils.require_editor(_dispatcher)
-		if ed.get("ok", false):
-			var fs := (ed.plugin as EditorPlugin).get_editor_interface().get_resource_filesystem()
-			var ps := PackedStringArray()
-			for rp in applied:
-				ps.append(str(rp))
-			if ps.size() > 0:
-				fs.reimport_files(ps)
-		_scan()
-	return {"ok": true, "result": {"applied_to": applied, "reimported": not dry, "dry_run": dry}}
+		return fail("protocol.invalid_params", "Give paths or a pattern.")
+	if paths.is_empty():
+		return fail("asset.path_not_found", "No asset fits.")
+	return {"ok": true, "paths": paths}
 
 
-func _h_find_unused(_ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(_ctx)
-	var unused := _Assets.find_unused(str(p.get("kind", "any")), p.get("exclude", []) as Array)
-	var total_bytes := 0
-	for row in unused:
-		total_bytes += int(row.get("size_bytes", 0))
-	return {"ok": true, "result": {"unused": unused, "total": unused.size(), "total_freed_estimate_bytes": total_bytes}}
+## Import the files again and say which of them Godot could not import.
+func _import(paths: PackedStringArray) -> Dictionary:
+	var done: Dictionary = await workspace.import_files(paths)
+	if not done["ok"]:
+		return done
+	workspace.files_changed(paths)
+	var imported := []
+	var failed := []
+	for path in paths:
+		(imported if _status(path) == "imported" else failed).append(path)
+	return {"ok": true, "imported": imported, "failed": failed}
 
 
-func _scan() -> void:
-	if OS.has_feature("editor"):
-		var plug := _Utils.editor_plugin(_dispatcher)
-		if plug:
-			plug.get_editor_interface().get_resource_filesystem().scan()
+func _reimport(p: Dictionary, _call: RefCounted) -> Dictionary:
+	var selected := _selected(p)
+	if not selected["ok"]:
+		return selected
+	var done: Dictionary = await _import(selected["paths"])
+	if not done["ok"]:
+		return done
+	return ok({"imported": done["imported"], "failed": done["failed"]})
 
 
-func _err_path_not_found(path: String) -> Dictionary:
-	return {"ok": false, "error": TerravoltErrors.tv_rpc_error(TerravoltErrors.RESOURCE_PATH_NOT_FOUND, "resource.path_not_found", "Asset file not found.", {"path": path})}
+func _import_config(path: String) -> Dictionary:
+	var config := ConfigFile.new()
+	if not Files.exists(path + ".import") or config.load(path + ".import") != OK:
+		return fail("asset.not_imported", "%s has no import settings. Run asset_reimport first." % path, {"path": path})
+	var settings := {}
+	if config.has_section("params"):
+		for key in config.get_section_keys("params"):
+			settings[key] = config.get_value("params", key)
+	return {"ok": true, "config": config, "settings": settings}
 
 
-func _err_path_exists(path: String) -> Dictionary:
-	return {"ok": false, "error": TerravoltErrors.tv_rpc_error(TerravoltErrors.ASSET_PATH_EXISTS, "asset.path_exists", "Asset path already exists.", {"path": path})}
+func _get_import_settings(p: Dictionary) -> Dictionary:
+	var file := existing_file(p["path"], "asset.path_not_found")
+	if not file["ok"]:
+		return file
+	var found := _import_config(file["path"])
+	if not found["ok"]:
+		return found
+	var config: ConfigFile = found["config"]
+	return ok(
+		{
+			"path": file["path"],
+			"importer": config.get_value("remap", "importer", ""),
+			"type": config.get_value("remap", "type", ""),
+			"valid": config.get_value("remap", "valid", true),
+			"settings": Values.to_json(found["settings"]),
+		}
+	)
+
+
+func _set_import_settings(p: Dictionary, _call: RefCounted) -> Dictionary:
+	var selected := _selected(p)
+	if not selected["ok"]:
+		return selected
+	var configs := {}
+	var changes := {}
+	# Every file is checked before the first one is written.
+	for path: String in selected["paths"]:
+		var found := _import_config(path)
+		if not found["ok"]:
+			return found
+		var config: ConfigFile = found["config"]
+		var settings: Dictionary = found["settings"]
+		for name: String in p["settings"]:
+			if not settings.has(name):
+				var hint := "%s has no import setting %s. It has: %s." % [path, name, ", ".join(settings.keys())]
+				return fail("asset.unknown_setting", hint, {"path": path, "setting": name})
+			var value: Variant = p["settings"][name]
+			var converted := {"ok": true, "result": Values.untyped(value)}
+			if settings[name] != null:
+				converted = Values.convert_to(value, {"name": name, "type": typeof(settings[name])})
+			if not converted["ok"]:
+				return converted
+			if converted["result"] != settings[name]:
+				changes.get_or_add(path, {})[name] = {
+					"before": Values.to_json(settings[name]), "after": Values.to_json(converted["result"])
+				}
+				config.set_value("params", name, converted["result"])
+				configs[path] = config
+	if p.get("dry_run", false) or configs.is_empty():
+		return ok({"changed": changes, "dry_run": p.get("dry_run", false)})
+	for path: String in configs:
+		var error: Error = configs[path].save(path + ".import")
+		if error != OK:
+			var hint := "Godot could not write the import settings: %s." % error_string(error)
+			return fail("file.write_failed", hint, {"path": path})
+	var done: Dictionary = await _import(PackedStringArray(configs.keys()))
+	if not done["ok"]:
+		return done
+	if not done["failed"].is_empty():
+		var hint := "The settings are saved, but Godot could not import: %s." % ", ".join(done["failed"])
+		return fail("asset.import_failed", hint, {"paths": done["failed"]})
+	return ok({"changed": changes, "dry_run": false})
+
+
+func _add(p: Dictionary, _call: RefCounted) -> Dictionary:
+	var file := new_file(p["path"], p.get("overwrite", false))
+	if not file["ok"]:
+		return file
+	var path: String = file["path"]
+	if _kind(path).is_empty():
+		var types := []
+		for kind: String in _KINDS:
+			types.append_array(_KINDS[kind])
+		return fail("file.wrong_type", "The file name has to end in one of: .%s, .csv." % ", .".join(types))
+	var text: String = p["content_base64"].replace("\n", "").replace("\r", "")
+	var pattern := RegEx.create_from_string("^[A-Za-z0-9+/]+={0,2}$")
+	if text.length() % 4 != 0 or pattern.search(text) == null:
+		return fail("value.invalid", "content_base64 is not valid base64.")
+	var existed := Files.exists(path)
+	var written := Files.write_bytes(path, Marshalls.base64_to_raw(text))
+	if not written["ok"]:
+		return written
+	var done: Dictionary = await _import(PackedStringArray([path]))
+	if not done["ok"]:
+		return done
+	if not done["failed"].is_empty():
+		if not existed:
+			Files.delete(path)
+		var end := "The new file was removed again." if not existed else "The file holds the new content."
+		return fail("asset.import_failed", "Godot could not import %s. %s" % [path, end], {"path": path})
+	return ok(Files.info(path))
+
+
+## The picture in an image file, read from the file itself, or null.
+static func _image(path: String) -> Image:
+	var type := path.get_extension().to_lower()
+	var method: String = {
+		"png": "load_png_from_buffer",
+		"jpg": "load_jpg_from_buffer",
+		"jpeg": "load_jpg_from_buffer",
+		"webp": "load_webp_from_buffer",
+		"bmp": "load_bmp_from_buffer",
+		"tga": "load_tga_from_buffer",
+		"svg": "load_svg_from_buffer",
+	}.get(type, "")
+	if method.is_empty():
+		return null
+	var image := Image.new()
+	return image if image.call(method, FileAccess.get_file_as_bytes(path)) == OK else null
+
+
+func _preview(p: Dictionary, call: RefCounted) -> Dictionary:
+	var file := existing_file(p["path"], "asset.path_not_found")
+	if not file["ok"]:
+		return file
+	var path: String = file["path"]
+	var size := int(p.get("max_size", 512))
+	var image := _image(path)
+	if image != null:
+		return ok(Values.picture(image, size))
+	if _kind(path) == "image" and not path.get_extension().to_lower() in ["exr", "hdr"]:
+		return fail("asset.load_failed", "%s is not a picture Godot can read." % path, {"path": path})
+	if not workspace.is_editor():
+		var hint := "Without the editor there is only a picture of png, jpg, webp, bmp, tga and svg files."
+		return fail("asset.no_preview", hint)
+	var receiver := Receiver.new()
+	Engine.get_singleton(&"EditorInterface").get_resource_previewer().queue_resource_preview(
+		path, receiver, &"receive", null
+	)
+	var tree: SceneTree = Engine.get_main_loop()
+	var deadline := Time.get_ticks_msec() + _PREVIEW_MS
+	while not receiver.done and not call.cancelled and Time.get_ticks_msec() < deadline:
+		await tree.process_frame
+	image = null if receiver.picture == null else receiver.picture.get_image()
+	if image == null or image.is_empty():
+		return fail("asset.no_preview", "The editor has no picture of %s." % path, {"path": path})
+	return ok(Values.picture(image, size))
+
+
+func _metadata(p: Dictionary) -> Dictionary:
+	var file := existing_file(p["path"], "asset.path_not_found")
+	if not file["ok"]:
+		return file
+	var path: String = file["path"]
+	var kind := _kind(path)
+	if kind.is_empty():
+		return fail("file.wrong_type", "Godot does not import %s." % path, {"path": path})
+	var found := {}
+	match kind:
+		"image":
+			found = _image_facts(path)
+		"audio":
+			found = _audio_facts(path)
+		"model":
+			found = _model_facts(path)
+		"font":
+			found = _font_facts(path)
+		"other":
+			var config := ConfigFile.new()
+			if config.load(path + ".import") == OK:
+				found = {"importer": config.get_value("remap", "importer", "")}
+	if found.has("error"):
+		return fail("asset.load_failed", found["error"], {"path": path})
+	var out := {"path": path, "kind": kind, "size_bytes": FileAccess.get_size(path)}
+	out.merge(found)
+	return ok(out)
+
+
+static func _image_facts(path: String) -> Dictionary:
+	var image := _image(path)
+	if image == null and ResourceLoader.exists(path):
+		var texture := load(path) as Texture2D
+		if texture != null:
+			return {"width": texture.get_width(), "height": texture.get_height()}
+	if image == null:
+		return {"error": "Godot can't read this image."}
+	return {
+		"width": image.get_width(),
+		"height": image.get_height(),
+		"has_alpha": image.detect_alpha() != Image.ALPHA_NONE,
+	}
+
+
+static func _audio_facts(path: String) -> Dictionary:
+	var type := path.get_extension().to_lower()
+	var stream: AudioStream
+	match type:
+		"wav":
+			stream = AudioStreamWAV.load_from_file(path)
+		"ogg":
+			stream = AudioStreamOggVorbis.load_from_file(path)
+		"mp3":
+			stream = AudioStreamMP3.load_from_file(path)
+	if stream == null or stream.get_length() <= 0:
+		return {"error": "Godot can't read this sound."}
+	var out := {"length_sec": snappedf(stream.get_length(), 0.001)}
+	if stream is AudioStreamWAV:
+		out["mix_rate_hz"] = stream.mix_rate
+		out["stereo"] = stream.stereo
+	elif stream is AudioStreamOggVorbis:
+		out["mix_rate_hz"] = int(stream.packet_sequence.sampling_rate)
+	return out
+
+
+static func _font_facts(path: String) -> Dictionary:
+	var font: Font = load(path) if ResourceLoader.exists(path) else null
+	if font == null:
+		return {"error": "The font is not imported. Run asset_reimport first."}
+	return {"family": font.get_font_name(), "style": font.get_font_style_name(), "weight": font.get_font_weight()}
+
+
+static func _model_facts(path: String) -> Dictionary:
+	var resource: Resource = load(path) if ResourceLoader.exists(path) else null
+	if resource is Mesh:
+		return {"meshes": [_mesh_facts(resource)], "bounds": Values.to_json(resource.get_aabb())}
+	if not resource is PackedScene:
+		return {"error": "The model is not imported. Run asset_reimport first."}
+	var root: Node = resource.instantiate()
+	var meshes := []
+	var animations := []
+	var bounds: Variant = null
+	for node in Nodes.walk(root):
+		if node is MeshInstance3D and node.mesh != null:
+			var box: AABB = Nodes.global_transform(node, false) * node.mesh.get_aabb()
+			bounds = box if bounds == null else bounds.merge(box)
+			var facts := _mesh_facts(node.mesh)
+			facts["node"] = Nodes.path_of(root, node)
+			meshes.append(facts)
+		elif node is AnimationPlayer:
+			for name: StringName in node.get_animation_list():
+				animations.append({"name": str(name), "length_sec": snappedf(node.get_animation(name).length, 0.001)})
+	var out := {
+		"node_count": Nodes.walk(root).size(),
+		"meshes": meshes,
+		"animations": animations,
+		"bounds": Values.to_json(bounds),
+	}
+	root.free()
+	return out
+
+
+static func _mesh_facts(mesh: Mesh) -> Dictionary:
+	var vertices := 0
+	for surface in mesh.get_surface_count():
+		var arrays := mesh.surface_get_arrays(surface)
+		if not arrays.is_empty():
+			vertices += arrays[Mesh.ARRAY_VERTEX].size()
+	return {"surfaces": mesh.get_surface_count(), "vertices": vertices}
+
+
+func _find_unused(p: Dictionary) -> Dictionary:
+	var candidates := _assets(p.get("pattern", ""), p.get("kinds", []))
+	var used := {}
+	var classes := References.class_scripts()
+	for file in References.files():
+		for target in References.of(file, classes):
+			used[target] = true
+	var unused := []
+	for path in candidates:
+		var uid: Variant = Files.uid_of(path)
+		if not used.has(path) and (uid == null or not used.has(uid)):
+			unused.append({"path": path, "size_bytes": FileAccess.get_size(path)})
+	return ok({"checked": candidates.size(), "unused": unused})
