@@ -1,285 +1,87 @@
 @tool
-extends RefCounted
-class_name TerravoltRuntimeHandlers
+extends "handler.gd"
 
-const _Utils := preload("./handler_utils.gd")
-const _Proxy := preload("../services/runtime_proxy.gd")
-const _Session := preload("../services/runtime_session.gd")
+## Starts and ends the game. The other tools run inside of it, in `game/runtime.gd`.
 
-var _dispatcher: TerravoltDispatcher
-var _logger: TerravoltLogger
+const _IN_GAME := [
+	"list_nodes",
+	"inspect_node",
+	"evaluate",
+	"set_property",
+	"call_method",
+	"emit_signal",
+	"send_input",
+	"simulate_sequence",
+	"click_ui",
+	"navigate",
+	"record_inputs",
+	"replay_inputs",
+	"log_tail",
+	"screenshot",
+	"set_engine_param",
+]
+const _START_MS := 15_000
 
 
-func attach(dispatcher: TerravoltDispatcher, logger: TerravoltLogger) -> void:
-	_dispatcher = dispatcher
-	_logger = logger
-	_register_all()
+func register(dispatcher: Dispatcher) -> void:
+	dispatcher.add_task("runtime.play", _play)
+	dispatcher.add_task("runtime.start_headless", _start_headless)
+	dispatcher.add_task("runtime.stop", _stop)
+	dispatcher.add("runtime.status", _status)
+	for name: String in _IN_GAME:
+		dispatcher.add_task("runtime." + name, _in_game.bind("runtime." + name))
 
 
-func _register_all() -> void:
-	var np := {"type": "string", "minLength": 1}
-	var rp := {"type": "string", "minLength": 1, "pattern": "^(res://|user://|/|[A-Za-z]:)"}
-
-	_dispatcher.register(
-		"runtime.play",
-		_schema({"mode": {"type": "string"}, "scene": rp, "args": {"type": "array"}}, []),
-		_h_play
-	)
-	_dispatcher.register("runtime.stop", _schema({"force": {"type": "boolean"}}, []), _h_stop)
-	_dispatcher.register(
-		"runtime.start_headless",
-		_schema({"scene": rp, "project_path": rp, "args": {"type": "array"}, "wait_handshake_ms": {"type": "integer"}}, []),
-		_h_start_headless
-	)
-	_dispatcher.register("runtime.status", _schema({}, []), _h_status)
-	_dispatcher.register(
-		"runtime.list_nodes",
-		_schema({"envelope": {"type": "string"}, "max_depth": {"type": "integer"}, "root": np}, []),
-		_h_bridge
-	)
-	_dispatcher.register(
-		"runtime.inspect_node",
-		_schema({"path": np, "properties": {}, "include_signals": {"type": "boolean"}}, ["path"]),
-		_h_bridge
-	)
-	_dispatcher.register(
-		"runtime.evaluate",
-		_schema({"path": np, "expression": {"type": "string"}, "inputs": {"type": "object"}}, ["path", "expression"]),
-		_h_bridge
-	)
-	_dispatcher.register(
-		"runtime.set_property",
-		_schema({"path": np, "key": {"type": "string"}, "value": {}}, ["path", "key"]),
-		_h_bridge
-	)
-	_dispatcher.register(
-		"runtime.call_method",
-		_schema({"path": np, "method": {"type": "string"}, "args": {"type": "array"}}, ["path", "method"]),
-		_h_bridge
-	)
-	_dispatcher.register(
-		"runtime.emit_signal",
-		_schema({"path": np, "signal": {"type": "string"}, "args": {"type": "array"}}, ["path", "signal"]),
-		_h_bridge
-	)
-	_dispatcher.register(
-		"runtime.send_input",
-		_schema({"events": {"type": "array"}, "delay_between_ms": {"type": "integer"}, "force": {"type": "boolean"}}, ["events"]),
-		_h_bridge
-	)
-	_dispatcher.register(
-		"runtime.simulate_sequence",
-		_schema({"sequence": {"type": "array"}, "pace_ms": {"type": "integer"}}, ["sequence"]),
-		_h_bridge
-	)
-	_dispatcher.register(
-		"runtime.click_ui",
-		_schema({"selector": {"type": "object"}, "scroll_into_view": {"type": "boolean"}, "wait_animation_ms": {"type": "integer"}}, ["selector"]),
-		_h_bridge
-	)
-	_dispatcher.register(
-		"runtime.navigate",
-		_schema(
-			{
-				"agent_path": np,
-				"target": {"type": "object"},
-				"speed": {"type": "number"},
-				"timeout_ms": {"type": "integer"},
-				"arrival_radius": {"type": "number"},
-			},
-			["agent_path", "target"]
-		),
-		_h_bridge
-	)
-	_dispatcher.register(
-		"runtime.record_inputs",
-		_schema({"action": {"type": "string"}, "buffer_id": {"type": "string"}}, ["action"]),
-		_h_bridge
-	)
-	_dispatcher.register(
-		"runtime.replay_inputs",
-		_schema({"buffer_id": {"type": "string"}, "speed": {"type": "number"}, "loop": {"type": "boolean"}}, ["buffer_id"]),
-		_h_bridge
-	)
-	_dispatcher.register(
-		"runtime.log_tail",
-		_schema({"lines": {"type": "integer"}, "level": {"type": "string"}, "since_ts": {"type": "string"}}, []),
-		_h_bridge
-	)
-	_dispatcher.register(
-		"runtime.screenshot",
-		_schema({"size": {"type": "object"}, "quality": {"type": "integer"}}, []),
-		_h_bridge
-	)
-	_dispatcher.register(
-		"runtime.set_engine_param",
-		_schema({"params": {"type": "object"}}, ["params"]),
-		_h_bridge
+func _play(p: Dictionary, call: RefCounted) -> Dictionary:
+	var scene: String = p.get("scene", "")
+	if not scene.is_empty() and scene != "current":
+		var file := existing_file(scene, "scene.path_not_found")
+		if not file["ok"]:
+			return file
+		scene = file["path"]
+	elif scene.is_empty() and str(ProjectSettings.get_setting("application/run/main_scene", "")).is_empty():
+		return fail("project.no_main_scene", "The project has no main scene. Name a scene, or set one with project_set_main_scene.")
+	await game.stop(call)
+	if scene.is_empty():
+		EditorInterface.play_main_scene()
+	elif scene == "current":
+		EditorInterface.play_current_scene()
+	else:
+		EditorInterface.play_custom_scene(scene)
+	if await game.wait_for_link(_START_MS, call):
+		return ok(game.status())
+	return fail(
+		"runtime.spawn_failed",
+		"The game did not report back. Look at the output of the editor, and check that the autoload TerravoltRuntimeBridge is there."
 	)
 
 
-func _schema(props: Dictionary, required: Array = []) -> Dictionary:
-	var s := {"type": "object", "properties": props, "additionalProperties": false}
-	if not required.is_empty():
-		s["required"] = required
-	return s
+func _start_headless(p: Dictionary, call: RefCounted) -> Dictionary:
+	var scene: String = p.get("scene", ProjectSettings.get_setting("application/run/main_scene", ""))
+	if scene.is_empty():
+		return fail("project.no_main_scene", "The project has no main scene. Name a scene, or set one with project_set_main_scene.")
+	var file := existing_file(scene, "scene.path_not_found")
+	if not file["ok"]:
+		return file
+	return await game.start_headless(file["path"], p.get("args", []), int(p.get("timeout_ms", _START_MS)), call)
 
 
-func _editor() -> Dictionary:
-	return _Utils.require_editor(_dispatcher)
+func _stop(_p: Dictionary, call: RefCounted) -> Dictionary:
+	return ok({"stopped": await game.stop(call)})
 
 
-func _iface() -> EditorInterface:
-	var ed := _editor()
-	if not ed.get("ok", false):
-		return null
-	return (ed.plugin as EditorPlugin).get_editor_interface()
+func _status(_p: Dictionary) -> Dictionary:
+	return ok(game.status())
 
 
-func _h_play(_ctx: Dictionary) -> Dictionary:
-	var ed := _editor()
-	if not ed.get("ok", false):
-		return ed
-	var p := _Utils.params_dict(_ctx)
-	var iface := _iface()
-	var mode := str(p.get("mode", "current_scene"))
-	var port := _Session.default_bridge_port()
-	match mode:
-		"project":
-			iface.play_main_scene()
-		"specific":
-			var scene := str(p.get("scene", ""))
-			if scene.is_empty():
-				return {
-					"ok": false,
-					"error": TerravoltErrors.tv_rpc_error(
-						TerravoltErrors.PROTOCOL_INVALID_PARAMS,
-						"protocol.invalid_params",
-						"scene required for mode specific.",
-						{}
-					),
-				}
-			iface.play_custom_scene(scene)
-		_:
-			iface.play_current_scene()
-	_Session.mark_active("editor", OS.get_process_id(), port, str(p.get("scene", "")))
-	return {
-		"ok": true,
-		"result": {
-			"playing": true,
-			"pid": OS.get_process_id(),
-			"started_at": Time.get_datetime_string_from_system(true),
-			"bridge_port": port,
-			"mode": mode,
-		},
-	}
+func _in_game(p: Dictionary, call: RefCounted, method: String) -> Dictionary:
+	return await game.request(method, p, call, _duration(method, p) + 10_000)
 
 
-func _h_stop(_ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(_ctx)
-	var was_pid := _Session.pid
-	if _Session.mode == "editor":
-		var ed := _editor()
-		if ed.get("ok", false):
-			_iface().stop_playing_scene()
-	elif _Session.mode == "headless" and was_pid > 0 and bool(p.get("force", false)):
-		OS.kill(was_pid)
-	elif _Session.mode == "headless" and was_pid > 0:
-		OS.kill(was_pid)
-	_Session.reset()
-	return {"ok": true, "result": {"stopped": true, "was_pid": was_pid}}
-
-
-func _h_start_headless(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var spawned := _spawn_headless_game(p)
-	if not spawned.get("ok", false):
-		return spawned
-	var result: Dictionary = spawned.get("result", {})
-	_Session.mark_active(
-		"headless",
-		int(result.get("pid", -1)),
-		int(result.get("bridge_port", _Session.default_bridge_port())),
-		str(p.get("scene", ""))
-	)
-	return {"ok": true, "result": result}
-
-
-func _spawn_headless_game(params: Dictionary) -> Dictionary:
-	var exe := OS.get_environment("TERRAVOLT_GODOT_BINARY")
-	if exe.is_empty():
-		exe = OS.get_executable_path()
-	var project := ProjectSettings.globalize_path("res://")
-	var project_override := str(params.get("project_path", "")).strip_edges()
-	if not project_override.is_empty():
-		project = (
-			ProjectSettings.globalize_path(project_override)
-			if project_override.begins_with("res://")
-			else project_override
-		)
-	var scene := str(params.get("scene", ""))
-	var port := _Session.default_bridge_port()
-	var args: PackedStringArray = ["--headless", "--path", project]
-	if not scene.is_empty():
-		args.append(_Utils.resolve_resource_path(scene))
-	var wait_ms := int(params.get("wait_handshake_ms", 5000))
-	var t0 := Time.get_ticks_msec()
-	var pid := OS.create_process(exe, args, false)
-	if pid <= 0:
-		return {
-			"ok": false,
-			"error": TerravoltErrors.tv_rpc_error(
-				TerravoltErrors.RUNTIME_SPAWN_FAILED,
-				"runtime.spawn_failed",
-				"Failed to spawn headless game process.",
-				{"exe": exe}
-			),
-		}
-	var bound_port := port
-	if wait_ms > 0:
-		bound_port = _wait_bridge_port(port, mini(wait_ms, 8000))
-		if bound_port <= 0:
-			bound_port = port
-	if wait_ms > 8000 and bound_port > 0:
-		var late := _wait_bridge_port(bound_port, wait_ms - 8000)
-		if late > 0:
-			bound_port = late
-	return {
-		"ok": true,
-		"result": {
-			"started": true,
-			"pid": pid,
-			"bridge_port": bound_port,
-			"handshake_duration_ms": Time.get_ticks_msec() - t0,
-		},
-	}
-
-
-func _wait_bridge_port(preferred: int, timeout_ms: int) -> int:
-	var deadline := Time.get_ticks_msec() + timeout_ms
-	while Time.get_ticks_msec() < deadline:
-		var ping := _Proxy.bridge_call_sync(preferred, "ping", {}, 400)
-		if ping.get("ok", false):
-			return preferred
-		OS.delay_msec(50)
-	return -1
-
-
-func _h_status(_ctx: Dictionary) -> Dictionary:
-	if _Session.mode == "editor":
-		var ed := _editor()
-		if ed.get("ok", false):
-			var playing := _iface().is_playing_scene()
-			_Session.alive = playing
-			if not playing:
-				_Session.reset()
-	return {"ok": true, "result": {"session": _Session.session_dict()}}
-
-
-func _h_bridge(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var method := str(ctx.get(&"method", ""))
-	var fwd := _Proxy.forward_runtime(method, p)
-	if not fwd.get("ok", false):
-		return fwd
-	return {"ok": true, "result": fwd.get("result", {})}
+## How long the game is busy with a command that waits, in milliseconds.
+static func _duration(method: String, p: Dictionary) -> int:
+	var total := int(p.get("timeout_ms", 10_000 if method == "runtime.navigate" else 0)) + int(p.get("wait_after_ms", 0))
+	total += p.get("events", []).size() * int(p.get("delay_between_ms", 0))
+	for step: Dictionary in p.get("sequence", []):
+		total += int(step.get("hold_ms", 100)) + int(p.get("pace_ms", 16))
+	return total
