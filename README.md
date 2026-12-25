@@ -62,7 +62,7 @@ This builds the platformer from the picture in the folder `coin-run`, with tool 
 else. Then it plays the level and says how it went:
 
 ```text
-The player collected all 5 coins and reached the flag with 90 health.
+The player collected all 5 coins and reached the flag with 100 health.
 The game took 32 tool calls.
 ```
 
