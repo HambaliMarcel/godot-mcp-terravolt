@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [master, development]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run docs:tools -- --check
+      - run: npm audit --audit-level=high
+
+  server:
+    name: server (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: node --test packages/mcp-server/tests/integration/server.test.mjs
+
+  godot:
+    name: tools (Godot ${{ matrix.godot }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        godot: ["4.7.2", "4.8"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Get Godot
+        working-directory: ${{ runner.temp }}
+        env:
+          VERSION: ${{ matrix.godot }}
+        run: |
+          name="Godot_v$VERSION-stable_linux.x86_64"
+          from="https://github.com/godotengine/godot/releases/download/$VERSION-stable"
+          curl -fsSL --remote-name-all "$from/$name.zip" "$from/SHA512-SUMS.txt"
+          grep " $name.zip\$" SHA512-SUMS.txt | sha512sum --check
+          unzip -q "$name.zip"
+          echo "TERRAVOLT_GODOT_BINARY=$PWD/$name" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm run test:godot

@@ -1,25 +1,7 @@
-## Summary
+## What and why
 
-<!-- 1–3 sentences -->
+<!-- What changes, and what was wrong or missing before. Link the issue if there is one. -->
 
-## Related issues
+## How it was tested
 
-<!-- Closes # / Ref # -->
-
-## What changed
-
--
--
-
-## Test plan
-
-- [ ]
-- [ ]
-
-## Intellectual / codegen
-
-<!-- If structural: did you refresh intel? Omit if N/A -->
-
-- [ ] `npm run intel:graphs`
-- [ ] `npm run intel:gitnexus` (meaningful code shape change)
-- [ ] Docs updated (`docs/architecture/overview.md` or README) where layout shifted
+<!-- The commands you ran, and the version of Godot. -->
