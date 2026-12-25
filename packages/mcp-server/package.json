@@ -1,39 +1,28 @@
 {
   "name": "@terravolt/godot-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "main": "./dist/index.js",
+  "description": "MCP server that connects an AI assistant to the Godot editor and to headless Godot.",
+  "license": "MIT",
   "bin": {
     "terravolt-godot-mcp": "./dist/index.js"
   },
-  "exports": {
-    ".": "./dist/index.js"
-  },
-  "description": "Terravolt Node MCP router: stdio (MCP) ↔ WebSocket JSON-RPC daemon on :6505 (Phase 2).",
   "engines": {
-    "node": ">=20.10"
+    "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "lint": "eslint . --max-warnings 0",
-    "lint:fix": "eslint . --fix",
-    "test": "node --test --test-concurrency=1 tests/smoke.test.mjs tests/unit/godotBinary.test.mjs tests/unit/metrics.test.mjs tests/unit/mcp_tool_name.test.mjs tests/unit/transport_resilience.test.mjs tests/unit/hybrid_mode.test.mjs tests/integration/headless.test.mjs tests/integration/mcp_e2e.test.mjs tests/integration/addon_parse.test.mjs tests/integration/scene/scene_headless.test.mjs tests/integration/project/project_headless.test.mjs tests/integration/node/node_headless.test.mjs tests/integration/script/script_signal_headless.test.mjs tests/integration/resource/resource_shader_headless.test.mjs tests/integration/asset/asset_batch_refactor_headless.test.mjs tests/integration/analysis/analysis_editor_headless.test.mjs tests/integration/runtime/runtime_headless.test.mjs tests/integration/animation/animation_headless.test.mjs tests/integration/physics/physics_particle_nav_headless.test.mjs tests/integration/tilemap/tilemap_theme_headless.test.mjs tests/integration/audio_input/audio_input_headless.test.mjs tests/integration/scene_3d/scene_3d_headless.test.mjs tests/integration/testing/testing_profile_export_headless.test.mjs tests/integration/macro/macro_headless.test.mjs tests/integration/android/android_and_scenario_headless.test.mjs tests/integration/coverage/all_methods_dispatch.test.mjs"
-  },
-  "devDependencies": {
-    "@eslint/js": "^9.17.0",
-    "@types/node": "^22.10.7",
-    "@types/ws": "8.18.1",
-    "eslint": "^9.17.0",
-    "typescript": "^5.7.3",
-    "typescript-eslint": "^8.19.1"
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.29.0",
-    "ajv": "8.20.0",
-    "ajv-formats": "3.0.1",
-    "ws": "8.20.1",
-    "zod": "3.25.76"
+    "@modelcontextprotocol/server": "^2.6.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^22.20.0",
+    "@types/ws": "^8.18.2",
+    "typescript": "^6.0.3"
   }
 }

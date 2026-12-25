@@ -1,46 +1,38 @@
 {
   "name": "godot-mcp-terravolt",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Godot MCP (Terravolt) — omni-protocol tooling: Graphify + GitNexus",
+  "type": "module",
+  "description": "MCP server and editor addon that let an AI assistant work inside Godot 4.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HambaliMarcel/godot-mcp-terravolt.git"
+  },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "workspaces": [
     "packages/mcp-server"
   ],
   "scripts": {
-    "lint": "npm run lint --workspace @terravolt/godot-mcp",
-    "lint:fix": "npm run lint:fix --workspace @terravolt/godot-mcp",
+    "prepare": "npm run build",
+    "build": "npm run build --workspace @terravolt/godot-mcp",
+    "typecheck": "npm run typecheck --workspace @terravolt/godot-mcp",
+    "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "npm run typecheck --workspace @terravolt/godot-mcp",
-    "build:server": "npm run build --workspace @terravolt/godot-mcp",
-    "dev:server": "node scripts/planned.mjs dev:server",
-    "test:server": "npm run test --workspace @terravolt/godot-mcp",
-    "test:example": "node tools/test-example.mjs",
-    "test:e2e": "node scripts/planned.mjs test:e2e",
-    "addon:link": "node scripts/addon-link.mjs",
-    "addon:unlink": "node scripts/addon-link.mjs unlink",
-    "catalog:sync": "node scripts/catalog-sync.mjs",
-    "coverage:report": "node scripts/generate-catalog-coverage.mjs",
-    "validate:catalog": "node scripts/validate-catalog-gate.mjs",
-    "env:godot": "node scripts/setup-godot-env.mjs",
-    "release:notes": "node scripts/release-notes.mjs",
-    "release:check": "node scripts/release-check.mjs",
-    "release": "node scripts/planned.mjs release",
-    "intel:graphs": "node scripts/regen-graphs.mjs",
-    "intel:gitnexus": "node scripts/run-gitnexus.mjs",
-    "intel:graphify": "cross-env GRAPHIFY_VIZ_NODE_LIMIT=8000 py -3 -m graphify update .",
-    "intel:graphify:cluster": "cross-env GRAPHIFY_VIZ_NODE_LIMIT=8000 py -3 -m graphify cluster-only .",
-    "omni:intel": "npm run intel:gitnexus && npm run intel:graphs && npm run intel:graphify"
+    "test": "node --test \"packages/mcp-server/tests/unit/*.test.mjs\" \"tests/scripts/*.test.mjs\"",
+    "test:godot": "node --test --test-concurrency=3 \"tests/addon/*.test.mjs\" \"packages/mcp-server/tests/integration/*.test.mjs\"",
+    "docs:tools": "node scripts/tools-doc.mjs",
+    "addon": "node scripts/addon.mjs",
+    "example": "node examples/build-a-game.mjs"
   },
   "devDependencies": {
-    "dependency-cruiser": "^17.0.0",
-    "gitnexus": "^1.6.4",
-    "madge": "^8.0.0",
-    "prettier": "^3.4.2",
-    "cross-env": "^7.0.3"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.77.0"
   }
 }
