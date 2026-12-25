@@ -1,63 +1,56 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { loadConfig } from "./config.js";
+
+import { ConfigError, USAGE, readCommandLine } from "./config.js";
 import { createLogger } from "./logger.js";
-import { bootstrapRouter } from "./transport/mcp_stdio.js";
+import { createRouter } from "./router.js";
 
-function readPackageVersion(): string {
-  try {
-    const pkgPath = join(dirname(fileURLToPath(import.meta.url)), "../package.json");
-    const pkg = JSON.parse(readFileSync(pkgPath, "utf8")) as { version?: string };
-    return pkg.version ?? "0.1.0";
-  } catch {
-    return "0.1.0";
-  }
+/** Longer than headless Godot needs to stop. */
+const STOP_MS = 5_000;
+
+const { version } = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+) as { version: string };
+
+/** Only for commands that print and exit. While serving, stdout belongs to MCP. */
+function print(text: string): void {
+  // eslint-disable-next-line no-restricted-syntax
+  process.stdout.write(`${text.trimEnd()}\n`);
 }
 
-async function main(): Promise<void> {
-  const argv = process.argv.slice(2);
-  const packageVersion = readPackageVersion();
-
-  if (argv.includes("--version")) {
-    process.stderr.write(`terravolt-godot-mcp ${packageVersion}\n`);
-    process.exit(0);
+function main(): void {
+  const { config, print: what } = readCommandLine(process.argv.slice(2));
+  if (what === "help") return print(USAGE);
+  if (what === "version") return print(`terravolt-godot-mcp ${version}`);
+  if (what === "config") {
+    return print(JSON.stringify({ ...config, token: config.token && "(set)" }, null, 2));
   }
 
-  const parsed = loadConfig(argv, packageVersion);
-
-  if (!parsed.ok) {
-    process.stderr.write(
-      `${JSON.stringify({
-        level: "error",
-        subsystem: "router",
-        event: "config_parse_failed",
-        message: parsed.message,
-      })}\n`,
-    );
-    process.exit(2);
-  }
-
-  if (argv.includes("--print-config")) {
-    process.stderr.write(`${JSON.stringify(parsed.config, null, 2)}\n`);
-    process.exit(0);
-  }
-
-  const log = createLogger(parsed.config);
-  const bundle = bootstrapRouter({ config: parsed.config, log });
-
-  const stop = async (): Promise<void> => {
-    await bundle.shutdown();
-    process.exit(0);
+  const log = createLogger(config.logLevel);
+  const router = createRouter(config, version, log);
+  let stopping = false;
+  const stop = (reason: string): void => {
+    if (stopping) return;
+    stopping = true;
+    log("info", "router", "stopping", { reason });
+    // The process has to end even if something refuses to close.
+    setTimeout(() => process.exit(0), STOP_MS).unref();
+    void router.shutdown().finally(() => process.exit(0));
   };
-  process.on("SIGINT", () => void stop());
-  process.on("SIGTERM", () => void stop());
-
-  await bundle.connectStdio();
+  process.on("SIGINT", () => stop("SIGINT"));
+  process.on("SIGTERM", () => stop("SIGTERM"));
+  // An MCP client ends a server by closing its input.
+  process.stdin.on("end", () => stop("the client left"));
+  process.stdin.on("close", () => stop("the client left"));
+  router.serve();
 }
 
-void main().catch((err: unknown) => {
-  process.stderr.write(`${err instanceof Error ? (err.stack ?? err.message) : String(err)}\n`);
-  process.exit(1);
-});
+try {
+  main();
+} catch (err) {
+  if (!(err instanceof ConfigError)) throw err;
+  process.stderr.write(
+    `terravolt-godot-mcp: ${err.message}\nRun it with --help for the options.\n`,
+  );
+  process.exitCode = 2;
+}

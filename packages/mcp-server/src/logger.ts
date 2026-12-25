@@ -1,30 +1,19 @@
-import type { Config, LogLevel } from "./config.js";
+import type { LogLevel } from "./config.js";
 
-const ORDER: Record<LogLevel, number> = {
-  debug: 10,
-  info: 20,
-  warn: 30,
-  error: 40,
-};
+const ORDER: Record<LogLevel, number> = { debug: 0, info: 1, warn: 2, error: 3 };
 
 export type Logger = (
   level: LogLevel,
-  subsystem: string,
+  area: string,
   event: string,
   fields?: Record<string, unknown>,
 ) => void;
 
-export function createLogger(cfg: Pick<Config, "logLevel">): Logger {
-  const min = ORDER[cfg.logLevel];
-  return (level, subsystem, event, fields) => {
-    if (ORDER[level] < min) return;
-    const rec: Record<string, unknown> = {
-      ts: new Date().toISOString(),
-      level,
-      subsystem,
-      event,
-      ...fields,
-    };
-    process.stderr.write(`${JSON.stringify(rec)}\n`);
+/** One JSON object per line on stderr. stdout belongs to MCP. */
+export function createLogger(lowest: LogLevel): Logger {
+  return (level, area, event, fields) => {
+    if (ORDER[level] < ORDER[lowest]) return;
+    const entry = { time: new Date().toISOString(), level, area, event, ...fields };
+    process.stderr.write(`${JSON.stringify(entry)}\n`);
   };
 }
