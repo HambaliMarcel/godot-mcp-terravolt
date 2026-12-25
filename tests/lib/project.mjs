@@ -174,7 +174,7 @@ class Session {
 
   /** Godot has to end by itself when its client leaves. */
   async stop() {
-    if (this.process.exitCode === null) {
+    if (!hasEnded(this.process)) {
       const ended = once(this.process, "exit");
       const timer = setTimeout(() => {
         this.errors.push("godot-mcp-addon: headless Godot did not end when its client left");
@@ -186,6 +186,9 @@ class Session {
     }
   }
 }
+
+/** A process that was killed has a signal and no exit code. */
+export const hasEnded = (child) => child.exitCode !== null || child.signalCode !== null;
 
 /** On Windows the console build of Godot starts the real one as a child process. */
 export function killTree(child) {

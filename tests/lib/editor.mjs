@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 
 import WebSocket from "ws";
 
-import { godotBinary, killTree } from "./project.mjs";
+import { godotBinary, hasEnded, killTree } from "./project.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const fixture = join(root, "tests", "fixtures", "game");
@@ -148,7 +148,7 @@ run/main_run_args="--headless"
   }
 
   const kill = async () => {
-    if (child.exitCode !== null) return;
+    if (hasEnded(child)) return;
     const ended = once(child, "exit");
     killTree(child);
     await ended;
@@ -164,7 +164,7 @@ run/main_run_args="--headless"
     const tokenFile = join(home, ".terravolt-mcp", `editor-${port}.token`);
     const deadline = Date.now() + 60_000;
     while (token.length < 64) {
-      assert.equal(child.exitCode, null, `The editor ended:\n${printed.join("\n")}`);
+      assert.ok(!hasEnded(child), `The editor ended:\n${printed.join("\n")}`);
       assert.ok(Date.now() < deadline, `The editor wrote no token:\n${printed.join("\n")}`);
       await new Promise((done) => setTimeout(done, 100));
       if (existsSync(tokenFile)) token = readFileSync(tokenFile, "utf8");
