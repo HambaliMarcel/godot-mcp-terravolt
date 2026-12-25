@@ -1,263 +1,145 @@
 @tool
-extends RefCounted
-class_name TerravoltPhysicsHandlers
+extends "handler.gd"
 
-const _Utils := preload("./handler_utils.gd")
-const _Phys := preload("./physics_helpers.gd")
+## Bodies, collision layers and rays.
 
-var _dispatcher: TerravoltDispatcher
-var _logger: TerravoltLogger
-var _revisions: Dictionary = {}
+const Layers := preload("../services/layers.gd")
+const ProjectHandler := preload("project.gd")
+const Shapes := preload("../services/shapes.gd")
 
 
-func attach(dispatcher: TerravoltDispatcher, logger: TerravoltLogger) -> void:
-	_dispatcher = dispatcher
-	_logger = logger
-	_register_all()
+func register(dispatcher: Dispatcher) -> void:
+	dispatcher.add("physics.add_body", _add_body)
+	dispatcher.add("physics.set_layers", _set_layers)
+	dispatcher.add("physics.list_layers", _list_layers)
+	dispatcher.add("physics.set_layer_name", _set_layer_name)
+	dispatcher.add_task("physics.raycast", _raycast)
 
 
-func _register_all() -> void:
-	var np := {"type": "string", "minLength": 1}
-	_dispatcher.register(
-		"physics.add_body",
-		_schema(
-			{
-				"parent_path": np,
-				"kind": {"type": "string"},
-				"dimension": {"type": "string"},
-				"name": {"type": "string"},
-				"transform": {"type": "object"},
-				"shape": {"type": "object"},
-				"mass": {"type": "number"},
-				"gravity_scale": {"type": "number"},
-				"layer": {"type": "object"},
-				"mask": {"type": "object"},
-			},
-			["parent_path", "kind", "dimension"],
-		),
-		_h_add_body,
+func _add_body(p: Dictionary) -> Dictionary:
+	var parent := node_of(p, "parent_path")
+	if not parent["ok"]:
+		return parent
+	var spec := {"type": p["type"], "name": p.get("name", p["type"]), "properties": p.get("properties", {})}
+	var made := Nodes.build(spec)
+	if not made["ok"]:
+		return made
+	var body: Node = made["node"]
+	var flat := body is Node2D
+	var set_up := _set_up_body(p, parent, body, flat)
+	if not set_up["ok"]:
+		body.free()
+		return set_up
+	body.name = Nodes.free_name(parent["node"], body.name)
+	var path := add_to_scene("Add %s" % body.name, parent["node"], body)
+	return ok({"path": path, "type": body.get_class()})
+
+
+func _set_up_body(p: Dictionary, parent: Dictionary, body: Node, flat: bool) -> Dictionary:
+	var kind := "2d_physics" if flat else "3d_physics"
+	for key: String in ["layers", "mask"]:
+		if p.has(key):
+			var bits := Layers.bits(kind, p[key])
+			if not bits["ok"]:
+				return bits
+			body.set("collision_layer" if key == "layers" else "collision_mask", bits["result"])
+	var place: Variant = Nodes.global_transform(parent["node"], flat) * body.transform
+	var shape := Shapes.build(p["shape"], flat, parent["root"], place)
+	if not shape["ok"]:
+		return shape
+	shape["node"].name = "CollisionShape"
+	body.add_child(shape["node"])
+	return ok(null)
+
+
+func _set_layers(p: Dictionary) -> Dictionary:
+	var found := node_of(p)
+	if not found["ok"]:
+		return found
+	var node: Node = found["node"]
+	if not "collision_layer" in node or not "collision_mask" in node:
+		return fail("node.wrong_type", "%s is a %s, which has no collision layers." % [p["path"], node.get_class()])
+	if not p.has("layers") and not p.has("mask"):
+		return fail("value.invalid", "Give layers, mask or both.")
+	var kind := "3d_physics" if node is Node3D else "2d_physics"
+	var values := {}
+	for key: String in ["layers", "mask"]:
+		if p.has(key):
+			var bits := Layers.bits(kind, p[key])
+			if not bits["ok"]:
+				return bits
+			values["collision_layer" if key == "layers" else "collision_mask"] = bits["result"]
+	var change := workspace.edit("Set collision layers of %s" % node.name)
+	for property: String in values:
+		change.set_property(node, property, values[property])
+	change.commit()
+	return ok(
+		{
+			"path": Nodes.path_of(found["root"], node),
+			"layers": Layers.numbers(node.get("collision_layer")),
+			"mask": Layers.numbers(node.get("collision_mask")),
+		}
 	)
-	_dispatcher.register(
-		"physics.set_layers",
-		_schema({"path": np, "layer": {}, "mask": {}}, ["path"]),
-		_h_set_layers,
-	)
-	_dispatcher.register("physics.list_layers", _schema({"dimension": {"type": "string"}}), _h_list_layers)
-	_dispatcher.register(
-		"physics.set_layer_name",
-		_schema({"dimension": {"type": "string"}, "index": {"type": "integer"}, "name": {"type": "string"}}, ["dimension", "index", "name"]),
-		_h_set_layer_name,
-	)
-	_dispatcher.register(
-		"physics.raycast",
-		_schema(
-			{
-				"dimension": {"type": "string"},
-				"from": {"type": "object"},
-				"to": {"type": "object"},
-				"mask": {},
-				"exclude": {"type": "array"},
-				"hit_areas": {"type": "boolean"},
-				"batch": {"type": "array"},
-			},
-			["dimension"],
-		),
-		_h_raycast,
-	)
-	_dispatcher.register(
-		"physics.set_gravity",
-		_schema({"dimension": {"type": "string"}, "direction": {"type": "object"}, "magnitude": {"type": "number"}}, ["dimension"]),
-		_h_set_gravity,
-	)
 
 
-func _schema(props: Dictionary, required: Array = []) -> Dictionary:
-	var s := {"type": "object", "properties": props, "additionalProperties": false}
-	if not required.is_empty():
-		s["required"] = required
-	return s
+func _list_layers(p: Dictionary) -> Dictionary:
+	var out := {}
+	for kind: String in [p["kind"]] if p.has("kind") else Layers.KINDS:
+		var names := Layers.names(kind)
+		if not names.is_empty() or p.has("kind"):
+			out[kind] = names.keys().map(func(layer: int) -> Dictionary: return {"layer": layer, "name": names[layer]})
+	return ok({"layers": out})
 
 
-func _revision(path: String) -> String:
-	return str(_revisions.get(path, Time.get_ticks_msec()))
+func _set_layer_name(p: Dictionary) -> Dictionary:
+	var kind: String = p["kind"]
+	var layer := int(p["layer"])
+	var name: String = p["name"].strip_edges()
+	if layer > Layers.count(kind):
+		return fail("value.invalid", "%s has %d layers." % [kind, Layers.count(kind)])
+	var taken: Variant = Layers.names(kind).find_key(name)
+	if not name.is_empty() and taken != null and taken != layer:
+		return fail("physics.layer_name_taken", "Layer %d is called %s already." % [taken, name])
+	var before := str(ProjectSettings.get_setting(Layers.setting(kind, layer), ""))
+	ProjectSettings.set_setting(Layers.setting(kind, layer), name)
+	var saved := ProjectHandler._save()
+	if not saved["ok"]:
+		return saved
+	return ok({"kind": kind, "layer": layer, "before": before, "after": name})
 
 
-func _bump_revision(path: String) -> String:
-	var r := str(Time.get_ticks_msec())
-	_revisions[path] = r
-	return r
-
-
-func _scene_root() -> Node:
-	var ed := _Utils.require_editor(_dispatcher)
-	if not ed.get("ok", false):
-		return null
-	return (ed.plugin as EditorPlugin).get_editor_interface().get_edited_scene_root()
-
-
-func _h_add_body(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var root := _scene_root()
-	if root == null:
-		return _Utils.err_no_active_scene()
-	var parent := _Utils.resolve_node(root, str(p.get("parent_path", ".")))
-	if parent == null:
-		return _Utils.err_node_not_found(str(p.get("parent_path", "")))
-	var kind := str(p.get("kind", "static"))
-	var dimension := str(p.get("dimension", "3d"))
-	var body := _Phys.create_body(kind, dimension)
-	if body == null:
-		return _err_shape_unknown(str(p.get("kind", "")))
-	var shape_path: Variant = null
-	if p.has("shape") and typeof(p.get("shape")) == TYPE_DICTIONARY:
-		var spec: Dictionary = p.get("shape") as Dictionary
-		var shape_kind := str(spec.get("kind", "box"))
-		var shape := _Phys.create_shape(shape_kind, dimension, spec.get("params", {}) as Dictionary)
-		if shape == null:
-			return _err_shape_unknown(shape_kind)
-		var col_cls := "CollisionShape3D" if dimension == "3d" else "CollisionShape2D"
-		var col: Node = ClassDB.instantiate(col_cls)
-		col.name = "CollisionShape"
-		col.set("shape", shape)
-		body.add_child(col)
-		col.owner = root
-		shape_path = str(root.get_path_to(col))
-	if not str(p.get("name", "")).is_empty():
-		body.name = str(p["name"])
-	_Phys.apply_transform(body, p.get("transform"))
-	if body is RigidBody3D and p.has("mass"):
-		(body as RigidBody3D).mass = float(p.get("mass"))
-	elif body is RigidBody2D and p.has("mass"):
-		(body as RigidBody2D).mass = float(p.get("mass"))
-	if body is RigidBody3D and p.has("gravity_scale"):
-		(body as RigidBody3D).gravity_scale = float(p.get("gravity_scale"))
-	elif body is RigidBody2D and p.has("gravity_scale"):
-		(body as RigidBody2D).gravity_scale = float(p.get("gravity_scale"))
-	if p.has("layer") or p.has("mask"):
-		var layer_bits := _Phys.parse_bitmask(p.get("layer"), dimension) if p.has("layer") else 0xFFFFFFFF
-		var mask_bits := _Phys.parse_bitmask(p.get("mask"), dimension) if p.has("mask") else 0xFFFFFFFF
-		if layer_bits == 0xFFFFFFFF and not p.has("layer"):
-			layer_bits = 1
-		if mask_bits == 0xFFFFFFFF and not p.has("mask"):
-			mask_bits = 1
-		_Phys.set_collision_layers(body, layer_bits, mask_bits)
-	parent.add_child(body)
-	body.owner = root
-	var added := str(root.get_path_to(body))
-	return {
-		"ok": true,
-		"result": {
-			"added_path": added,
-			"body_kind": kind,
-			"shape_path": shape_path,
-			"state": "live",
-			"revision": _bump_revision(added),
-		},
+func _raycast(p: Dictionary, call: RefCounted) -> Dictionary:
+	var rays: Array = p.get("rays", [p] if p.has("from") and p.has("to") else [])
+	if rays.is_empty():
+		return fail("value.invalid", "Give from and to, or a list of rays.")
+	var flat := _is_flat(rays[0].get("from"))
+	var converted := []
+	for ray: Dictionary in rays:
+		var ends := []
+		for key: String in ["from", "to"]:
+			var end := Values.convert_to(ray.get(key), {"name": key, "type": TYPE_VECTOR2 if flat else TYPE_VECTOR3})
+			if not end["ok"]:
+				return end
+			ends.append(Values.to_json(end["result"]))
+		converted.append({"from": ends[0], "to": ends[1]})
+	var params := {
+		"flat": flat,
+		"rays": converted,
+		"exclude": p.get("exclude", []),
+		"hit_areas": p.get("hit_areas", false),
 	}
+	if p.has("mask"):
+		var bits := Layers.bits("2d_physics" if flat else "3d_physics", p["mask"])
+		if not bits["ok"]:
+			return bits
+		params["mask"] = bits["result"]
+	var answer: Dictionary = await game.request("physics.raycast", params, call)
+	if answer["ok"] and not p.has("rays"):
+		return ok(answer["result"]["rays"][0])
+	return answer
 
 
-func _h_set_layers(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var root := _scene_root()
-	if root == null:
-		return _Utils.err_no_active_scene()
-	var n := _Utils.resolve_node(root, str(p.get("path", "")))
-	if n == null:
-		return _Utils.err_node_not_found(str(p.get("path", "")))
-	var dimension := _Phys.dimension_for_node(n)
-	if dimension.is_empty():
-		return _err_dimension_mismatch()
-	var co := _Phys.collision_object(n)
-	if co == null:
-		return _err_dimension_mismatch()
-	var current := _Phys.get_collision_layers(n, dimension)
-	var layer_bits := _Phys.parse_bitmask(p.get("layer"), dimension) if p.has("layer") else int(current.get("layer", {}).get("bits", 1))
-	var mask_bits := _Phys.parse_bitmask(p.get("mask"), dimension) if p.has("mask") else int(current.get("mask", {}).get("bits", 1))
-	_Phys.set_collision_layers(n, layer_bits, mask_bits)
-	var after := _Phys.get_collision_layers(n, dimension)
-	return {"ok": true, "result": {"updated": true, "layer": after.get("layer"), "mask": after.get("mask")}}
-
-
-func _h_list_layers(_ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(_ctx)
-	var dim := str(p.get("dimension", "both"))
-	var out := {"layers_2d": [], "layers_3d": []}
-	if dim == "2d" or dim == "both":
-		out["layers_2d"] = _Phys.list_layers("2d")
-	if dim == "3d" or dim == "both":
-		out["layers_3d"] = _Phys.list_layers("3d")
-	return {"ok": true, "result": out}
-
-
-func _h_set_layer_name(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var dimension := str(p.get("dimension", "3d"))
-	var index := clampi(int(p.get("index", 1)), 1, 32)
-	var layer_name := str(p.get("name", ""))
-	ProjectSettings.set_setting(_Phys.layer_setting_key(dimension, index), layer_name)
-	ProjectSettings.save()
-	return {"ok": true, "result": {"updated": true, "index": index, "name": layer_name}}
-
-
-func _h_raycast(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var ed := _Utils.require_editor(_dispatcher)
-	if not ed.get("ok", false):
-		return ed
-	var tree := (ed.plugin as EditorPlugin).get_editor_interface().get_base_control().get_tree()
-	var dimension := str(p.get("dimension", "3d"))
-	var hit_areas := bool(p.get("hit_areas", false))
-	if p.has("batch"):
-		var batch: Array = p.get("batch") as Array
-		if batch.size() > _Phys.RAYCAST_MAX_PER_CALL:
-			return _err_batch_too_large()
-		return {"ok": true, "result": {"results": _Phys.raycast_batch(tree, dimension, batch, hit_areas)}}
-	var from_v := p.get("from")
-	var to_v := p.get("to")
-	var mask := _Phys.parse_bitmask(p.get("mask"), dimension)
-	var exclude: Array = p.get("exclude", []) as Array
-	var one := _Phys.raycast_one(tree, dimension, from_v, to_v, mask, exclude, hit_areas)
-	return {"ok": true, "result": {"results": [one]}}
-
-
-func _h_set_gravity(ctx: Dictionary) -> Dictionary:
-	var p := _Utils.params_dict(ctx)
-	var dimension := str(p.get("dimension", "3d"))
-	var res := _Phys.set_gravity(dimension, p.get("direction"), p.get("magnitude"))
-	return {"ok": true, "result": res}
-
-
-func _err_shape_unknown(kind: String) -> Dictionary:
-	return {
-		"ok": false,
-		"error": TerravoltErrors.tv_rpc_error(
-			TerravoltErrors.PHYSICS_SHAPE_KIND_UNKNOWN,
-			"physics.shape_kind_unknown",
-			"Unknown physics shape or body kind.",
-			{"kind": kind},
-		),
-	}
-
-
-func _err_dimension_mismatch() -> Dictionary:
-	return {
-		"ok": false,
-		"error": TerravoltErrors.tv_rpc_error(
-			TerravoltErrors.PHYSICS_DIMENSION_MISMATCH,
-			"physics.dimension_mismatch",
-			"Node dimension does not match requested shape or operation.",
-			{},
-		),
-	}
-
-
-func _err_batch_too_large() -> Dictionary:
-	return {
-		"ok": false,
-		"error": TerravoltErrors.tv_rpc_error(
-			TerravoltErrors.PHYSICS_BATCH_TOO_LARGE,
-			"physics.batch_too_large",
-			"Raycast batch exceeds physics_raycast_max_per_call.",
-			{"max": _Phys.RAYCAST_MAX_PER_CALL},
-		),
-	}
+static func _is_flat(point: Variant) -> bool:
+	if point is Array:
+		return point.size() == 2
+	return point is Dictionary and not point.has("z")
